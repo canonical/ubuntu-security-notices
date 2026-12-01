@@ -1,0 +1,64 @@
+{
+  "action": "After a standard system update you need to restart Caddy to make all the\nnecessary changes.",
+  "cves": [
+    "CVE-2026-52846",
+    "CVE-2026-27588",
+    "CVE-2026-27590",
+    "CVE-2026-27585",
+    "CVE-2026-27587",
+    "CVE-2026-45692",
+    "CVE-2026-27589",
+    "CVE-2026-77281",
+    "CVE-2026-52845"
+  ],
+  "description": "It was discovered that the Caddy file matcher did not sanitize backslashes\nin request paths. A remote attacker could possibly use this issue to bypass\npath-based security restrictions in certain configurations.\n(CVE-2026-27585)\n\nIt was discovered that the Caddy HTTP path matcher performed case-sensitive\ncomparisons when the match pattern contained percent-escape sequences. A\nremote attacker could possibly use this issue to bypass path-based routing\nand access controls by changing the case of the request path.\n(CVE-2026-27587)\n\nIt was discovered that the Caddy HTTP host matcher performed case-sensitive\ncomparisons when configured with a large list of hosts. A remote attacker\ncould possibly use this issue to bypass host-based routing and access\ncontrols by changing the case of the Host header. (CVE-2026-27588)\n\nIt was discovered that the Caddy admin API accepted cross-origin requests\nwhen origin enforcement was not enabled. If a user were tricked into\nvisiting a malicious website, a remote attacker could possibly use this\nissue to perform cross-site request forgery attacks and change the Caddy\nconfiguration. (CVE-2026-27589)\n\nIt was discovered that Caddy incorrectly split FastCGI request paths that\ncontained certain Unicode characters, which could cause a different file to\nbe executed than intended. In configurations where an attacker could\ncontrol file contents, a remote attacker could possibly use this issue to\nexecute arbitrary code. (CVE-2026-27590)\n\nIt was discovered that the Caddy remote admin API checked access controls\nand resolved configuration paths in different ways. An authenticated\nattacker could possibly use this issue to access or modify configuration\nobjects outside of their permitted paths. (CVE-2026-45692)\n\nIt was discovered that Caddy did not remove client-supplied headers that\nFastCGI applications treated as the same as the trusted identity headers\ncopied by the forward_auth directive. A remote attacker could possibly use\nthis issue to inject or override identity headers trusted by FastCGI\napplications. (CVE-2026-52845)\n\nIt was discovered that the Caddy stripHTML template function did not remove\nHTML tags from certain malformed input. A remote attacker could possibly\nuse this issue to perform cross-site scripting attacks. (CVE-2026-52846)\n\nIt was discovered that Caddy expanded placeholders a second time in query\nstrings produced by certain rewrite configurations. A remote attacker could\npossibly use this issue to obtain sensitive information, such as\nenvironment variables or the contents of files. (CVE-2026-77281)",
+  "id": "USN-9260-1",
+  "isummary": "Several security issues were fixed in Caddy.",
+  "releases": {
+    "noble": {
+      "allbinaries": {
+        "caddy": {
+          "pocket": "esm-apps",
+          "source": "caddy",
+          "version": "2.6.2-6ubuntu0.24.04.3+esm3"
+        }
+      },
+      "binaries": {
+        "caddy": {
+          "pocket": "esm-apps",
+          "version": "2.6.2-6ubuntu0.24.04.3+esm3"
+        }
+      },
+      "sources": {
+        "caddy": {
+          "description": "Fast, lightweight web server with automatic HTTPS",
+          "version": "2.6.2-6ubuntu0.24.04.3+esm3"
+        }
+      }
+    },
+    "resolute": {
+      "allbinaries": {
+        "caddy": {
+          "pocket": "esm-apps",
+          "source": "caddy",
+          "version": "2.6.2-14ubuntu0.26.04.1~esm2"
+        }
+      },
+      "binaries": {
+        "caddy": {
+          "pocket": "esm-apps",
+          "version": "2.6.2-14ubuntu0.26.04.1~esm2"
+        }
+      },
+      "sources": {
+        "caddy": {
+          "description": "Fast, lightweight web server with automatic HTTPS",
+          "version": "2.6.2-14ubuntu0.26.04.1~esm2"
+        }
+      }
+    }
+  },
+  "summary": "caddy vulnerabilities",
+  "timestamp": 1796076087.915516,
+  "title": "Caddy vulnerabilities"
+}
