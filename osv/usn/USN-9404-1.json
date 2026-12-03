@@ -1,0 +1,484 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9404-1",
+  "summary": "undertow vulnerabilities",
+  "details": "Radim Hatlapatka discovered that Undertow permitted invalid characters when\nparsing the HTTP request line. When Undertow was used with a proxy that\ninterpreted these characters differently, a remote attacker could possibly\nuse this issue to inject data into HTTP responses, which could be used to\npoison web caches, perform cross-site scripting attacks, or obtain\nsensitive information. This issue only affected Ubuntu 16.04 LTS.\n(CVE-2017-2666)\n\nIt was discovered that Undertow incorrectly handled WebSocket connections\nthat were not closed cleanly. A remote attacker could possibly use this\nissue to cause Undertow to consume excessive resources, resulting in a\ndenial of service. This issue only affected Ubuntu 16.04 LTS.\n(CVE-2017-2670)\n\nIt was discovered that Undertow logged request details, including plain\ntext credentials, when a request failed. An attacker with access to the log\nfiles could possibly use this issue to obtain sensitive information. This\nissue only affected Ubuntu 16.04 LTS. (CVE-2019-3888)\n\nIt was discovered that the AJP connector in Undertow accepted arbitrary\nrequest attributes. A remote attacker could possibly use this issue to read\nweb application files or, if the server allowed file uploads, execute\narbitrary code. This issue only affected Ubuntu 16.04 LTS. (CVE-2020-1745)\n\nIt was discovered that Undertow accepted carriage return characters as the\nend of HTTP header blocks. When Undertow was used behind certain proxy\nservers, a remote attacker could possibly use this issue to perform HTTP\nrequest smuggling attacks. This issue only affected Ubuntu 22.04 LTS,\nUbuntu 24.04 LTS, and Ubuntu 26.04 LTS. (CVE-2026-28367)\n\nIt was discovered that Undertow parsed certain HTTP header names\ndifferently than upstream proxies. A remote attacker could possibly use\nthis issue to perform HTTP request smuggling attacks. This issue only\naffected Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, and Ubuntu 26.04 LTS.\n(CVE-2026-28368)\n\nIt was discovered that Undertow incorrectly stripped leading spaces from\nthe first header line of HTTP requests. A remote attacker could possibly\nuse this issue to perform HTTP request smuggling attacks. This issue only\naffected Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, and Ubuntu 26.04 LTS.\n(CVE-2026-28369)",
+  "aliases": [],
+  "upstream": [
+    "UBUNTU-CVE-2017-2666",
+    "UBUNTU-CVE-2017-2670",
+    "UBUNTU-CVE-2019-3888",
+    "UBUNTU-CVE-2020-1745",
+    "UBUNTU-CVE-2026-28367",
+    "UBUNTU-CVE-2026-28368",
+    "UBUNTU-CVE-2026-28369"
+  ],
+  "related": [],
+  "published": "2026-12-02T04:24:32Z",
+  "modified": "2026-12-02T04:24:32Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:16.04:LTS",
+        "name": "undertow",
+        "purl": "pkg:deb/ubuntu/undertow@1.3.16-1ubuntu0.1~esm2?arch=source&distro=esm-apps-legacy/xenial"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.3.16-1ubuntu0.1~esm2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "1.3.4-1",
+        "1.3.5-1",
+        "1.3.7-1",
+        "1.3.11-1",
+        "1.3.16-1",
+        "1.3.16-1ubuntu0.1~esm1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libundertow-java",
+            "binary_version": "1.3.16-1ubuntu0.1~esm2"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro with Legacy support add-on: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:16.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2017-2666",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2017-2670",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2019-3888",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-1745",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:22.04:LTS",
+        "name": "undertow",
+        "purl": "pkg:deb/ubuntu/undertow@2.2.16-1ubuntu0.1~esm2?arch=source&distro=esm-apps/jammy"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.2.16-1ubuntu0.1~esm2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.2.8-1",
+        "2.2.12-1",
+        "2.2.13-1",
+        "2.2.14-1",
+        "2.2.16-1",
+        "2.2.16-1ubuntu0.1~esm1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libundertow-java",
+            "binary_version": "2.2.16-1ubuntu0.1~esm2"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:22.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-28367",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-28368",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-28369",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:24.04:LTS",
+        "name": "undertow",
+        "purl": "pkg:deb/ubuntu/undertow@2.3.8-2ubuntu0.1~esm2?arch=source&distro=esm-apps/noble"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.3.8-2ubuntu0.1~esm2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.3.8-2",
+        "2.3.8-2ubuntu0.1~esm1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libundertow-java",
+            "binary_version": "2.3.8-2ubuntu0.1~esm2"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:24.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-28367",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-28368",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-28369",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:26.04:LTS",
+        "name": "undertow",
+        "purl": "pkg:deb/ubuntu/undertow@2.3.20-1ubuntu1+esm1?arch=source&distro=esm-apps/resolute"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.3.20-1ubuntu1+esm1"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.3.18-2",
+        "2.3.20-1",
+        "2.3.20-1ubuntu1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libundertow-java",
+            "binary_version": "2.3.20-1ubuntu1+esm1"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:26.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-28367",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-28368",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-28369",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9404-1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2017-2666"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2017-2670"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2019-3888"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-1745"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-28367"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-28368"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-28369"
+    }
+  ]
+}

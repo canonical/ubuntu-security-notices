@@ -1,0 +1,826 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9384-1",
+  "summary": "mbedtls vulnerabilities",
+  "details": "It was discovered that Mbed TLS was vulnerable to a timing-based side-\nchannel attack when using CBC-based cipher suites. A remote attacker could\npossibly use this issue to achieve partial plaintext recovery. This issue\nonly affected Ubuntu 18.04 LTS. (CVE-2018-0497)\n\nIt was discovered that Mbed TLS was vulnerable to a cache-based side-\nchannel attack when using CBC-based cipher suites. A local attacker could\npossibly use this issue to achieve partial plaintext recovery. This issue\nonly affected Ubuntu 18.04 LTS. (CVE-2018-0498)\n\nIt was discovered that Mbed TLS used a random number generator with\ninsufficient entropy for blinding when deterministic ECDSA was used. An\nattacker could possibly use this issue to recover private keys through\nside-channel attacks if a victim signed the same message many times. This\nissue only affected Ubuntu 18.04 LTS. (CVE-2019-16910)\n\nIt was discovered that Mbed TLS did not reduce the blinded scalar before\ncomputing its inverse when generating ECDSA signatures. A local attacker\ncould possibly use this issue to recover private keys through side-channel\nattacks. This issue only affected Ubuntu 18.04 LTS. (CVE-2019-18222)\n\nIt was discovered that Mbed TLS did not randomize projective coordinates\nbefore converting the result of an elliptic curve scalar multiplication to\naffine coordinates. An attacker with access to precise side-channel\nmeasurements could possibly use this issue to recover ECDSA private keys.\n(CVE-2020-10932)\n\nIt was discovered that Mbed TLS had a cache-based side-channel when\nimporting RSA private keys. An attacker able to measure cache usage could\npossibly use this issue to recover RSA private keys. (CVE-2020-10941)\n\nIt was discovered that Mbed TLS did not check the MAC of CBC-encrypted\nrecords in constant time, leading to a Lucky 13 timing side-channel. A\nlocal attacker could possibly use this issue to obtain sensitive\ninformation. (CVE-2020-16150)\n\nIt was discovered that Mbed TLS had a side-channel in modular\nexponentiation. An attacker could possibly use this issue to recover RSA\nprivate keys used in a secure enclave. (CVE-2020-36421)\n\nIt was discovered that Mbed TLS did not use blinding in certain elliptic\ncurve operations when no random number generator was provided. An attacker\ncould possibly use this issue to recover ECC private keys through side-\nchannel attacks. (CVE-2020-36422)\n\nIt was discovered that Mbed TLS did not properly apply a Lucky 13\ncountermeasure when a hardware accelerator was used. A remote attacker\ncould possibly use this issue to recover plaintext. (CVE-2020-36423)\n\nIt was discovered that Mbed TLS had a side-channel when generating blinding\nvalues for RSA and Diffie-Hellman operations. An attacker could possibly\nuse this issue to recover RSA or static Diffie-Hellman private keys.\n(CVE-2020-36424)\n\nIt was discovered that Mbed TLS incorrectly relied on the revocation date\nwhen checking whether a certificate was revoked by a CRL. An attacker able\nto change the local clock could possibly use this issue to bypass\ncertificate revocation checks. (CVE-2020-36425)\n\nIt was discovered that Mbed TLS incorrectly parsed certain CRLs, leading to\na buffer over-read. An attacker could possibly use this issue to cause Mbed\nTLS to crash, resulting in a denial of service. (CVE-2020-36426)\n\nIt was discovered that Mbed TLS did not limit the size of the numbers used\nin modular exponentiation. An attacker could possibly use this issue to\ncause Mbed TLS to consume excessive resources when generating Diffie-\nHellman key pairs, leading to a denial of service. (CVE-2020-36475)\n\nIt was discovered that Mbed TLS did not erase unused application data from\nplaintext buffers after reading TLS records. An attacker could possibly use\nthis issue to obtain sensitive information. (CVE-2020-36476)\n\nIt was discovered that Mbed TLS did not properly compare the signature\nalgorithm parameters in X.509 certificates. An attacker could possibly use\nthis issue to cause an invalid certificate to be accepted. (CVE-2020-36478)\n\nIt was discovered that Mbed TLS had a side-channel when decoding base64 PEM\ndata. A privileged local attacker could possibly use this issue to recover\nRSA private keys from software running in isolated environments, such as\nIntel SGX enclaves. (CVE-2021-24119)\n\nIt was discovered that Mbed TLS did not use constant-time table lookups in\nmodular exponentiation. An attacker with access to precise timing and\nmemory access information could possibly use this issue to recover RSA\nprivate keys. (CVE-2021-36647)\n\nIt was discovered that Mbed TLS incorrectly handled empty passwords when\nderiving keys from PKCS #12 data. An attacker could possibly use this issue\nto cause Mbed TLS to crash, resulting in a denial of service.\n(CVE-2021-43666)\n\nIt was discovered that Mbed TLS did not properly protect RSA private key\noperations against side-channel attacks when configured with a small\nexponentiation window size. An attacker with access to precise information\nabout memory accesses could possibly use this issue to recover RSA private\nkeys. (CVE-2022-46392)\n\nIt was discovered that Mbed TLS could seed its random number generator with\npredictable data under certain circumstances. An attacker could possibly\nuse this issue to predict random values and obtain sensitive information.\n(CVE-2026-34871)",
+  "aliases": [],
+  "upstream": [
+    "UBUNTU-CVE-2018-0497",
+    "UBUNTU-CVE-2018-0498",
+    "UBUNTU-CVE-2019-16910",
+    "UBUNTU-CVE-2019-18222",
+    "UBUNTU-CVE-2020-10932",
+    "UBUNTU-CVE-2020-10941",
+    "UBUNTU-CVE-2020-16150",
+    "UBUNTU-CVE-2020-36421",
+    "UBUNTU-CVE-2020-36422",
+    "UBUNTU-CVE-2020-36423",
+    "UBUNTU-CVE-2020-36424",
+    "UBUNTU-CVE-2020-36425",
+    "UBUNTU-CVE-2020-36426",
+    "UBUNTU-CVE-2020-36475",
+    "UBUNTU-CVE-2020-36476",
+    "UBUNTU-CVE-2020-36478",
+    "UBUNTU-CVE-2021-24119",
+    "UBUNTU-CVE-2021-36647",
+    "UBUNTU-CVE-2021-43666",
+    "UBUNTU-CVE-2022-46392",
+    "UBUNTU-CVE-2026-34871"
+  ],
+  "related": [],
+  "published": "2026-12-02T04:16:24Z",
+  "modified": "2026-12-02T04:16:24Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:18.04:LTS",
+        "name": "mbedtls",
+        "purl": "pkg:deb/ubuntu/mbedtls@2.8.0-1ubuntu0.1~esm2?arch=source&distro=esm-apps/bionic"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.8.0-1ubuntu0.1~esm2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.5.1-1ubuntu1",
+        "2.6.0-1",
+        "2.7.0-2",
+        "2.8.0-1",
+        "2.8.0-1ubuntu0.1~esm1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libmbedcrypto1",
+            "binary_version": "2.8.0-1ubuntu0.1~esm2"
+          },
+          {
+            "binary_name": "libmbedtls10",
+            "binary_version": "2.8.0-1ubuntu0.1~esm2"
+          },
+          {
+            "binary_name": "libmbedx509-0",
+            "binary_version": "2.8.0-1ubuntu0.1~esm2"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:18.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2018-0497",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2018-0498",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2019-16910",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2019-18222",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-10932",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-10941",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-16150",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36421",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36422",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36423",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36424",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36425",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36426",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36475",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36476",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36478",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2021-24119",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2021-36647",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2021-43666",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2022-46392",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-34871",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:20.04:LTS",
+        "name": "mbedtls",
+        "purl": "pkg:deb/ubuntu/mbedtls@2.16.4-1ubuntu2+esm2?arch=source&distro=esm-apps/focal"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.16.4-1ubuntu2+esm2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.16.2-1",
+        "2.16.3-1",
+        "2.16.4-1ubuntu2",
+        "2.16.4-1ubuntu2+esm1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libmbedcrypto3",
+            "binary_version": "2.16.4-1ubuntu2+esm2"
+          },
+          {
+            "binary_name": "libmbedtls12",
+            "binary_version": "2.16.4-1ubuntu2+esm2"
+          },
+          {
+            "binary_name": "libmbedx509-0",
+            "binary_version": "2.16.4-1ubuntu2+esm2"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:20.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2020-10932",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-10941",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-16150",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36421",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36422",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36423",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36424",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36425",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36426",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36475",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36476",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-36478",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2021-24119",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2021-36647",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2021-43666",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2022-46392",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-34871",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9384-1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2018-0497"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2018-0498"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2019-16910"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2019-18222"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-10932"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-10941"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-16150"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-36421"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-36422"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-36423"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-36424"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-36425"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-36426"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-36475"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-36476"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-36478"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2021-24119"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2021-36647"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2021-43666"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2022-46392"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-34871"
+    }
+  ]
+}
