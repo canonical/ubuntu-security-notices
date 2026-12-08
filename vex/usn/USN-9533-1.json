@@ -1,0 +1,2361 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/canonical/ubuntu-security-notices/blob/main/vex/usn/USN-9533-1",
+  "author": "Canonical Ltd.",
+  "timestamp": "2026-12-08T12:20:24.723743Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "@id": "https://ubuntu.com/security/notices/USN-9533-1",
+        "name": "USN-9533-1",
+        "description": "It was discovered that PostgreSQL incorrectly handled composite type alterations concurrent with operations on data of those types. An attacker could possibly use this issue to execute arbitrary code. (CVE-2026-6460)  It was discovered that PostgreSQL incorrectly handled concurrent row type changes in certain internal operations. An attacker could possibly use this issue to execute arbitrary code or cause PostgreSQL to crash, resulting in a denial of service. (CVE-2026-116306)  It was discovered that PostgreSQL incorrectly enforced view row visibility in INSERT ... ON CONFLICT statements. An authenticated user could possibly use this issue to modify rows that should be hidden by the view's row filter. (CVE-2026-16237)  It was discovered that PostgreSQL incorrectly aligned privilege checks in REASSIGN OWNED with those of ALTER ... OWNER TO. An authenticated user could possibly use this issue to bypass role membership checks and obtain unintended privileges. (CVE-2026-120146)  It was discovered that PostgreSQL contained multiple use-after-free vulnerabilities in various internal operations. An attacker could possibly use these issues to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-116304, CVE-2026-116332, CVE-2026-120143, CVE-2026-120150, CVE-2026-120152)  It was discovered that PostgreSQL contained a memory corruption vulnerability in its generation memory context. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-116328)  It was discovered that PostgreSQL contained buffer overrun vulnerabilities in its text search functions. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-116315, CVE-2026-116317)  It was discovered that PostgreSQL incorrectly handled name value construction via element assignment. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service, or obtain sensitive information. (CVE-2026-116321)  It was discovered that PostgreSQL incorrectly treated certain internal expressions as leak-proof. An attacker could possibly use this issue to obtain sensitive information. (CVE-2026-116327)  It was discovered that PostgreSQL could generate an incorrect index-based plan for aggregates with mismatched input and output types. An attacker could possibly use this issue to execute arbitrary code. (CVE-2026-116331)  It was discovered that PostgreSQL incorrectly checked commutator and negator operator pair return types. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-116335)  It was discovered that PostgreSQL allowed functions in index predicates and expressions to manipulate indexes during REINDEX CONCURRENTLY. An attacker could possibly use this issue to cause index corruption. (CVE-2026-116336)  It was discovered that PostgreSQL incorrectly prevented a newly-installed extension from being corrupted by renaming its target schema during installation. An attacker could possibly use this issue to substitute arbitrary objects in the extension. (CVE-2026-6467)  It was discovered that PostgreSQL incorrectly rejected unsafe names in extension script substitutions. An attacker could possibly use this issue to perform SQL injection attacks. (CVE-2026-120153)  It was discovered that PostgreSQL failed to check EXECUTE privilege before calling cast functions in certain contexts. An authenticated user could possibly use this issue to bypass privilege restrictions. (CVE-2026-116303)  It was discovered that PostgreSQL incorrectly prevented DROP OWNED BY from modifying row-level security policies on tables not owned by the current user. An authenticated user could possibly use this issue to modify restrictive policies on tables they do not own. (CVE-2026-116311)  It was discovered that PostgreSQL allowed security-restricted operations to create types in temporary schemas. An attacker could possibly use this issue to perform privilege escalation. (CVE-2026-116316)  It was discovered that PostgreSQL contained an out-of-bounds access vulnerability in foreign data wrapper batch inserts. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-120149)  It was discovered that PostgreSQL incorrectly prevented creation of extended statistics on expressions of transient types. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service. (CVE-2026-120148)  It was discovered that PostgreSQL allowed system catalogs as logical replication targets. An attacker could possibly use this issue to cause data corruption. (CVE-2026-120145)  It was discovered that PostgreSQL incorrectly checked ON CONFLICT target rows against row-level security policies. An attacker could possibly use this issue to obtain sensitive information. (CVE-2026-120154)  It was discovered that PostgreSQL inconsistently validated connection options in replication subscriptions and contrib/dblink. An attacker could possibly use this issue to perform unauthorized connections. (CVE-2026-14661)  It was discovered that PostgreSQL allowed SQL functions to be declared as returning type \"any\". An attacker could possibly use this issue to cause type violations, resulting in a denial of service. (CVE-2026-18447)  It was discovered that PostgreSQL contained integer overflow vulnerabilities in memory-size calculations. An attacker could possibly use these issues to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-120139)  It was discovered that PostgreSQL contained a type confusion vulnerability in set-returning functions that return RECORD when materialized in a query target list. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-120141)  It was discovered that PostgreSQL incorrectly handled dropped columns while comparing row types. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-120142)  It was discovered that PostgreSQL contained multiple use-after-free vulnerabilities and a type confusion vulnerability in its procedural language extensions. An attacker could possibly use these issues to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-116307, CVE-2026-116309, CVE-2026-116319, CVE-2026-116320, CVE-2026-116323, CVE-2026-116326)  It was discovered that PostgreSQL allowed re-entrant use of contrib/dblink. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-120147)  It was discovered that PostgreSQL's contrib/dict_int returned incorrect results for zero-length tokens. An attacker could possibly use this issue to obtain sensitive information from server memory. (CVE-2026-116308)  It was discovered that PostgreSQL's reindexdb utility incorrectly quoted index names. An attacker could possibly use this issue to perform SQL injection attacks. (CVE-2026-116325)  It was discovered that PostgreSQL's vacuumdb utility used insufficiently-qualified operator names. An attacker could possibly use this issue to perform SQL injection attacks. (CVE-2026-116313)  It was discovered that PostgreSQL's pg_dump utility failed to quote NOT NULL constraint names in some cases. An attacker could possibly use this issue to perform SQL injection attacks or restore constraints with incorrect names. (CVE-2026-116318)  It was discovered that PostgreSQL's pg_dump tar-format restrict commands were non-functional. An attacker could possibly use this issue to bypass intended access restrictions. (CVE-2026-116330)  It was discovered that PostgreSQL's pg_restore utility contained out-of-bounds accesses and file path traversal vulnerabilities when processing corrupt archive files. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service, or obtain sensitive information. (CVE-2026-116314)  It was discovered that PostgreSQL's pg_basebackup utility contained a use of an externally-controlled format string vulnerability. An attacker could possibly use this issue to execute arbitrary code. (CVE-2026-16240)  It was discovered that PostgreSQL contained a race condition when handling cancel request packets. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service. (CVE-2026-116322)  It was discovered that PostgreSQL incorrectly inserted tuples into trigger transition tables in MERGE operations. An attacker could possibly use this issue to cause data corruption. (CVE-2026-116312)  It was discovered that PostgreSQL could disclose server memory in COPY FROM error reports. An attacker could possibly use this issue to obtain sensitive information. (CVE-2026-116310)  It was discovered that PostgreSQL incorrectly guarded against malicious table alterations during statistics import. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service. (CVE-2026-116329)  It was discovered that PostgreSQL contained an out-of-bounds read vulnerability in parallel btree scans with array keys. An attacker could possibly use this issue to obtain sensitive information. (CVE-2026-116333)  It was discovered that PostgreSQL's type cache contained an unsafe in-progress list mechanism. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service. (CVE-2026-120144)  It was discovered that PostgreSQL incorrectly handled row type changes in PL/pgSQL record field assignment. An attacker could possibly use this issue to cause PostgreSQL to crash, resulting in a denial of service, or execute arbitrary code. (CVE-2026-120151)",
+        "aliases": [
+          "CVE-2026-6460",
+          "CVE-2026-6467",
+          "CVE-2026-14661",
+          "CVE-2026-16237",
+          "CVE-2026-16240",
+          "CVE-2026-18447",
+          "CVE-2026-116303",
+          "CVE-2026-116304",
+          "CVE-2026-116306",
+          "CVE-2026-116307",
+          "CVE-2026-116308",
+          "CVE-2026-116309",
+          "CVE-2026-116310",
+          "CVE-2026-116311",
+          "CVE-2026-116312",
+          "CVE-2026-116313",
+          "CVE-2026-116314",
+          "CVE-2026-116315",
+          "CVE-2026-116316",
+          "CVE-2026-116317",
+          "CVE-2026-116318",
+          "CVE-2026-116319",
+          "CVE-2026-116320",
+          "CVE-2026-116321",
+          "CVE-2026-116322",
+          "CVE-2026-116323",
+          "CVE-2026-116325",
+          "CVE-2026-116326",
+          "CVE-2026-116327",
+          "CVE-2026-116328",
+          "CVE-2026-116329",
+          "CVE-2026-116330",
+          "CVE-2026-116331",
+          "CVE-2026-116332",
+          "CVE-2026-116333",
+          "CVE-2026-116335",
+          "CVE-2026-116336",
+          "CVE-2026-120139",
+          "CVE-2026-120141",
+          "CVE-2026-120142",
+          "CVE-2026-120143",
+          "CVE-2026-120144",
+          "CVE-2026-120145",
+          "CVE-2026-120146",
+          "CVE-2026-120147",
+          "CVE-2026-120148",
+          "CVE-2026-120149",
+          "CVE-2026-120150",
+          "CVE-2026-120151",
+          "CVE-2026-120152",
+          "CVE-2026-120153",
+          "CVE-2026-120154"
+        ]
+      },
+      "timestamp": "2026-12-07T18:11:59Z",
+      "products": [
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14@14.25-0ubuntu0.22.04.2?arch=source&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-14@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-14@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-14@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-14@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-14@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-14@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-14@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-14-dbgsym@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-14@14.25-0ubuntu0.22.04.2?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-14@14.25-0ubuntu0.22.04.2?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-14@14.25-0ubuntu0.22.04.2?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-14@14.25-0ubuntu0.22.04.2?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-14@14.25-0ubuntu0.22.04.2?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-14@14.25-0ubuntu0.22.04.2?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-14@14.25-0ubuntu0.22.04.2?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16@16.16-0ubuntu0.24.04.1?arch=source&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-16@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-16@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-16@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-16@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-16@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-16@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-16@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-16-dbgsym@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-16@16.16-0ubuntu0.24.04.1?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-16@16.16-0ubuntu0.24.04.1?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-16@16.16-0ubuntu0.24.04.1?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-16@16.16-0ubuntu0.24.04.1?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-16@16.16-0ubuntu0.24.04.1?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-16@16.16-0ubuntu0.24.04.1?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-16@16.16-0ubuntu0.24.04.1?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.10.1?arch=source&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.10.1?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.04.1?arch=source&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-compat3-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg-dev-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libecpg6-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpgtypes3-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-dev@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq-oauth-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libpq5-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-18-jit-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-client-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-doc-18@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plperl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-plpython3-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-pltcl-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/postgresql-server-dev-18-dbgsym@18.7-0ubuntu0.26.04.1?arch=s390x&distro=resolute"
+        }
+      ],
+      "status": "fixed",
+      "status_notes": "Several security issues were fixed in PostgreSQL."
+    }
+  ]
+}
