@@ -1,0 +1,2177 @@
+{
+  "action": "This update uses a new upstream release, which includes additional bug\nfixes. After a standard system update you need to restart PostgreSQL to\nmake all the necessary changes.",
+  "cves": [
+    "CVE-2026-120142",
+    "CVE-2026-120153",
+    "CVE-2026-120145",
+    "CVE-2026-120144",
+    "CVE-2026-116323",
+    "CVE-2026-116315",
+    "CVE-2026-120146",
+    "CVE-2026-116322",
+    "CVE-2026-120154",
+    "CVE-2026-116306",
+    "CVE-2026-116307",
+    "CVE-2026-116320",
+    "CVE-2026-116311",
+    "CVE-2026-116333",
+    "CVE-2026-116303",
+    "CVE-2026-116309",
+    "CVE-2026-120149",
+    "CVE-2026-116332",
+    "CVE-2026-120139",
+    "CVE-2026-6460",
+    "CVE-2026-16240",
+    "CVE-2026-116312",
+    "CVE-2026-116326",
+    "CVE-2026-120152",
+    "CVE-2026-116310",
+    "CVE-2026-14661",
+    "CVE-2026-120143",
+    "CVE-2026-16237",
+    "CVE-2026-116331",
+    "CVE-2026-116316",
+    "CVE-2026-120148",
+    "CVE-2026-116304",
+    "CVE-2026-116329",
+    "CVE-2026-18447",
+    "CVE-2026-120141",
+    "CVE-2026-116335",
+    "CVE-2026-120150",
+    "CVE-2026-116318",
+    "CVE-2026-116319",
+    "CVE-2026-116325",
+    "CVE-2026-116313",
+    "CVE-2026-116330",
+    "CVE-2026-116308",
+    "CVE-2026-116336",
+    "CVE-2026-6467",
+    "CVE-2026-116328",
+    "CVE-2026-120147",
+    "CVE-2026-120151",
+    "CVE-2026-116314",
+    "CVE-2026-116317",
+    "CVE-2026-116321",
+    "CVE-2026-116327"
+  ],
+  "description": "It was discovered that PostgreSQL incorrectly handled composite type\nalterations concurrent with operations on data of those types. An\nattacker could possibly use this issue to execute arbitrary code.\n(CVE-2026-6460)\n\nIt was discovered that PostgreSQL incorrectly handled concurrent row\ntype changes in certain internal operations. An attacker could\npossibly use this issue to execute arbitrary code or cause PostgreSQL\nto crash, resulting in a denial of service. (CVE-2026-116306)\n\nIt was discovered that PostgreSQL incorrectly enforced view row\nvisibility in INSERT ... ON CONFLICT statements. An authenticated\nuser could possibly use this issue to modify rows that should be\nhidden by the view's row filter. (CVE-2026-16237)\n\nIt was discovered that PostgreSQL incorrectly aligned privilege\nchecks in REASSIGN OWNED with those of ALTER ... OWNER TO. An\nauthenticated user could possibly use this issue to bypass role\nmembership checks and obtain unintended privileges.\n(CVE-2026-120146)\n\nIt was discovered that PostgreSQL contained multiple use-after-free\nvulnerabilities in various internal operations. An attacker could\npossibly use these issues to cause PostgreSQL to crash, resulting in\na denial of service, or execute arbitrary code. (CVE-2026-116304,\nCVE-2026-116332, CVE-2026-120143, CVE-2026-120150, CVE-2026-120152)\n\nIt was discovered that PostgreSQL contained a memory corruption\nvulnerability in its generation memory context. An attacker could\npossibly use this issue to cause PostgreSQL to crash, resulting in a\ndenial of service, or execute arbitrary code. (CVE-2026-116328)\n\nIt was discovered that PostgreSQL contained buffer overrun\nvulnerabilities in its text search functions. An attacker could\npossibly use this issue to cause PostgreSQL to crash, resulting in a\ndenial of service, or execute arbitrary code. (CVE-2026-116315,\nCVE-2026-116317)\n\nIt was discovered that PostgreSQL incorrectly handled name value\nconstruction via element assignment. An attacker could possibly use\nthis issue to cause PostgreSQL to crash, resulting in a denial of\nservice, or obtain sensitive information. (CVE-2026-116321)\n\nIt was discovered that PostgreSQL incorrectly treated certain\ninternal expressions as leak-proof. An attacker could possibly use\nthis issue to obtain sensitive information. (CVE-2026-116327)\n\nIt was discovered that PostgreSQL could generate an incorrect\nindex-based plan for aggregates with mismatched input and output\ntypes. An attacker could possibly use this issue to execute arbitrary\ncode. (CVE-2026-116331)\n\nIt was discovered that PostgreSQL incorrectly checked commutator and\nnegator operator pair return types. An attacker could possibly use\nthis issue to cause PostgreSQL to crash, resulting in a denial of\nservice, or execute arbitrary code. (CVE-2026-116335)\n\nIt was discovered that PostgreSQL allowed functions in index\npredicates and expressions to manipulate indexes during REINDEX\nCONCURRENTLY. An attacker could possibly use this issue to cause\nindex corruption. (CVE-2026-116336)\n\nIt was discovered that PostgreSQL incorrectly prevented a\nnewly-installed extension from being corrupted by renaming its\ntarget schema during installation. An attacker could possibly use\nthis issue to substitute arbitrary objects in the extension.\n(CVE-2026-6467)\n\nIt was discovered that PostgreSQL incorrectly rejected unsafe names\nin extension script substitutions. An attacker could possibly use\nthis issue to perform SQL injection attacks. (CVE-2026-120153)\n\nIt was discovered that PostgreSQL failed to check EXECUTE privilege\nbefore calling cast functions in certain contexts. An authenticated\nuser could possibly use this issue to bypass privilege restrictions.\n(CVE-2026-116303)\n\nIt was discovered that PostgreSQL incorrectly prevented DROP OWNED\nBY from modifying row-level security policies on tables not owned by\nthe current user. An authenticated user could possibly use this\nissue to modify restrictive policies on tables they do not own.\n(CVE-2026-116311)\n\nIt was discovered that PostgreSQL allowed security-restricted\noperations to create types in temporary schemas. An attacker could\npossibly use this issue to perform privilege escalation.\n(CVE-2026-116316)\n\nIt was discovered that PostgreSQL contained an out-of-bounds access\nvulnerability in foreign data wrapper batch inserts. An attacker\ncould possibly use this issue to cause PostgreSQL to crash,\nresulting in a denial of service, or execute arbitrary code.\n(CVE-2026-120149)\n\nIt was discovered that PostgreSQL incorrectly prevented creation of\nextended statistics on expressions of transient types. An attacker\ncould possibly use this issue to cause PostgreSQL to crash,\nresulting in a denial of service. (CVE-2026-120148)\n\nIt was discovered that PostgreSQL allowed system catalogs as logical\nreplication targets. An attacker could possibly use this issue to\ncause data corruption. (CVE-2026-120145)\n\nIt was discovered that PostgreSQL incorrectly checked ON CONFLICT\ntarget rows against row-level security policies. An attacker could\npossibly use this issue to obtain sensitive information.\n(CVE-2026-120154)\n\nIt was discovered that PostgreSQL inconsistently validated\nconnection options in replication subscriptions and contrib/dblink.\nAn attacker could possibly use this issue to perform unauthorized\nconnections. (CVE-2026-14661)\n\nIt was discovered that PostgreSQL allowed SQL functions to be\ndeclared as returning type \"any\". An attacker could possibly use\nthis issue to cause type violations, resulting in a denial of\nservice. (CVE-2026-18447)\n\nIt was discovered that PostgreSQL contained integer overflow\nvulnerabilities in memory-size calculations. An attacker could\npossibly use these issues to cause PostgreSQL to crash, resulting in\na denial of service, or execute arbitrary code. (CVE-2026-120139)\n\nIt was discovered that PostgreSQL contained a type confusion\nvulnerability in set-returning functions that return RECORD when\nmaterialized in a query target list. An attacker could possibly use\nthis issue to cause PostgreSQL to crash, resulting in a denial of\nservice, or execute arbitrary code. (CVE-2026-120141)\n\nIt was discovered that PostgreSQL incorrectly handled dropped\ncolumns while comparing row types. An attacker could possibly use\nthis issue to cause PostgreSQL to crash, resulting in a denial of\nservice, or execute arbitrary code. (CVE-2026-120142)\n\nIt was discovered that PostgreSQL contained multiple use-after-free\nvulnerabilities and a type confusion vulnerability in its procedural\nlanguage extensions. An attacker could possibly use these issues to\ncause PostgreSQL to crash, resulting in a denial of service, or\nexecute arbitrary code. (CVE-2026-116307, CVE-2026-116309,\nCVE-2026-116319, CVE-2026-116320, CVE-2026-116323, CVE-2026-116326)\n\nIt was discovered that PostgreSQL allowed re-entrant use of\ncontrib/dblink. An attacker could possibly use this issue to cause\nPostgreSQL to crash, resulting in a denial of service, or execute\narbitrary code. (CVE-2026-120147)\n\nIt was discovered that PostgreSQL's contrib/dict_int returned\nincorrect results for zero-length tokens. An attacker could possibly\nuse this issue to obtain sensitive information from server memory.\n(CVE-2026-116308)\n\nIt was discovered that PostgreSQL's reindexdb utility incorrectly\nquoted index names. An attacker could possibly use this issue to\nperform SQL injection attacks. (CVE-2026-116325)\n\nIt was discovered that PostgreSQL's vacuumdb utility used\ninsufficiently-qualified operator names. An attacker could possibly\nuse this issue to perform SQL injection attacks. (CVE-2026-116313)\n\nIt was discovered that PostgreSQL's pg_dump utility failed to quote\nNOT NULL constraint names in some cases. An attacker could possibly\nuse this issue to perform SQL injection attacks or restore\nconstraints with incorrect names. (CVE-2026-116318)\n\nIt was discovered that PostgreSQL's pg_dump tar-format restrict\ncommands were non-functional. An attacker could possibly use this\nissue to bypass intended access restrictions. (CVE-2026-116330)\n\nIt was discovered that PostgreSQL's pg_restore utility contained\nout-of-bounds accesses and file path traversal vulnerabilities when\nprocessing corrupt archive files. An attacker could possibly use\nthis issue to cause PostgreSQL to crash, resulting in a denial of\nservice, or obtain sensitive information. (CVE-2026-116314)\n\nIt was discovered that PostgreSQL's pg_basebackup utility contained\na use of an externally-controlled format string vulnerability. An\nattacker could possibly use this issue to execute arbitrary code.\n(CVE-2026-16240)\n\nIt was discovered that PostgreSQL contained a race condition when\nhandling cancel request packets. An attacker could possibly use this\nissue to cause PostgreSQL to crash, resulting in a denial of\nservice. (CVE-2026-116322)\n\nIt was discovered that PostgreSQL incorrectly inserted tuples into\ntrigger transition tables in MERGE operations. An attacker could\npossibly use this issue to cause data corruption. (CVE-2026-116312)\n\nIt was discovered that PostgreSQL could disclose server memory in\nCOPY FROM error reports. An attacker could possibly use this issue\nto obtain sensitive information. (CVE-2026-116310)\n\nIt was discovered that PostgreSQL incorrectly guarded against\nmalicious table alterations during statistics import. An attacker\ncould possibly use this issue to cause PostgreSQL to crash,\nresulting in a denial of service. (CVE-2026-116329)\n\nIt was discovered that PostgreSQL contained an out-of-bounds read\nvulnerability in parallel btree scans with array keys. An attacker\ncould possibly use this issue to obtain sensitive information.\n(CVE-2026-116333)\n\nIt was discovered that PostgreSQL's type cache contained an unsafe\nin-progress list mechanism. An attacker could possibly use this\nissue to cause PostgreSQL to crash, resulting in a denial of\nservice. (CVE-2026-120144)\n\nIt was discovered that PostgreSQL incorrectly handled row type\nchanges in PL/pgSQL record field assignment. An attacker could\npossibly use this issue to cause PostgreSQL to crash, resulting in a\ndenial of service, or execute arbitrary code. (CVE-2026-120151)",
+  "id": "USN-9533-1",
+  "isummary": "Several security issues were fixed in PostgreSQL.",
+  "releases": {
+    "jammy": {
+      "allbinaries": {
+        "libecpg-compat3": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "libecpg-dev": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "libecpg6": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "libpgtypes3": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "libpq-dev": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "libpq5": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "postgresql-14": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "postgresql-client-14": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "postgresql-doc-14": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "postgresql-plperl-14": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "postgresql-plpython3-14": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "postgresql-pltcl-14": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        },
+        "postgresql-server-dev-14": {
+          "pocket": "security",
+          "source": "postgresql-14",
+          "version": "14.25-0ubuntu0.22.04.2"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-doc-14_14.25-0ubuntu0.22.04.2_all.deb": {
+              "md5": "26fa187f883b10d8938c64e34aee7ab7",
+              "size": 2116870
+            }
+          }
+        },
+        "amd64": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libecpg-compat3_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "469a00834f1f21968ddf1da1a204b9d6",
+              "size": 13610
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libecpg-dev_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "4f29865af98d8280b0e665346a74121f",
+              "size": 265762
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libecpg6_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "b80394c0e3d0f2888f268064ecefeac3",
+              "size": 45164
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libpgtypes3_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "d1625e525b7ba65ace2c2ce260d5c75d",
+              "size": 56054
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libpq-dev_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "b6ccd43dab7b01602a5083bb138b5b24",
+              "size": 149284
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libpq5_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "36ba0f1ffb6001ca0515ee674b5b7bbd",
+              "size": 159750
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "b7542160830fe8abd6a728b51f545240",
+              "size": 16368406
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-client-14_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "a53b1b6415dab799622a3fd2d63c2b96",
+              "size": 1252152
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-plperl-14_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "7b8b21798f6aa0810485cc5217a4e497",
+              "size": 92220
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-plpython3-14_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "c452f3902148a101265ff94c7c9bce06",
+              "size": 95728
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-pltcl-14_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "607757ae79f24732642ff3de310378ab",
+              "size": 44772
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-14/postgresql-server-dev-14_14.25-0ubuntu0.22.04.2_amd64.deb": {
+              "md5": "6337fbf308984e580993bbf805c1fd99",
+              "size": 1193976
+            }
+          }
+        },
+        "arm64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg-compat3_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "a2d3a62e85567e6cca53796b2655528a",
+              "size": 13114
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg-dev_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "d412fa2471cf517f1bc2f271b07f8220",
+              "size": 258194
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg6_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "f89cb14e7f6c000300c07d86a82fa2ef",
+              "size": 43358
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpgtypes3_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "6567c4ac7ff07700e6f43d89a0482e11",
+              "size": 56312
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpq-dev_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "3228ba1dbe68b2f2176e77706063dbae",
+              "size": 149928
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpq5_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "d113f1b065f263fbee4332e6a77782ac",
+              "size": 155168
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "8d1aaf048b0b44fa2ff9b145b2ba2533",
+              "size": 16109346
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-client-14_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "c34a30018ab640d5d5aff99b0078f4b6",
+              "size": 1249420
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-plperl-14_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "f72de394b621e8949779dc197078e3ef",
+              "size": 89056
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-plpython3-14_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "3d7838007e09fa106a673c883dfe4459",
+              "size": 92976
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-pltcl-14_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "d0dd7f508029eebf5e22b8a89b0aa970",
+              "size": 43966
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-14/postgresql-server-dev-14_14.25-0ubuntu0.22.04.2_arm64.deb": {
+              "md5": "ef08c290437627d57dba0e5f2ac5eb70",
+              "size": 1191884
+            }
+          }
+        },
+        "armhf": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg-compat3_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "1adef10a83e1cd4901181b49a6e111cb",
+              "size": 12152
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg-dev_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "06f539e94b0176909589aa8bb3a19963",
+              "size": 256302
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg6_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "d445eb9cd994bb6f690c1b6b13a25623",
+              "size": 38836
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpgtypes3_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "7beefa22a06bad6b7e270f17f1701e70",
+              "size": 54290
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpq-dev_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "2fa711e2fb2bfa3e6802d63a7d41aeb5",
+              "size": 139312
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpq5_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "52dc6d61cf315e3fe9be40b1d54dc930",
+              "size": 135242
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "b0852b0fdd9b754b89364a8c17826bbc",
+              "size": 15447890
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-client-14_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "a731653cb4afa3ede44d2763026cd8a9",
+              "size": 1210134
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-plperl-14_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "215983e78f373c179fc2dc9c477481c8",
+              "size": 88680
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-plpython3-14_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "ea2e7bcaeecc42115d178a9cf0207dd3",
+              "size": 88396
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-pltcl-14_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "4e7f84f9871fcb9d7e77e6f7be4438e7",
+              "size": 41836
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-14/postgresql-server-dev-14_14.25-0ubuntu0.22.04.2_armhf.deb": {
+              "md5": "8e150157b4179dadfcf00a60cd073d2c",
+              "size": 1176562
+            }
+          }
+        },
+        "i386": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libecpg-compat3_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "c8a763f2c5b2adc16a9afbbd3a138d20",
+              "size": 14148
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libecpg-dev_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "f70e2e24da5fba4a9fc6cc837491c41c",
+              "size": 287778
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libecpg6_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "52eeca1a20f7f40981e148f5c3a1b736",
+              "size": 51606
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libpgtypes3_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "f2dcd8969d7032c2264f907b35442f33",
+              "size": 62098
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libpq-dev_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "818a55754abfb3272cc8cdbf7920a905",
+              "size": 160070
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/libpq5_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "e406d255eb8719e65b66aab2e5c7ec21",
+              "size": 166166
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "c7d4bf96df53b6b91ba4b0a11055e59a",
+              "size": 16291546
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-client-14_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "45062ec96d614e74ea989dc152c48fb4",
+              "size": 1310910
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-plperl-14_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "a37f6aeb724d06e5817eda8188c24051",
+              "size": 94542
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-plpython3-14_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "8c3cf00f33e70ce0df70319f750a3ad9",
+              "size": 98098
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-pltcl-14_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "c26dee398a789ac53398b440fc974f68",
+              "size": 46374
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-14/postgresql-server-dev-14_14.25-0ubuntu0.22.04.2_i386.deb": {
+              "md5": "c88001803c8cf21ab305aca4315b042e",
+              "size": 1207218
+            }
+          }
+        },
+        "ppc64el": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg-compat3_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "d007b301ed50af5db90e8e900200d749",
+              "size": 14204
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg-dev_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "7c8f8a4824fc6b783d1f2fc223059b9e",
+              "size": 277900
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg6_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "ca7bb06ba30fc5cd121d1bb70b274151",
+              "size": 55474
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpgtypes3_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "79e4ad29a0028530570d6c8391561e7c",
+              "size": 62682
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpq-dev_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "a07ec08d9a787c3f6afdd92d3089bb2b",
+              "size": 170304
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpq5_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "45c4c2b2e45ba1c10a8a13142377c488",
+              "size": 192270
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "5c786533b2d929ff40f4e0c200887695",
+              "size": 17592544
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-client-14_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "b4b35b867677cfd46f2d88a12e43d5ea",
+              "size": 1359606
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-plperl-14_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "ab27e482ce0d1fdd39877f2ab3c80683",
+              "size": 94088
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-plpython3-14_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "e9b6c57f68a40efa42014512d4de6856",
+              "size": 97072
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-pltcl-14_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "3d2c09724776e9a3a5c98c4363c8e861",
+              "size": 44700
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-14/postgresql-server-dev-14_14.25-0ubuntu0.22.04.2_ppc64el.deb": {
+              "md5": "8574771ad56310fff78032ee551a8542",
+              "size": 1234220
+            }
+          }
+        },
+        "riscv64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg-compat3_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "145070772d9a8de7cc4351ef94cc7508",
+              "size": 11862
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg-dev_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "15026220cf3f38d61ec661489cc9d7e8",
+              "size": 366786
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg6_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "c32824190dc517cd6843e37dd844ee50",
+              "size": 40180
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpgtypes3_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "134034ef1821ee593242982fe46616b3",
+              "size": 54966
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpq-dev_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "cba607a5daf96e62329e54bbe3dfe31f",
+              "size": 276192
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpq5_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "4aa22e6d142ab7c2fbaf348ee91b2378",
+              "size": 140276
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "5f8490025af7406df4117e5d7c03f603",
+              "size": 4569960
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-client-14_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "6f301c407a407cdee505b8468629bc0e",
+              "size": 1203016
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-plperl-14_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "81d94d260d209f485efcf23cd43189ae",
+              "size": 64308
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-plpython3-14_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "89a8974e111b52ab6c3a76af34391324",
+              "size": 67182
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-pltcl-14_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "75642595d51b3f7bcf2978b2fba9388d",
+              "size": 42288
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-14/postgresql-server-dev-14_14.25-0ubuntu0.22.04.2_riscv64.deb": {
+              "md5": "b4782643d2cfe0f99c05ad9d229e4d90",
+              "size": 1362934
+            }
+          }
+        },
+        "s390x": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg-compat3_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "059b0a121ec3c1e1a4058194819ca982",
+              "size": 13260
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg-dev_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "456d9c4666d52223a5f7032c24903abd",
+              "size": 264158
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libecpg6_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "101586ca55791408a1500917f7b77d4f",
+              "size": 43970
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpgtypes3_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "686322ce26bb69ad60ef658dcfffdff2",
+              "size": 57530
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpq-dev_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "1f24b041bcaa5634c8ff485a543e11f9",
+              "size": 148272
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/libpq5_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "f59a42ffda3215037dfb3e70af9152e6",
+              "size": 154668
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "65f311053c47494be2cb991ad73a1ed1",
+              "size": 5160746
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-client-14_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "c27bd2389ce07745b7bea9d33e11df63",
+              "size": 1236700
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-plperl-14_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "ce133c7033d391e697c34823c9fbe78f",
+              "size": 67606
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-plpython3-14_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "cd8f44f0eb82a0ee842abb26312c37ca",
+              "size": 71550
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-14/postgresql-pltcl-14_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "9bee8e983d1de20879886f6b5f897c5d",
+              "size": 44482
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-14/postgresql-server-dev-14_14.25-0ubuntu0.22.04.2_s390x.deb": {
+              "md5": "506154705b87a42b2bc8a846d87995f3",
+              "size": 1189148
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2.debian.tar.xz": {
+              "md5": "88860ea48b70be754c1a63689af50a7a",
+              "size": 43160
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2.dsc": {
+              "md5": "0e4cb348a850b1765c38ca935af8babf",
+              "size": 3302
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-14_14.25.orig.tar.gz": {
+              "md5": "e6fd7a98696dda350ac24a992ca3be35",
+              "size": 30415438
+            }
+          }
+        }
+      },
+      "binaries": {
+        "postgresql-14": {
+          "pocket": "security",
+          "version": "14.25-0ubuntu0.22.04.2"
+        }
+      },
+      "sources": {
+        "postgresql-14": {
+          "description": "Object-relational SQL database",
+          "version": "14.25-0ubuntu0.22.04.2"
+        }
+      }
+    },
+    "noble": {
+      "allbinaries": {
+        "libecpg-compat3": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "libecpg-dev": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "libecpg6": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "libpgtypes3": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "libpq-dev": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "libpq5": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "postgresql-16": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "postgresql-client-16": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "postgresql-doc-16": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "postgresql-plperl-16": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "postgresql-plpython3-16": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "postgresql-pltcl-16": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        },
+        "postgresql-server-dev-16": {
+          "pocket": "security",
+          "source": "postgresql-16",
+          "version": "16.16-0ubuntu0.24.04.1"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-doc-16_16.16-0ubuntu0.24.04.1_all.deb": {
+              "md5": "ac80b224fbb14362ee2c6eff4bc9bd17",
+              "size": 2191988
+            }
+          }
+        },
+        "amd64": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libecpg-compat3_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "19e9c0c151565202be5542cba8a4584f",
+              "size": 12384
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libecpg-dev_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "b6d2cb887889b86e85f7e322256c19d5",
+              "size": 265758
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libecpg6_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "e253d309cd61b9119938f58d29166b3c",
+              "size": 44662
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libpgtypes3_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "2cd30e9bfa56ce1f00b9d20e175d3595",
+              "size": 55578
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libpq-dev_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "ad13328cc7408672431917c7aa0bb746",
+              "size": 151804
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libpq5_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "eedd96cf0fd19db94869e77cad5a38f5",
+              "size": 154610
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "175725a11b572e7f7ff716bf055fda55",
+              "size": 15677940
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "6819fa34f5c124dbfe090299d9e379a5",
+              "size": 1303328
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-plperl-16_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "7895ab7ec6333178b6512ca9684c3865",
+              "size": 88238
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-plpython3-16_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "c95822c1576abe13e1d6b129df84bb24",
+              "size": 89612
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-pltcl-16_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "ca8d252525c89db01ef97d42a33f2ce6",
+              "size": 42930
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-16/postgresql-server-dev-16_16.16-0ubuntu0.24.04.1_amd64.deb": {
+              "md5": "7970ddac527899b1a01f54cd7e3dcd7b",
+              "size": 1238940
+            }
+          }
+        },
+        "arm64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg-compat3_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "43846e7b96d8907174c791cfbdc8fa2d",
+              "size": 12078
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg-dev_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "fd958208cd094d348c61c19f4b4d22c6",
+              "size": 259792
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg6_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "ed3a304e4dd57d28fec854e67537c99e",
+              "size": 43068
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpgtypes3_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "0208950fe57d883789625cd3e9651056",
+              "size": 55768
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpq-dev_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "72a42966c64635de5c903b0653559aed",
+              "size": 153914
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpq5_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "d47fad5eeeba36e536b273ce104e2868",
+              "size": 152176
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-16_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "4528a829fca7f942311a0f8fd8e9b2f1",
+              "size": 15448076
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-client-16_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "c83de338a0c42a08b8fead0f1559cdc8",
+              "size": 1295324
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-plperl-16_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "3d93ecc12ed6a897bcb98dc01bc5a0c2",
+              "size": 85074
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-plpython3-16_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "40b3bd50d0a31b11665eb0afc638dd47",
+              "size": 88146
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-pltcl-16_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "1bbbfe513e3e26b469a67297d2aa2c02",
+              "size": 42368
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-16/postgresql-server-dev-16_16.16-0ubuntu0.24.04.1_arm64.deb": {
+              "md5": "1858913a628269e673d619c822f5fa09",
+              "size": 1240410
+            }
+          }
+        },
+        "armhf": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg-compat3_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "142d0ef3b5126bb562a215324d073f86",
+              "size": 10936
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg-dev_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "4bd7e303194af2af22563fb61eb674bb",
+              "size": 258572
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg6_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "be5f825f9bd994bf8d27eb9d15cac21a",
+              "size": 38188
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpgtypes3_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "d409c630055c47370f6d2cc645d4f2e4",
+              "size": 53310
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpq-dev_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "ddd5e48df67fc108483ecb2b254994c0",
+              "size": 141434
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpq5_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "cdd0695b855b90a3f1ee5fdd36b9e793",
+              "size": 135590
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-16_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "aa9a568a692b0dd4d5af7d029a88d7fe",
+              "size": 14741598
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-client-16_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "b670dbca886cf468fc56e7ba2705bda1",
+              "size": 1250016
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-plperl-16_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "9661f8ace70c94e1a75bd6c92cce51b7",
+              "size": 84288
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-plpython3-16_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "286696a4c6d37d0f87f6e62a33bb7ea0",
+              "size": 83748
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-pltcl-16_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "6a5534974fcd71a46d8561a396f818f2",
+              "size": 40458
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-16/postgresql-server-dev-16_16.16-0ubuntu0.24.04.1_armhf.deb": {
+              "md5": "8474142f103c363b4a3fc61d03d747c8",
+              "size": 1222342
+            }
+          }
+        },
+        "i386": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libecpg-compat3_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "c46758092cbd7e7a004c360f6e754501",
+              "size": 12844
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libecpg-dev_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "d1a88a4cb1553c63f766c05ab0e2c7c1",
+              "size": 281220
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libecpg6_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "58aa00c688eb44fe926f6bd189770a9f",
+              "size": 50406
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libpgtypes3_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "1850f549cfc9e1171d46f040c9cf9e77",
+              "size": 60002
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libpq-dev_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "93d7acf359e156f43332d25cc9cca400",
+              "size": 163638
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libpq5_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "22885a4e7f6a49ab9d4fdf2bb60411f8",
+              "size": 163584
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "877b11a498f0999cc2bcbc7dc3e49f7a",
+              "size": 15660032
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "093b2481ae83fa35592ea23d195a1df2",
+              "size": 1362088
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-plperl-16_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "8055b41f9565894374fb4bd16b87aacb",
+              "size": 91768
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-plpython3-16_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "1ed313010dda68a697c56c93107986ee",
+              "size": 93394
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-pltcl-16_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "aef5eaeeba44051b765f49982ac8ca3f",
+              "size": 44624
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-16/postgresql-server-dev-16_16.16-0ubuntu0.24.04.1_i386.deb": {
+              "md5": "4d9e0309579b38d293b302e7cb1246eb",
+              "size": 1256712
+            }
+          }
+        },
+        "ppc64el": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg-compat3_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "abaff93f18ebdcf29bb588ed78145068",
+              "size": 13364
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg-dev_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "6444acf7d83a761802e1c20dddeace82",
+              "size": 281578
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg6_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "068cab287328c7983f9ac8db12935a80",
+              "size": 55352
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpgtypes3_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "89c41a0eee8c89aaddcb041cbb2c12e9",
+              "size": 61988
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpq-dev_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "f004c1e5f8ce8ab1fbb82e0f2241df42",
+              "size": 172942
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpq5_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "e0d7641ef6f605d3079dc61f683e8889",
+              "size": 184796
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-16_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "b11ceb16b95391d6f41dd49c9e6acadc",
+              "size": 17079922
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-client-16_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "25506afbd5a04158cb15ff1f3c27657a",
+              "size": 1421464
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-plperl-16_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "000fcb8a8c2475da704f6627b5a24273",
+              "size": 93358
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-plpython3-16_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "cca40390d290e637fdf7081172352f1b",
+              "size": 93044
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-pltcl-16_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "9862aef2d0fa593b6184d601e0949e13",
+              "size": 44458
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-16/postgresql-server-dev-16_16.16-0ubuntu0.24.04.1_ppc64el.deb": {
+              "md5": "f57e91f3146218827d2648cd0ac91576",
+              "size": 1283738
+            }
+          }
+        },
+        "riscv64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg-compat3_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "5cf54562348661d38d23b516ec7e16fd",
+              "size": 12458
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg-dev_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "02d410f8fafdf78218be4fa9ffdfa2bb",
+              "size": 387944
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg6_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "5a948c80d41a99d0410e90785965c4ee",
+              "size": 45688
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpgtypes3_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "271e0c82b08fe63f82252eb291d1a022",
+              "size": 59708
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpq-dev_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "53a13790a72ebbd397106c489faf4dd9",
+              "size": 302682
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpq5_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "ce966662ec675a46bcbac2885f5e4826",
+              "size": 157848
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-16_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "d6e139247403c9bc52b9a9b3ac49889a",
+              "size": 5348588
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-client-16_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "86a6d7542158e0df0a8f9ab876cab673",
+              "size": 1343210
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-plperl-16_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "e1ea6fe1f43db1be3db94bc909cf8beb",
+              "size": 69904
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-plpython3-16_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "82d1c9a82a2280019e547a8be8b798b5",
+              "size": 70372
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-pltcl-16_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "61014889d6b714baeb7c15bb345c229f",
+              "size": 42522
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-16/postgresql-server-dev-16_16.16-0ubuntu0.24.04.1_riscv64.deb": {
+              "md5": "9edd4fd100794f16943756201413bbab",
+              "size": 1465600
+            }
+          }
+        },
+        "s390x": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg-compat3_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "13815a86750ab327bf0e23d2f6f3e831",
+              "size": 12736
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg-dev_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "14e3efc04bfc82bde4b0e635487a9164",
+              "size": 276978
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libecpg6_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "f26d16ebac24fa4a6d394c7d386f7aba",
+              "size": 47294
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpgtypes3_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "911efc29970982c8da451b3bb0e98b55",
+              "size": 60974
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpq-dev_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "8db83bc6c4a6d8ab28ee742a7551596c",
+              "size": 156124
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/libpq5_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "61f6e48d1c36edaba7b2b458f91b86a9",
+              "size": 157996
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-16_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "3c6114a1808e739bf5e1fdf77fe0bbbc",
+              "size": 16854898
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-client-16_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "c3d27281ea3151961869c7a233442fc0",
+              "size": 1324862
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-plperl-16_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "252381db709c63f38152966083005ecd",
+              "size": 92970
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-plpython3-16_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "08a04732b3325b5f47db07099f9be812",
+              "size": 90402
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-16/postgresql-pltcl-16_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "68d2f828702f5099f6b53b530abc24c5",
+              "size": 44310
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-16/postgresql-server-dev-16_16.16-0ubuntu0.24.04.1_s390x.deb": {
+              "md5": "13ad0c8f9a3d84d105f8a70e23efe92e",
+              "size": 1245704
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.16-0ubuntu0.24.04.1.debian.tar.xz": {
+              "md5": "ce0f584d3b3ab7d447e74ff46fcc503d",
+              "size": 47584
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.16-0ubuntu0.24.04.1.dsc": {
+              "md5": "7f458f7b2c57044a9d283dbdd4e37258",
+              "size": 4014
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.16.orig.tar.gz": {
+              "md5": "6eb7532cd720459115cd020522c1487c",
+              "size": 33764287
+            }
+          }
+        }
+      },
+      "binaries": {
+        "postgresql-16": {
+          "pocket": "security",
+          "version": "16.16-0ubuntu0.24.04.1"
+        }
+      },
+      "sources": {
+        "postgresql-16": {
+          "description": "Object-relational SQL database",
+          "version": "16.16-0ubuntu0.24.04.1"
+        }
+      }
+    },
+    "resolute": {
+      "allbinaries": {
+        "libecpg-compat3": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "libecpg-dev": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "libecpg6": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "libpgtypes3": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "libpq-dev": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "libpq-oauth": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "libpq5": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "postgresql-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "postgresql-18-jit": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "postgresql-client-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "postgresql-doc-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "postgresql-plperl-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "postgresql-plpython3-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "postgresql-pltcl-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        },
+        "postgresql-server-dev-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.04.1"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-doc-18_18.7-0ubuntu0.26.04.1_all.deb": {
+              "md5": "a9e0f342c038eed39857fbb2a1060d79",
+              "size": 2246504
+            }
+          }
+        },
+        "amd64": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "49d69bf54b55ffa292cb1a5bac08f263",
+              "size": 12544
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "d151efa2823f3cda3965a4284f1ebabc",
+              "size": 226960
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "b5ce27a9741e330f8dea649f12ad976e",
+              "size": 44740
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "7d51a5a7a74f15ea5e6163e856343f84",
+              "size": 54794
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "aefdb8fbce2f063d9ddefe603665985e",
+              "size": 176018
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "31755dbaadadc82ed03447505ec3df9f",
+              "size": 167960
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18-jit_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "be4108fd7086c3e9dd7a916433617dc3",
+              "size": 10462088
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "cee46000e601837ddd206c98a7bf7b9b",
+              "size": 6030008
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "c8a65ea5dec9587ca8ada56ba2997169",
+              "size": 1403652
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "d007e83c4aa7b22dc7cefba0b6912923",
+              "size": 67734
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "6a5bc6562179bbc420c5b1b66567d703",
+              "size": 69768
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "9b46c56616e1a3520097b1075b0b9121",
+              "size": 41930
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "23254cdea790465d9375250c5c89717b",
+              "size": 34854
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.04.1_amd64.deb": {
+              "md5": "76cddcda9dc810bf797f0ac72ad5dcce",
+              "size": 1483978
+            }
+          }
+        },
+        "amd64v3": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "8efbf27c5386662297b4f5181a0a3bf5",
+              "size": 12530
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "5db659ef9dc5b26f029758bc892d1f44",
+              "size": 227374
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "06af72f26dc6034bd0179336698fc0b1",
+              "size": 45174
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "3f7cf39971f5cd9bd30b0753925c1c60",
+              "size": 54954
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "b18fecc11260ebd131bfe8282fbf4a69",
+              "size": 175996
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "7c6db51e4dbd2710fcb6020cb37155e5",
+              "size": 168540
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18-jit_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "e2190401137a6f266d5ba080cd4046a8",
+              "size": 10467558
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "c32110f1ec163090f2dba0d58ea2cc68",
+              "size": 6033932
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "c63e75ee877177af35b812ccb86e5528",
+              "size": 1397404
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "992d4fdc9f1b43feff102446f8ad5881",
+              "size": 68512
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "208817fb0e384f88b6093c9562c5172b",
+              "size": 69798
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "28c74a5e412525e201752412b5a3c452",
+              "size": 42088
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "5c42c11b9e2c46400e82a0849873d4a1",
+              "size": 35552
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.04.1_amd64v3.deb": {
+              "md5": "e46b52e1339cb83b6ef0f95f67f4cc2a",
+              "size": 1476624
+            }
+          }
+        },
+        "arm64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "727c3e2ffb1d0f150585b7e04cb38775",
+              "size": 12390
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "30818bfe5464b3c1d8c3a6ee08c68019",
+              "size": 223522
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "e1de94d4b3c5f2ae7b9557b496bd604b",
+              "size": 43830
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "340b9e4b817b0ed6f52a1855a4e76fcc",
+              "size": 54040
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "88cdd3680c48606b258c216c9e287c36",
+              "size": 176574
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "899b12206ac006aaa0a7668c0d2c198a",
+              "size": 164940
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18-jit_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "c08f46ec923c37b6e7a2cc35be99d687",
+              "size": 10373056
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "c74a9adfab8bc7770530b0ed55e881dd",
+              "size": 5804138
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "d6aa74f7d2be14640020596e228cb0e3",
+              "size": 1392984
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "345cca63f8bcb9d5045242a443f6a08b",
+              "size": 63520
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "0d4983265652a639727024ab4aa9c720",
+              "size": 66956
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "dd8dcdb164e933583f7e2bbb3ed1f038",
+              "size": 40980
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "ddc3651054cc7f4514c1a2121b8079e0",
+              "size": 34996
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.04.1_arm64.deb": {
+              "md5": "93cce5be44e725a87dda0aa193c5e6ae",
+              "size": 1480702
+            }
+          }
+        },
+        "armhf": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "ca2edf52ba5882df0eacb33274371041",
+              "size": 10906
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "dbdb849829e2e0b2916b123afdf5895a",
+              "size": 214436
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "9cc7fac42c42818e0841e3f0e3ed9330",
+              "size": 38742
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "dd047986fe1716ca1e805b485be48f48",
+              "size": 52146
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "a3776883cb31d8cc5ebc8cb250e4e209",
+              "size": 164060
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "6123bba0c6796400ecc2ee1ace5b28ee",
+              "size": 150154
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "4816c0af36775b2469b6a901373c0f06",
+              "size": 5084772
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "489fb0952ed4e51c9768b6f15bfb9a22",
+              "size": 1346554
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "941b01e878acda13314b8e20202dcd7a",
+              "size": 64730
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "230f3ce0a05aa7a95eafb117cf05ea00",
+              "size": 64330
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "eaf3fefb93cdb7f37eef42a7dfec972c",
+              "size": 39172
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "777225d271c531de17b53452f01696cd",
+              "size": 32102
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.04.1_armhf.deb": {
+              "md5": "adbfc0210a1b5fb93332205a73926c1f",
+              "size": 1456654
+            }
+          }
+        },
+        "i386": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "cd792ba6a9e0aa629a679d8b75f29196",
+              "size": 13098
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "4b0741d83749488b4ebadce87e577733",
+              "size": 242358
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "a50c613e52d19be9420b9adbe44fc640",
+              "size": 50646
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "760ba5a5da0adb56909709cb47ac8683",
+              "size": 58948
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "7968259a68be8f896defdd16d8c6867c",
+              "size": 190484
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "96c1b3602247d1e9b34e5e9de3ff47ea",
+              "size": 181824
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "3bc76b877cb15bb8d71b358efdbbd315",
+              "size": 6051596
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "cbff44e938717ef2f67ecf7cd1e8a81f",
+              "size": 1468126
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "d51e7ccd74695a1184ea4cfb2006bb21",
+              "size": 72096
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "56b91048a41de114628c3f7ed5f52b4d",
+              "size": 74030
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "b9e57203cb8a35a739bcad5dad35dd73",
+              "size": 43622
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "f85583f48c3c0193de6e6e545c50747e",
+              "size": 40220
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.04.1_i386.deb": {
+              "md5": "3606b42efb76317a7711db9c1e7a2be9",
+              "size": 1503268
+            }
+          }
+        },
+        "ppc64el": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "48ec163a096268c145b72efdc70678e7",
+              "size": 14556
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "e034919e84fcc4715dd8619fb68d9b06",
+              "size": 254800
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "e12cb0a56b833dd5736f0e7a672bea45",
+              "size": 58370
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "cacdbb8bc531384a4a09e0f96a9665b8",
+              "size": 64118
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "85dad680cbe844ff3f4521c9829337e3",
+              "size": 201206
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "b6d9836b7fccef5ce3c356dc9e22bb6c",
+              "size": 211146
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18-jit_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "be26c5b91e2ea2b81212a4a49c7fe97b",
+              "size": 10627890
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "83dcf6e271d6c7ab1cad7df7289aa51c",
+              "size": 7403558
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "5f4cb100bf2d1d4efd73015f78f074f5",
+              "size": 1555398
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "d9c24d67254edfc5018ce63fe8b28ccd",
+              "size": 71520
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "e9c9c52740b408363015cd71aa39249f",
+              "size": 72794
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "d4e3ef1cf4994204c31eec267b051ffa",
+              "size": 43696
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "e8a72cb5e8c3e723c31d15c3d4a0f63f",
+              "size": 44144
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.04.1_ppc64el.deb": {
+              "md5": "61e8a197d4825762832571ebc985b781",
+              "size": 1546394
+            }
+          }
+        },
+        "riscv64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "79b1879dcdcf5b170f70f550531ea9a2",
+              "size": 12610
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "f4fcf2d454fea8e29627f717e619a0f0",
+              "size": 373430
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "f011e671b9bcb90c451c738660ec9da9",
+              "size": 47130
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "7eb3ddaf35fa221c557d8347fb7e91ba",
+              "size": 59056
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "23c45d1d1ef9230c479630ec46a9ebd0",
+              "size": 396732
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "5c0ac88b3e47a2b0398dbf4b20bc3ef9",
+              "size": 174766
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "a4c861a114a51652b721eb9fcac281d0",
+              "size": 5772004
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "1bf7dfe5f706c2a4ac6e24dfc6d5ef6b",
+              "size": 1458592
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "52d14e8d118c025214263d7909a87f1e",
+              "size": 69336
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "69246bf32c1a30734ba4c16ac160482b",
+              "size": 68758
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "dc132da66b1d3dbb54d7e656a19466c5",
+              "size": 41580
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "90325489652b3b5ad44ffe4716bab9b6",
+              "size": 39538
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.04.1_riscv64.deb": {
+              "md5": "b3441f22ec989ba39da15c91e7460e6c",
+              "size": 1862130
+            }
+          }
+        },
+        "s390x": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "7b6fd3aecbc6acdc01a881ce3ffa9e40",
+              "size": 13108
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "246b43ebbdff46edf3572979da86ff0c",
+              "size": 242392
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "0ee477438796cccf0a9b1b90666d82b5",
+              "size": 47848
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "50c29c48fb4c83f3584b21b1a7afc8d3",
+              "size": 59044
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "73c10696e105cc6140b635ce3dfa89a5",
+              "size": 178766
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "646284ff74f34fbb22ac8d6161a9b215",
+              "size": 171008
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18-jit_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "f98f6d8ba8424b2c5712cd6a66f97ed3",
+              "size": 10728438
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "53fee97f968493c340afb6d04142f547",
+              "size": 6239266
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "9de2b2a70270e437e66f3d84091fe237",
+              "size": 1423226
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "64edb22235cb5c134a3401033ca6f24f",
+              "size": 72292
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "352c22a6919aefa37cd22e671a45b71c",
+              "size": 70332
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "bb6775037a90c7be5d374117933990cb",
+              "size": 43018
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "7d4add892f30ab4fed43d0220fd698c3",
+              "size": 36724
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.04.1_s390x.deb": {
+              "md5": "f620948e328cb107d308bb3144e9227c",
+              "size": 1487158
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1.debian.tar.xz": {
+              "md5": "e048e41ba79c3d654e24af12262ba4f5",
+              "size": 36084
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1.dsc": {
+              "md5": "8c340fb4cf7ebe48d871a14a2e0ceefc",
+              "size": 4328
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7.orig.tar.gz": {
+              "md5": "a996a2423645bab6279fd72147892e68",
+              "size": 30399584
+            }
+          }
+        }
+      },
+      "binaries": {
+        "postgresql-18": {
+          "pocket": "security",
+          "version": "18.7-0ubuntu0.26.04.1"
+        }
+      },
+      "sources": {
+        "postgresql-18": {
+          "description": "Object-relational SQL database",
+          "version": "18.7-0ubuntu0.26.04.1"
+        }
+      }
+    },
+    "stonking": {
+      "allbinaries": {
+        "libecpg-compat3": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "libecpg-dev": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "libecpg6": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "libpgtypes3": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "libpq-dev": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "libpq-oauth": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "libpq5": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "postgresql-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "postgresql-18-jit": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "postgresql-client-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "postgresql-doc-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "postgresql-plperl-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "postgresql-plpython3-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "postgresql-pltcl-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        },
+        "postgresql-server-dev-18": {
+          "pocket": "security",
+          "source": "postgresql-18",
+          "version": "18.7-0ubuntu0.26.10.1"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-doc-18_18.7-0ubuntu0.26.10.1_all.deb": {
+              "md5": "25fb4453dfa0e73a251fd9c2e65127fb",
+              "size": 2248762
+            }
+          }
+        },
+        "amd64": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "d225d559526b550078df313f43163298",
+              "size": 12550
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "5dab2c8b2fc9f9a36cea3f182ffd9391",
+              "size": 226858
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "607056d1275023957b7a511305ab4594",
+              "size": 44662
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "f0356ea206b50eeabffe06f1604510c7",
+              "size": 56200
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "3e63d39d97193c2ddba2630546fed618",
+              "size": 175568
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "a5a0727d97dcc305f25d6fa702625c40",
+              "size": 169586
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18-jit_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "76d521ea1aff6e27155f76be2b7b974b",
+              "size": 10418406
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "3d822d513f3e832d8941ee04d89df399",
+              "size": 6013084
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "c8a514ba1d15120800f0247e0a55226d",
+              "size": 1403424
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "4294d4e712558cb7c27099f0e1c81507",
+              "size": 69106
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "6a9c7f13154d31a9d49f265f7ce5eab9",
+              "size": 71162
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "2d81481a9c1195d110f111a9d4b7602e",
+              "size": 43346
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "afc9f865365a48fa4a9edf26c0ee5e34",
+              "size": 35284
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.10.1_amd64.deb": {
+              "md5": "9b8a13fe02c2c65ce4465545c1e3a597",
+              "size": 1483834
+            }
+          }
+        },
+        "amd64v3": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "bd1d05a7b0dfc8490c000ec5a49e13eb",
+              "size": 12532
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "ab54ed73f08a20df59a34149112b5e6a",
+              "size": 227092
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "9f86e4ebcff4ad4c02da50f93903c7e7",
+              "size": 45174
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "03449468d35edc599c556a5fe11f97d1",
+              "size": 56366
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "876df19971b0d924b980664ef7c06d86",
+              "size": 175418
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "630b8b76205ad4bddd4d1da45d9fdd5a",
+              "size": 170146
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18-jit_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "41af015fa34814085ef59a14ab2d0240",
+              "size": 10421414
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "168aa18bd97a706bdce929c1a9749e1a",
+              "size": 6017926
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "ce1e79c514b23a68713e571b7abefa95",
+              "size": 1396344
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "857965863a87e525617b962a215f511a",
+              "size": 70344
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "c7e0851d18b7c7669cba68db9235deee",
+              "size": 71252
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "a7178e9031a50445c6f99f96418b3717",
+              "size": 43502
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "1850777584d9b3f543dba184431020ac",
+              "size": 35554
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.10.1_amd64v3.deb": {
+              "md5": "d9e4c859ec5c32c2aff62d7d7937f705",
+              "size": 1476840
+            }
+          }
+        },
+        "arm64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "196d7e57ec7c7151ae6e910948451150",
+              "size": 12394
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "853c3324d5e67b3dd1c6e456f250e940",
+              "size": 223440
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "e15fdac6f80c1f3eae913127da722173",
+              "size": 43882
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "1da46c2cabc5d6d69696b3f6221a0a67",
+              "size": 55464
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "db29bf20b2448369f4fca8d6ef282200",
+              "size": 176080
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "14f6f76b385e9557d461236f02240ced",
+              "size": 165690
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18-jit_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "ec6b9e2300675ed566f52f6445debca2",
+              "size": 10318340
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "3a157c23b04a44eb6ca671e3b2698e0e",
+              "size": 5795600
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "ab8f3ff73c386bc8519194e4475f5899",
+              "size": 1392922
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "2fb88a204ce7aae7e882aae6548d5f6a",
+              "size": 64982
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "81aa60c0223558f3eef998e2c2526b57",
+              "size": 68442
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "bb2521af5b9c4c29d064fc6359b584cb",
+              "size": 42436
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "fdfe0c98bfcf7bf61235c16bf06f4133",
+              "size": 35030
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.10.1_arm64.deb": {
+              "md5": "2a8e9b6abb83b3568c6793f281231d9f",
+              "size": 1480730
+            }
+          }
+        },
+        "armhf": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "6acde532270305b83ec0d79e5415eec2",
+              "size": 10904
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "cbed45316fc10d4f2608db6dc019b2ec",
+              "size": 214270
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "e10b71e58b7fcd1c1c72b1e48fee4d85",
+              "size": 38740
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "674ad988f73fef96c32af28a46ff438a",
+              "size": 53598
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "a6c383d11d9ff5d67cb773cb4a05ef0e",
+              "size": 163548
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "623cf62f835e2a0a4b13212c12ff6682",
+              "size": 151294
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "f00cb156f98321560df9c2284934057a",
+              "size": 5077938
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "eb489e2c2727abeb211fccf27675e88d",
+              "size": 1346174
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "ce222c88b7268165618adfadf65340d7",
+              "size": 65876
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "899d3d8f842d678fed89a5e257595628",
+              "size": 65718
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "b0bed05b26cb39a744fd864196302ac0",
+              "size": 40582
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "e46affb1fa32d911a4e320a36a4af7ab",
+              "size": 32106
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.10.1_armhf.deb": {
+              "md5": "ead8e7579cda188051b66393846988be",
+              "size": 1456504
+            }
+          }
+        },
+        "i386": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "bd0e58b98af827918a1c0f325bc15bb9",
+              "size": 13098
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "a866c5c8425e035bca459d74200ed735",
+              "size": 242232
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "0f26cb457e24d1ac9f6e987ae3978d51",
+              "size": 50642
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "d0c5b4a67e485a529b2ac116ddd683ac",
+              "size": 60372
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "cbbeb8c30502686b6a56cac817de32f6",
+              "size": 190070
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "5b9cd5753f22d3bc594f1733e23874bd",
+              "size": 182646
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "b5697f7937315a58feb1a80da9459f59",
+              "size": 6042570
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "335237cae3bece34253fd2dc8f9f83c1",
+              "size": 1467254
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "0dae56396478501f7f80dece39e32fde",
+              "size": 73478
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "cd170d04777d04ffe19a8d300ea00a64",
+              "size": 75484
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "dff4525fa460d6c493647201034890c5",
+              "size": 45006
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "0c774c3e5f1fb7b5d3d24712dbedc209",
+              "size": 40222
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.10.1_i386.deb": {
+              "md5": "5d0f9f0e65ff9b99c967eac1fca08fa3",
+              "size": 1503086
+            }
+          }
+        },
+        "ppc64el": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "6dbc5f5ddc2000c868eafedaf568a0be",
+              "size": 14560
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "f7cae9c155cfe5d1e5d8f49da63bb0df",
+              "size": 254366
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "7e225b077b1d9d43bae8f199ff057edb",
+              "size": 58034
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "8668e03e0ee52fee21e4f31f472b9aca",
+              "size": 65540
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "b5b3a2cbf600bcec24819e42a166c60a",
+              "size": 200812
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "0db1a4daf5a1d9e601239d830b9c5f7d",
+              "size": 212280
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18-jit_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "3e3166cbda44fe58395bb9fefee4fb0c",
+              "size": 10575716
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "11085e5c8bcec2eb52a39d233f52e6d8",
+              "size": 7396952
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "3951b8437c708c6ce63041b12695ad57",
+              "size": 1554754
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "ba2d7ffdf74ed14b77329b8b6662fb0a",
+              "size": 72934
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "248c9b859b326e5518b330cca649383a",
+              "size": 74234
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "89886aad28c770634e12f2e0aede67b1",
+              "size": 45232
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "606c74ff474e7b871ba31375a6d4d33a",
+              "size": 44144
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.10.1_ppc64el.deb": {
+              "md5": "e425602da78e72d0f41abef9ccd0c13c",
+              "size": 1546196
+            }
+          }
+        },
+        "riscv64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "3937614f65c448363a1f9b4f48114734",
+              "size": 12612
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "5be06e72fcc7ffb791584304b9d2180c",
+              "size": 373264
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "0cbb4dded8b1c98af5fcc66d4a1da834",
+              "size": 47126
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "4edebc48469273480d051cf23e8fdb5b",
+              "size": 60356
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "49a8585618912ab69713483ac57b7875",
+              "size": 395038
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "29f1666b8d5eb82b7a8f5a65634b4e8c",
+              "size": 175772
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "0d1329e7967c2fd2487ab28d9e757177",
+              "size": 5763658
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "4cf021125f77a5dcbd520ddd228c97c1",
+              "size": 1459612
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "4273577c2f81ef77c3ad358f3974128d",
+              "size": 70664
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "8c39cbcf12e42051db789174ebcb2e72",
+              "size": 70174
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "9b37c79ab277934ab4715f01b0d7cda4",
+              "size": 42968
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "a5d03df567ba1a5bd7ee5e886c9d2d03",
+              "size": 39554
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.10.1_riscv64.deb": {
+              "md5": "b354bbefcfce1b4ba6bb39dfc3579667",
+              "size": 1862290
+            }
+          }
+        },
+        "s390x": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-compat3_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "2a827d908e8c2e9e77e40ba011a2ffdf",
+              "size": 13102
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg-dev_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "821714d1827c85029034fba02dda95f6",
+              "size": 242122
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libecpg6_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "2663a44b1c645955f8c87aea6d3ced56",
+              "size": 47840
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpgtypes3_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "e6838efcf6af5bb57cec99b28f42d669",
+              "size": 60508
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq-dev_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "ec078c959814d807529115e5dd757822",
+              "size": 178358
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/libpq5_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "91220f80de3ed291aabda41aa2aaf037",
+              "size": 171966
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18-jit_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "83cc642ea530aef2f13b4aecde1b3d69",
+              "size": 10678050
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "3e917ac0376e89b03727e82fef8e0099",
+              "size": 6231044
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-client-18_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "9f476a424254851902b5041dc35179f1",
+              "size": 1422608
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plperl-18_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "0814070f4558e4a51f251b35d396bae7",
+              "size": 73776
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-plpython3-18_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "c986611d6c30fd8293ed08bb5f9f8420",
+              "size": 71758
+            },
+            "http://ports.ubuntu.com/pool/main/p/postgresql-18/postgresql-pltcl-18_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "babedc4d4a12fff680f49b71eef05f6b",
+              "size": 44418
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/libpq-oauth_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "cbed849a50c6828e7c33c6d116436c7f",
+              "size": 36726
+            },
+            "http://ports.ubuntu.com/pool/universe/p/postgresql-18/postgresql-server-dev-18_18.7-0ubuntu0.26.10.1_s390x.deb": {
+              "md5": "376166531ffc58b1caafcbd4a8639d18",
+              "size": 1487468
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.10.1.debian.tar.xz": {
+              "md5": "5b8a74a0ca193c995144c5a1539bc51a",
+              "size": 37984
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.10.1.dsc": {
+              "md5": "18f70cd568cc171f7e380a8f89b91812",
+              "size": 4328
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7.orig.tar.gz": {
+              "md5": "a996a2423645bab6279fd72147892e68",
+              "size": 30399584
+            }
+          }
+        }
+      },
+      "binaries": {
+        "postgresql-18": {
+          "pocket": "security",
+          "version": "18.7-0ubuntu0.26.10.1"
+        }
+      },
+      "sources": {
+        "postgresql-18": {
+          "description": "Object-relational SQL database",
+          "version": "18.7-0ubuntu0.26.10.1"
+        }
+      }
+    }
+  },
+  "summary": "postgresql-14, postgresql-16, postgresql-18 vulnerabilities",
+  "timestamp": 1796667119.622093,
+  "title": "PostgreSQL vulnerabilities"
+}
