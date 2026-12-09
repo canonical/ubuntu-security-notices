@@ -1,0 +1,594 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9741-1",
+  "summary": "keystone vulnerabilities",
+  "details": "It was discovered that OpenStack Keystone incorrectly handled EC2\ncredentials. An authenticated attacker could possibly use these issues to\ncreate EC2 credentials with escalated permissions or to impersonate other\nusers, leading to privilege escalation. These issues only affected Ubuntu\n16.04 LTS. (CVE-2020-12689, CVE-2020-12691)\n\nIt was discovered that OpenStack Keystone did not check the timestamp of\nsigned EC2 token requests. An attacker who obtained a signed request could\npossibly use this issue to replay it and obtain new tokens. This issue only\naffected Ubuntu 16.04 LTS. (CVE-2020-12692)\n\nIt was discovered that OpenStack Keystone only verified the first 72 bytes\nof passwords and application credential secrets hashed with bcrypt. An\nattacker could possibly use this issue to bypass password complexity\nrequirements. This issue only affected Ubuntu 18.04 LTS and Ubuntu 20.04\nLTS. (CVE-2021-3563)\n\nIt was discovered that OpenStack Keystone revealed whether an account was\nlocked when account lockout was enabled. A remote attacker could possibly\nuse this issue to determine valid user names and obtain their user IDs.\nThis issue only affected Ubuntu 18.04 LTS. (CVE-2021-38155)\n\nIt was discovered that OpenStack Keystone allowed restricted application\ncredentials to create EC2 credentials. An authenticated attacker with only\na reader role could possibly use this issue to bypass the role restrictions\nimposed on the application credential. This issue only affected Ubuntu\n18.04 LTS and Ubuntu 20.04 LTS. (CVE-2026-33551)\n\nIt was discovered that the OpenStack Keystone LDAP identity backend did not\ncorrectly convert the user enabled attribute to a boolean value. An\nattacker could possibly use this issue to authenticate as a user disabled\nin LDAP. (CVE-2026-40683)\n\nIt was discovered that the OpenStack Keystone application credential\nauthentication plugin did not verify that the user supplied in an\nauthentication request matched the credential owner. An authenticated\nattacker could possibly use this issue to impersonate another user and gain\naccess to their tokens and credentials. This issue only affected Ubuntu\n18.04 LTS and Ubuntu 20.04 LTS. (CVE-2026-42998)\n\nIt was discovered that the OpenStack Keystone RBAC policy enforcer allowed\nvalues from the request body to overwrite trusted target data. An\nauthenticated attacker could possibly use this issue to bypass RBAC checks\nand perform unauthorized operations on resources belonging to other users\nor projects. This issue only affected Ubuntu 20.04 LTS. (CVE-2026-42999)\n\nIt was discovered that OpenStack Keystone did not validate that the project\nof an EC2 credential matched the project of the application credential or\ndelegated token used to create it. An attacker with valid credentials for\none project could possibly use this issue to create EC2 credentials\ntargeting a different project. This issue only affected Ubuntu 18.04 LTS\nand Ubuntu 20.04 LTS. (CVE-2026-43001)\n\nIt was discovered that the OpenStack Keystone federated token rescoping\nmechanism did not propagate the original token's expiry to the newly issued\ntoken. An authenticated attacker could possibly use this issue to maintain\naccess indefinitely by repeatedly rescoping tokens before expiry.\n(CVE-2026-44394)",
+  "aliases": [],
+  "upstream": [
+    "UBUNTU-CVE-2020-12689",
+    "UBUNTU-CVE-2020-12691",
+    "UBUNTU-CVE-2020-12692",
+    "UBUNTU-CVE-2021-3563",
+    "UBUNTU-CVE-2021-38155",
+    "UBUNTU-CVE-2026-33551",
+    "UBUNTU-CVE-2026-40683",
+    "UBUNTU-CVE-2026-42998",
+    "UBUNTU-CVE-2026-42999",
+    "UBUNTU-CVE-2026-43001",
+    "UBUNTU-CVE-2026-44394"
+  ],
+  "related": [],
+  "published": "2026-12-08T19:55:47Z",
+  "modified": "2026-12-08T19:55:47Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:16.04:LTS",
+        "name": "keystone",
+        "purl": "pkg:deb/ubuntu/keystone@2:9.3.0-0ubuntu3.2+esm3?arch=source&distro=esm-infra-legacy/xenial"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2:9.3.0-0ubuntu3.2+esm3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2:8.0.0-0ubuntu1",
+        "2:9.0.0~b1-0ubuntu1",
+        "2:9.0.0~b2-0ubuntu1",
+        "2:9.0.0~b3-0ubuntu1",
+        "2:9.0.0~rc1-0ubuntu1",
+        "2:9.0.0-0ubuntu1",
+        "2:9.0.2-0ubuntu1",
+        "2:9.0.2-0ubuntu2",
+        "2:9.1.0-0ubuntu1",
+        "2:9.2.0-0ubuntu1",
+        "2:9.3.0-0ubuntu1",
+        "2:9.3.0-0ubuntu2",
+        "2:9.3.0-0ubuntu3",
+        "2:9.3.0-0ubuntu3.1",
+        "2:9.3.0-0ubuntu3.2",
+        "2:9.3.0-0ubuntu3.2+esm2"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "keystone",
+            "binary_version": "2:9.3.0-0ubuntu3.2+esm3"
+          },
+          {
+            "binary_name": "python-keystone",
+            "binary_version": "2:9.3.0-0ubuntu3.2+esm3"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro with Legacy support add-on: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:16.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2020-12689",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-12691",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2020-12692",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-40683",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-44394",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:18.04:LTS",
+        "name": "keystone",
+        "purl": "pkg:deb/ubuntu/keystone@2:13.0.4-0ubuntu1+esm2?arch=source&distro=esm-infra/bionic"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2:13.0.4-0ubuntu1+esm2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2:12.0.0-0ubuntu1",
+        "2:13.0.0~b1-0ubuntu1",
+        "2:13.0.0~b2-0ubuntu1",
+        "2:13.0.0~b3-0ubuntu1",
+        "2:13.0.0~rc1-0ubuntu1",
+        "2:13.0.0~rc2-0ubuntu1",
+        "2:13.0.0-0ubuntu1",
+        "2:13.0.1-0ubuntu1",
+        "2:13.0.2-0ubuntu1",
+        "2:13.0.2-0ubuntu3",
+        "2:13.0.4-0ubuntu1",
+        "2:13.0.4-0ubuntu1+esm1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "keystone",
+            "binary_version": "2:13.0.4-0ubuntu1+esm2"
+          },
+          {
+            "binary_name": "python-keystone",
+            "binary_version": "2:13.0.4-0ubuntu1+esm2"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro (Infra-only): https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:18.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2021-3563",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2021-38155",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-33551",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:N/I:L/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-40683",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-42998",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-43001",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-44394",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:20.04:LTS",
+        "name": "keystone",
+        "purl": "pkg:deb/ubuntu/keystone@2:17.0.1-0ubuntu2+esm3?arch=source&distro=esm-infra/focal"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2:17.0.1-0ubuntu2+esm3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2:16.0.0-0ubuntu1",
+        "2:17.0.0~b1~git2019121613.db81fee63-0ubuntu1",
+        "2:17.0.0~b2~git2020020513.99733f172-0ubuntu1",
+        "2:17.0.0~b3~git2020032415.9f9040257-0ubuntu1",
+        "2:17.0.0~b3~git2020032415.9f9040257-0ubuntu2",
+        "2:17.0.0~b3~git2020041013.7bb6314e4-0ubuntu1",
+        "2:17.0.0-0ubuntu0.20.04.1",
+        "2:17.0.1-0ubuntu1",
+        "2:17.0.1-0ubuntu2",
+        "2:17.0.1-0ubuntu2+esm1",
+        "2:17.0.1-0ubuntu2+esm2"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "keystone",
+            "binary_version": "2:17.0.1-0ubuntu2+esm3"
+          },
+          {
+            "binary_name": "keystone-common",
+            "binary_version": "2:17.0.1-0ubuntu2+esm3"
+          },
+          {
+            "binary_name": "python3-keystone",
+            "binary_version": "2:17.0.1-0ubuntu2+esm3"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro (Infra-only): https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:20.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2021-3563",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-33551",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:N/I:L/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-40683",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-42998",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-42999",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-43001",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-44394",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9741-1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-12689"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-12691"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-12692"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2021-3563"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2021-38155"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-33551"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-40683"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-42998"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-42999"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-43001"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-44394"
+    }
+  ]
+}

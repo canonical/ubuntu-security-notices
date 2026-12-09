@@ -1,0 +1,954 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9736-1",
+  "summary": "docker.io vulnerabilities",
+  "details": "It was discovered that Docker did not prevent containers from sending IPv6\nrouter advertisements to the host. An attacker in a container with the\nCAP_NET_RAW capability could possibly use this issue to spoof external IPv6\nhosts, obtain sensitive information, or cause a denial of service. This\nissue only affected Ubuntu 16.04 LTS. (CVE-2020-13401)\n\nIt was discovered that Docker incorrectly handled file permissions when the\n--userns-remap option was used. An attacker with access to the remapped\nroot user could possibly use this issue to escalate privileges to the real\nroot user. This issue only affected Ubuntu 16.04 LTS. (CVE-2021-21284)\n\nIt was discovered that Docker incorrectly handled certain malformed image\nmanifests. If a user were tricked into pulling a specially crafted image,\nan attacker could possibly use this issue to cause the Docker daemon to\ncrash, resulting in a denial of service. This issue only affected Ubuntu\n16.04 LTS. (CVE-2021-21285)\n\nIt was discovered that BuildKit, contained within Docker, incorrectly\nhandled file path validation when processing frontend API messages. An\nattacker could possibly use this issue to write files outside of the\nintended state directory. (CVE-2026-33747)\n\nIt was discovered that BuildKit, contained within Docker, incorrectly\nvalidated the subdir component of Git URL fragments. An attacker could\npossibly use this issue to access files outside of the checked-out\nrepository root. This issue only affected Ubuntu 26.04 LTS.\n(CVE-2026-33748)\n\nIt was discovered that Docker incorrectly validated plugin privileges\nduring plugin installation. An attacker could possibly use this issue to\ninstall a plugin with privileges different from the ones approved by the\nuser. (CVE-2026-33997)\n\nIt was discovered that Docker did not properly handle API requests with\nlarge bodies when authorization plugins were in use. An attacker could\npossibly use this issue to bypass authorization plugin restrictions.\n(CVE-2026-34040)\n\nIt was discovered that Docker used decompression programs from the\ncontainer's file system when copying compressed archives into a container.\nIf a user copied a compressed archive into a container created from a\nmalicious image, an attacker could possibly use this issue to execute\narbitrary code with the privileges of the Docker daemon. This issue only\naffected Ubuntu 26.04 LTS. (CVE-2026-41567)\n\nIt was discovered that Docker contained race conditions when setting up\nmounts for copy operations into or out of containers. An attacker in\ncontrol of a container could possibly use these issues to create or\noverwrite files on the host, or cause a denial of service. These issues\nonly affected Ubuntu 26.04 LTS. (CVE-2026-41568, CVE-2026-42306)",
+  "aliases": [],
+  "upstream": [
+    "UBUNTU-CVE-2020-13401",
+    "UBUNTU-CVE-2021-21284",
+    "UBUNTU-CVE-2021-21285",
+    "UBUNTU-CVE-2026-33747",
+    "UBUNTU-CVE-2026-33748",
+    "UBUNTU-CVE-2026-33997",
+    "UBUNTU-CVE-2026-34040",
+    "UBUNTU-CVE-2026-41567",
+    "UBUNTU-CVE-2026-41568",
+    "UBUNTU-CVE-2026-42306"
+  ],
+  "related": [],
+  "published": "2026-12-08T20:24:05Z",
+  "modified": "2026-12-08T20:24:05Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:16.04:LTS",
+        "name": "docker.io",
+        "purl": "pkg:deb/ubuntu/docker.io@18.09.7-0ubuntu1~16.04.9+esm3?arch=source&distro=esm-infra-legacy/xenial"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "18.09.7-0ubuntu1~16.04.9+esm3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "1.6.2~dfsg1-1ubuntu4",
+        "1.10.2-0ubuntu3",
+        "1.10.2-0ubuntu4",
+        "1.10.3-0ubuntu1",
+        "1.10.3-0ubuntu4",
+        "1.10.3-0ubuntu5",
+        "1.10.3-0ubuntu6",
+        "1.11.2-0ubuntu5~16.04",
+        "1.12.1-0ubuntu13~16.04.1",
+        "1.12.3-0ubuntu4~16.04.2",
+        "1.12.6-0ubuntu1~16.04.1",
+        "1.13.1-0ubuntu1~16.04.2",
+        "17.03.2-0ubuntu2~16.04.1",
+        "18.06.1-0ubuntu1~16.04.2",
+        "18.06.1-0ubuntu1.2~16.04.1",
+        "18.09.2-0ubuntu1~16.04.1",
+        "18.09.5-0ubuntu1~16.04.2",
+        "18.09.7-0ubuntu1~16.04.1",
+        "18.09.7-0ubuntu1~16.04.4",
+        "18.09.7-0ubuntu1~16.04.5",
+        "18.09.7-0ubuntu1~16.04.6",
+        "18.09.7-0ubuntu1~16.04.7",
+        "18.09.7-0ubuntu1~16.04.9+esm1",
+        "18.09.7-0ubuntu1~16.04.9+esm2"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "docker.io",
+            "binary_version": "18.09.7-0ubuntu1~16.04.9+esm3"
+          },
+          {
+            "binary_name": "golang-docker-dev",
+            "binary_version": "18.09.7-0ubuntu1~16.04.9+esm3"
+          },
+          {
+            "binary_name": "golang-github-docker-docker-dev",
+            "binary_version": "18.09.7-0ubuntu1~16.04.9+esm3"
+          },
+          {
+            "binary_name": "vim-syntax-docker",
+            "binary_version": "18.09.7-0ubuntu1~16.04.9+esm3"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro with Legacy support add-on: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:16.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2020-13401",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:L",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2021-21284",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2021-21285",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-33747",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-33997",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-34040",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:18.04:LTS",
+        "name": "docker.io",
+        "purl": "pkg:deb/ubuntu/docker.io@20.10.21-0ubuntu1~18.04.3+esm4?arch=source&distro=esm-apps/bionic"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "20.10.21-0ubuntu1~18.04.3+esm4"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "1.13.1-0ubuntu6",
+        "17.03.2-0ubuntu1",
+        "17.03.2-0ubuntu3",
+        "17.03.2-0ubuntu5",
+        "17.12.1-0ubuntu1",
+        "18.06.1-0ubuntu1~18.04.1",
+        "18.06.1-0ubuntu1.2~18.04.1",
+        "18.09.2-0ubuntu1~18.04.1",
+        "18.09.5-0ubuntu1~18.04.2",
+        "18.09.7-0ubuntu1~18.04.1",
+        "18.09.7-0ubuntu1~18.04.3",
+        "18.09.7-0ubuntu1~18.04.4",
+        "19.03.6-0ubuntu1~18.04.1",
+        "19.03.6-0ubuntu1~18.04.2",
+        "19.03.6-0ubuntu1~18.04.3",
+        "20.10.2-0ubuntu1~18.04.2",
+        "20.10.2-0ubuntu1~18.04.3",
+        "20.10.7-0ubuntu1~18.04.1",
+        "20.10.7-0ubuntu1~18.04.2",
+        "20.10.7-0ubuntu5~18.04.2",
+        "20.10.7-0ubuntu5~18.04.3",
+        "20.10.12-0ubuntu2~18.04.1",
+        "20.10.21-0ubuntu1~18.04.2",
+        "20.10.21-0ubuntu1~18.04.3",
+        "20.10.21-0ubuntu1~18.04.3+esm1",
+        "20.10.21-0ubuntu1~18.04.3+esm2",
+        "20.10.21-0ubuntu1~18.04.3+esm3"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "docker.io",
+            "binary_version": "20.10.21-0ubuntu1~18.04.3+esm4"
+          },
+          {
+            "binary_name": "golang-docker-dev",
+            "binary_version": "20.10.21-0ubuntu1~18.04.3+esm4"
+          },
+          {
+            "binary_name": "golang-github-docker-docker-dev",
+            "binary_version": "20.10.21-0ubuntu1~18.04.3+esm4"
+          },
+          {
+            "binary_name": "vim-syntax-docker",
+            "binary_version": "20.10.21-0ubuntu1~18.04.3+esm4"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:18.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-33747",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-33997",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-34040",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:20.04:LTS",
+        "name": "docker.io",
+        "purl": "pkg:deb/ubuntu/docker.io@20.10.21-0ubuntu1~20.04.6+esm3?arch=source&distro=esm-apps/focal"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "20.10.21-0ubuntu1~20.04.6+esm3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "19.03.2-0ubuntu1",
+        "19.03.6-0ubuntu1",
+        "19.03.8-0ubuntu1",
+        "19.03.8-0ubuntu1.20.04",
+        "19.03.8-0ubuntu1.20.04.1",
+        "19.03.8-0ubuntu1.20.04.2",
+        "20.10.2-0ubuntu1~20.04.2",
+        "20.10.2-0ubuntu1~20.04.3",
+        "20.10.7-0ubuntu1~20.04.1",
+        "20.10.7-0ubuntu1~20.04.2",
+        "20.10.7-0ubuntu5~20.04.1",
+        "20.10.7-0ubuntu5~20.04.2",
+        "20.10.12-0ubuntu2~20.04.1",
+        "20.10.21-0ubuntu1~20.04.1",
+        "20.10.21-0ubuntu1~20.04.2",
+        "20.10.21-0ubuntu1~20.04.4",
+        "20.10.21-0ubuntu1~20.04.5",
+        "20.10.21-0ubuntu1~20.04.6",
+        "20.10.21-0ubuntu1~20.04.6+esm1",
+        "20.10.21-0ubuntu1~20.04.6+esm2"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "golang-docker-dev",
+            "binary_version": "20.10.21-0ubuntu1~20.04.6+esm3"
+          },
+          {
+            "binary_name": "golang-github-docker-docker-dev",
+            "binary_version": "20.10.21-0ubuntu1~20.04.6+esm3"
+          },
+          {
+            "binary_name": "vim-syntax-docker",
+            "binary_version": "20.10.21-0ubuntu1~20.04.6+esm3"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:20.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-33747",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-33997",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-34040",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:22.04:LTS",
+        "name": "docker.io",
+        "purl": "pkg:deb/ubuntu/docker.io@20.10.21-0ubuntu1~22.04.8+esm2?arch=source&distro=esm-apps/jammy"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "20.10.21-0ubuntu1~22.04.8+esm2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "20.10.7-0ubuntu5",
+        "20.10.7-0ubuntu7",
+        "20.10.12-0ubuntu1",
+        "20.10.12-0ubuntu2",
+        "20.10.12-0ubuntu3",
+        "20.10.12-0ubuntu3+gke1.24.1",
+        "20.10.12-0ubuntu4",
+        "20.10.21-0ubuntu1~22.04.2",
+        "20.10.21-0ubuntu1~22.04.3",
+        "20.10.21-0ubuntu1~22.04.5",
+        "20.10.21-0ubuntu1~22.04.6",
+        "20.10.21-0ubuntu1~22.04.7",
+        "20.10.21-0ubuntu1~22.04.7+esm1",
+        "20.10.21-0ubuntu1~22.04.7+esm2",
+        "20.10.21-0ubuntu1~22.04.8",
+        "20.10.21-0ubuntu1~22.04.8+esm1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "golang-docker-dev",
+            "binary_version": "20.10.21-0ubuntu1~22.04.8+esm2"
+          },
+          {
+            "binary_name": "golang-github-docker-docker-dev",
+            "binary_version": "20.10.21-0ubuntu1~22.04.8+esm2"
+          },
+          {
+            "binary_name": "vim-syntax-docker",
+            "binary_version": "20.10.21-0ubuntu1~22.04.8+esm2"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:22.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-33747",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-33997",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-34040",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:24.04:LTS",
+        "name": "docker.io",
+        "purl": "pkg:deb/ubuntu/docker.io@20.10.25+dfsg1-2ubuntu1.24.04.1+esm2?arch=source&distro=esm-apps/noble"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "20.10.25+dfsg1-2ubuntu1.24.04.1+esm2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "20.10.24+dfsg1-1ubuntu2",
+        "20.10.25+dfsg1-2ubuntu1",
+        "20.10.25+dfsg1-2ubuntu1+esm1",
+        "20.10.25+dfsg1-2ubuntu1+esm2",
+        "20.10.25+dfsg1-2ubuntu1.24.04.1",
+        "20.10.25+dfsg1-2ubuntu1.24.04.1+esm1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "golang-github-docker-docker-dev",
+            "binary_version": "20.10.25+dfsg1-2ubuntu1.24.04.1+esm2"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:24.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-33747",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-33997",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-34040",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:26.04:LTS",
+        "name": "docker.io",
+        "purl": "pkg:deb/ubuntu/docker.io@27.5.1+dfsg4-2ubuntu1+esm1?arch=source&distro=esm-apps/resolute"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "27.5.1+dfsg4-2ubuntu1+esm1"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "26.1.5+dfsg1-9ubuntu1",
+        "27.5.1+dfsg4-1ubuntu1",
+        "27.5.1+dfsg4-2ubuntu1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "golang-github-docker-docker-dev",
+            "binary_version": "27.5.1+dfsg4-2ubuntu1+esm1"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:26.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-33747",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-33748",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-33997",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-34040",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-41567",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-41568",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-42306",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9736-1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2020-13401"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2021-21284"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2021-21285"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-33747"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-33748"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-33997"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-34040"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-41567"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-41568"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-42306"
+    }
+  ]
+}
