@@ -1,0 +1,2154 @@
+{
+  "action": "In general, a standard system update will make all the necessary changes.",
+  "cves": [
+    "https://launchpad.net/bugs/2191534"
+  ],
+  "description": "USN-9753-1 fixed vulnerabilities in CUPS. Unfortunately, the additional\nvalidation of IPP responses in the CUPS library introduced a regression\nthat caused applications to stop listing local printers when any printer\nhad an invalid attribute value, such as a location that contained invalid\ncharacters. This update reverts that validation until a complete fix is\navailable.\n\nWe apologize for the inconvenience.\n\nOriginal advisory details:\n\n Ariel Silver discovered that CUPS incorrectly handled username comparisons\nduring authorization checks. A local attacker could possibly use this issue\nto gain unauthorized access to restricted operations. This issue only\naffected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, and Ubuntu 20.04 LTS.\n(CVE-2026-27447)\n\n Asim Viladi Oglu Manizada discovered that CUPS incorrectly handled notify-\nrecipient-uri values in the RSS notifier. A remote attacker could possibly\nuse this issue to overwrite lp-writable files and cause a denial of\nservice. This issue only affected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, and\nUbuntu 20.04 LTS. (CVE-2026-34978)\n\n Jacob Newman discovered that CUPS incorrectly handled filter option\nstrings  when processing job attributes. An attacker could possibly use\nthis issue  to cause CUPS to crash, resulting in a denial of service, or\nexecute  arbitrary code. This issue only affected Ubuntu 16.04 LTS, Ubuntu\n18.04  LTS, and Ubuntu 20.04 LTS. (CVE-2026-34979)\n\n Asim Viladi Oglu Manizada discovered that CUPS incorrectly handled page-\nborder values in shared PostScript queues. A remote attacker could possibly\nuse this issue to execute arbitrary code. The original fix for this issue\nin Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, and Ubuntu 26.04 LTS was incomplete,\nas CUPS still passed newline characters in octetString values to print\nfilters. This update also prevents print filters from setting Foomatic PPD\nkeywords. (CVE-2026-34980)\n\n Tomer Fichman discovered that CUPS incorrectly handled negative job-\npassword-supported values. A local attacker could possibly use this issue\nto cause CUPS to crash, resulting in a denial of service. This issue only\naffected Ubuntu 18.04 LTS and Ubuntu 20.04 LTS. (CVE-2026-39314)\n\n Tomer Fichman discovered that CUPS incorrectly handled temporary printer\ndeletion. An attacker could possibly use this issue to cause CUPS to crash,\nresulting in a denial of service, or execute arbitrary code. This issue\nonly affected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, and Ubuntu 20.04 LTS.\n(CVE-2026-39316)\n\n Tomer Fichman discovered that CUPS incorrectly handled certain malformed\nSNMP responses. An attacker could possibly use this issue to obtain\nsensitive information. This issue only affected Ubuntu 16.04 LTS, Ubuntu\n18.04 LTS, and Ubuntu 20.04 LTS. (CVE-2026-41079)\n\n It was discovered that the CUPS IPP backend did not properly sanitize\ncontrol characters in status messages received from printers. A malicious\nprinter could possibly use this issue to inject PPD keywords and execute\narbitrary code as the lp user. (CVE-2026-55453)\n\n It was discovered that CUPS incorrectly handled temporary PPD files when\nadding or modifying printers. A local attacker in the lp group could\npossibly use this issue to overwrite arbitrary files. (CVE-2026-55480)\n\n It was discovered that CUPS did not properly validate the attributes-\nnatural-language value when printing banner pages. An attacker could\npossibly use this issue to obtain sensitive information. (CVE-2026-61702)\n\n It was discovered that CUPS used an incorrect data type for UTF-32 strings\non 64-bit systems, which could lead to an out-of-bounds read when\nprocessing SNMP supply descriptions. A malicious printer could possibly use\nthis issue to obtain sensitive information. (CVE-2026-87875)\n\n It was discovered that the CUPS mailto notifier did not properly validate\nemail addresses before passing them to sendmail. When email notifications\nwere configured, a remote attacker could possibly use this issue to execute\narbitrary commands. (CVE-2026-105326)\n\n It was discovered that CUPS incorrectly handled job ticket comments\nembedded in print documents. A remote attacker could possibly use this\nissue to cause CUPS to crash, resulting in a denial of service. This update\ndisables support for job ticket comments by default. (CVE-2026-107655)\n\n It was discovered that CUPS did not properly handle job submission\ntimeouts  while a Send-Document request was in progress. A remote attacker\ncould  possibly use this issue to cause CUPS to stop accepting new print\njobs,  resulting in a denial of service. (CVE-2026-107885)\n\n It was discovered that CUPS incorrectly handled memory when modifying\nprinter classes, which could lead to a double free. An attacker with print\nadministrator privileges could possibly use this issue to cause CUPS to\ncrash, resulting in a denial of service. (CVE-2026-107886)\n\n It was discovered that CUPS did not properly handle jobs for temporary\nprinters that had been automatically deleted. An attacker could possibly\nuse these issues to cause CUPS to crash, resulting in a denial of service,\nor possibly execute arbitrary code. These issues only affected Ubuntu 18.04\nLTS, Ubuntu 20.04 LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 26.04\nLTS, and Ubuntu 26.10. (CVE-2026-107888)\n\n It was discovered that CUPS incorrectly handled repeated group tags in job\ncreation requests. A remote attacker could possibly use this issue to cause\nCUPS to crash, resulting in a denial of service. (CVE-2026-107890)\n\n Marco Ventura, Andrea Carlo Maria Dattola, and Massimiliano Brolli\ndiscovered that CUPS did not properly handle clients that stopped sending\ndata during chunked HTTP requests. An unauthenticated attacker could\npossibly use this issue to exhaust the available client connections,\nresulting in a denial of service. This update mitigates the issue by\nclosing stalled client connections sooner. (CVE-2026-118978)\n\n It was discovered that the CUPS scheduler did not properly validate\ncertain  IPP requests and attributes, which could lead to an infinite loop,\nuse-  after-free, NULL pointer dereference, out-of-bounds read, or heap-\nbased  buffer overflow conditions. An attacker could possibly use these\nissues to  cause CUPS to crash or stop responding, resulting in a denial of\nservice,  or possibly execute arbitrary code.\n\n It was discovered that the CUPS network backends did not properly check\nbuffer sizes when processing SNMP supply levels and names, which could lead\nto stack-based buffer overflows. An attacker on the local network could\npossibly use these issues to cause CUPS print backends to crash, resulting\nin a denial of service.\n\n It was discovered that the CUPS library did not properly validate certain\nIPP responses from printers and servers. A malicious printer or server\ncould possibly use these issues to cause CUPS to crash, resulting in a\ndenial of service, or change a user's default printer.\n\n It was discovered that CUPS could send local authentication certificates\nto  a local socket controlled by an attacker. A local attacker could\npossibly  use these issues to obtain the root certificate and gain\nadministrative  access to CUPS. These issues only affected Ubuntu 18.04\nLTS, Ubuntu 20.04  LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 26.04\nLTS, and Ubuntu  26.10.\n\n It was discovered that CUPS used predictable random numbers when creating\nlocal authentication certificates. A local attacker could possibly use this\nissue to guess the root certificate and gain administrative access to CUPS.\nThis issue only affected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, Ubuntu 20.04\nLTS, and Ubuntu 22.04 LTS.\n\n It was discovered that CUPS did not apply the printer's operation policy\nto  CUPS-Get-Document requests. A remote attacker could possibly use this\nissue  to obtain the contents of other users' print jobs.\n\n It was discovered that CUPS did not limit recursion when parsing nested\ncollections in IPP messages. An unauthenticated attacker could possibly use\nthis issue to cause CUPS to crash, resulting in a denial of service. This\nissue only affected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, Ubuntu 20.04 LTS,\nUbuntu 22.04 LTS, and Ubuntu 24.04 LTS.\n\n This update also fixes a regression introduced by USN-8578-1 in Ubuntu\n16.04 LTS. That update caused CUPS to crash or stop responding when a print\njob had options that contained spaces or control characters, such as when\nprinting a file whose name contained a space. It also caused CUPS to ignore\nall but the first PPD keyword in status messages from print filters.",
+  "id": "USN-9753-2",
+  "isummary": "USN-9753-1 introduced a regression in CUPS.",
+  "releases": {
+    "bionic": {
+      "allbinaries": {
+        "cups": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "cups-bsd": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "cups-client": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "cups-common": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "cups-core-drivers": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "cups-daemon": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "cups-ipp-utils": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "cups-ppdc": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "cups-server-common": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "libcups2": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "libcups2-dev": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "libcupscgi1": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "libcupsimage2": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "libcupsimage2-dev": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "libcupsmime1": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        },
+        "libcupsppdc1": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        }
+      },
+      "binaries": {
+        "libcups2": {
+          "pocket": "esm-infra",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        }
+      },
+      "sources": {
+        "cups": {
+          "description": "Common UNIX Printing System(tm)",
+          "version": "2.2.7-1ubuntu2.10+esm13"
+        }
+      }
+    },
+    "focal": {
+      "allbinaries": {
+        "cups": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "cups-bsd": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "cups-client": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "cups-common": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "cups-core-drivers": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "cups-daemon": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "cups-ipp-utils": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "cups-ppdc": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "cups-server-common": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "libcups2": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "libcups2-dev": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "libcupsimage2": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        },
+        "libcupsimage2-dev": {
+          "pocket": "esm-infra",
+          "source": "cups",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        }
+      },
+      "binaries": {
+        "libcups2": {
+          "pocket": "esm-infra",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        }
+      },
+      "sources": {
+        "cups": {
+          "description": "Common UNIX Printing System(tm)",
+          "version": "2.3.1-9ubuntu1.9+esm7"
+        }
+      }
+    },
+    "jammy": {
+      "allbinaries": {
+        "cups": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "cups-bsd": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "cups-client": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "cups-common": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "cups-core-drivers": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "cups-daemon": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "cups-ipp-utils": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "cups-ppdc": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "cups-server-common": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "libcups2": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "libcups2-dev": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "libcupsimage2": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        },
+        "libcupsimage2-dev": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.1op1-1ubuntu4.24"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-common_2.4.1op1-1ubuntu4.24_all.deb": {
+              "md5": "70e9da861ef2073488d7bb9693490719",
+              "size": 256592
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-server-common_2.4.1op1-1ubuntu4.24_all.deb": {
+              "md5": "9d13ab92d1c679b2e2fe119a44b7c5da",
+              "size": 404590
+            }
+          }
+        },
+        "amd64": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-bsd_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "db5f84178106253115fda0e1877729b6",
+              "size": 36966
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-client_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "e03fc3abcaeb22199ecbe4573d3cc741",
+              "size": 126612
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-core-drivers_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "c1a87aa88bfa4426d3ced8b362b9cf86",
+              "size": 29116
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-daemon_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "eccad987f87e3d4a77f347ea69151fd8",
+              "size": 330814
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ipp-utils_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "5f75a0f81a30f413027b0e0c07162079",
+              "size": 191842
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ppdc_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "fc1c89d2df4f074a5bc4c15a442b72d9",
+              "size": 97794
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "633790d35bb8c4e97928b59f0c38c19f",
+              "size": 270182
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2-dev_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "5d5c55c05282b5885ed23c82b2be2663",
+              "size": 322510
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "f0810165d08dbbaaa651912b8d1f1f5d",
+              "size": 267468
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2-dev_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "f39b5e25b6e6df4e348055d3b63eef05",
+              "size": 6632
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2_2.4.1op1-1ubuntu4.24_amd64.deb": {
+              "md5": "6b472c3b98456f92158149f0b20d9cee",
+              "size": 6182
+            }
+          }
+        },
+        "arm64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "d8e321daf00e9cc8a2239b3c8af13f49",
+              "size": 36848
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "97a1516914136aace52c434488442220",
+              "size": 124772
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "9dd7d885a7d51b3065b2b10dd9fa8017",
+              "size": 28758
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "f10b5bb326b7d6cc854911095c23fe80",
+              "size": 322358
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "0f3e59311235abb37a56698209bfbacc",
+              "size": 188944
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "d677555181d7629d8586424416f381df",
+              "size": 93560
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "e84dc59caad0041bdc53583ee9ec32b9",
+              "size": 265014
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "a684af371a8d051366e809657059395d",
+              "size": 327824
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "deca91734ae82797b85250b06fb7ad30",
+              "size": 267392
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "ef31f530731319b3e525233b1acac618",
+              "size": 6564
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2_2.4.1op1-1ubuntu4.24_arm64.deb": {
+              "md5": "4ebba9ab0226e843650a040c260f6d72",
+              "size": 6030
+            }
+          }
+        },
+        "armhf": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "50d6331719631f40ea98184a8b9737f5",
+              "size": 35532
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "fd15b198465c85f35b2e5ee405f9541a",
+              "size": 123798
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "46cc0490523653320efe65613f070064",
+              "size": 29162
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "daff3439bc17f4f392ee742633bef1ec",
+              "size": 316922
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "5f42371459f7d9b50cd61d1a37997327",
+              "size": 188332
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "df1ae2c028902029326e1aa91ae4ce98",
+              "size": 91182
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "65011d085493c6bf0845dc1e7edcd4a6",
+              "size": 264002
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "1cea721eeaec97980defe46e98712dea",
+              "size": 298534
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "61b1c4ec86fcaecf8cb91cc2bd427c42",
+              "size": 240826
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "e639f7645880122cd8487b4f94e4d679",
+              "size": 6252
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2_2.4.1op1-1ubuntu4.24_armhf.deb": {
+              "md5": "3e81bac105ccff8cb8517f0945d31ed3",
+              "size": 5650
+            }
+          }
+        },
+        "i386": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-bsd_2.4.1op1-1ubuntu4.24_i386.deb": {
+              "md5": "0294040446603704ed7a7577a8a2f954",
+              "size": 37126
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-client_2.4.1op1-1ubuntu4.24_i386.deb": {
+              "md5": "b8e07f849d7372581390d5b56a92c322",
+              "size": 128482
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-daemon_2.4.1op1-1ubuntu4.24_i386.deb": {
+              "md5": "5208b51022e769fe8b91d1de9c89f2e6",
+              "size": 348048
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ipp-utils_2.4.1op1-1ubuntu4.24_i386.deb": {
+              "md5": "b65f4f5528e74f5ba8c200d07991eb30",
+              "size": 199272
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ppdc_2.4.1op1-1ubuntu4.24_i386.deb": {
+              "md5": "ee8e07fb2b6794422777eaa31d87d9f6",
+              "size": 104562
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2-dev_2.4.1op1-1ubuntu4.24_i386.deb": {
+              "md5": "05731acf966f0ef64d574ae6069d5edb",
+              "size": 351646
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2_2.4.1op1-1ubuntu4.24_i386.deb": {
+              "md5": "ab31b2691d3aff8cc5e57e7397335cd1",
+              "size": 286964
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2-dev_2.4.1op1-1ubuntu4.24_i386.deb": {
+              "md5": "4ae500c0996fa341ce69b74a02858efa",
+              "size": 7056
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2_2.4.1op1-1ubuntu4.24_i386.deb": {
+              "md5": "7adb6db5285bb74383e568976d235d7e",
+              "size": 6528
+            }
+          }
+        },
+        "ppc64el": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "87d6754d7c2c923ef46eb8430b7b3104",
+              "size": 38882
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "cc69a78a11b25204e392cc0f3f772dfd",
+              "size": 138518
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "bf28455ecb47dfaa8b8274e563017685",
+              "size": 32358
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "4e6caa9d4f57b883efbf81469bf02427",
+              "size": 371232
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "4a990d3009fd224bedf9da302ab6ee99",
+              "size": 206626
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "389e6d06d8371573a68f2012c24da5b4",
+              "size": 117164
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "291994c020a3c45ac15732763fc52550",
+              "size": 300912
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "26e1e35822cedefdfff60e6df8dc1176",
+              "size": 395182
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "633d80521bec38d5055837fd376f1a0d",
+              "size": 334078
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "b927fd95118e6eef83a7de9233633306",
+              "size": 6802
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2_2.4.1op1-1ubuntu4.24_ppc64el.deb": {
+              "md5": "cd678a66d67aa4d1dacacdbd6c4b026b",
+              "size": 6332
+            }
+          }
+        },
+        "riscv64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "9fdfe406b8c4f5ecdf0715ad8693d525",
+              "size": 35752
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "e39cf70b319c9c34bcaa5909abc5b0d8",
+              "size": 122942
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "029f4314363b415d9ad36186384a7fab",
+              "size": 29356
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "a20063be07003237816bf8020045856f",
+              "size": 319094
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "4ff4401d89bed9cd960cb58b1c9b9136",
+              "size": 186952
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "186b0371cea426d8a029b04cead8924f",
+              "size": 99310
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "a5a17469d80d35d67d9f6788d8ab7082",
+              "size": 271038
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "d0c43a80c52bccc988588da9292697d2",
+              "size": 702270
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "a7d0f638ed4dc579f510d6895caf6231",
+              "size": 244786
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "d25279dd39229d0576ec99eae99a38f1",
+              "size": 7566
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2_2.4.1op1-1ubuntu4.24_riscv64.deb": {
+              "md5": "edb200db5bb126d157b2d18547f0ce96",
+              "size": 5646
+            }
+          }
+        },
+        "s390x": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "74b6808fa094943899c968e9bc3b3b92",
+              "size": 36980
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "d72a81796cc1d1e043c6463a7df488a6",
+              "size": 126270
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "06696ff21d802ed7e9577c6e1689afdc",
+              "size": 27842
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "904a7dd4382838041921b3811ba6d205",
+              "size": 315762
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "11388de3a343e5747646e0d34a75d443",
+              "size": 188816
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "395531bf203e67e59bc9a2f1f63b4844",
+              "size": 92622
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "26ffd27fc2e9c0c0cd49ba83a88cdee4",
+              "size": 264076
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "94f7dd0d4a1c3bc2afb22ac0411f8a43",
+              "size": 317406
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "5c57ca19c03db8e01839948a9f4ebf09",
+              "size": 257736
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "bdede1e8357927006872f40bbe919585",
+              "size": 6598
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2_2.4.1op1-1ubuntu4.24_s390x.deb": {
+              "md5": "e57ce41c0a9f9ec40393ad001d1d94ed",
+              "size": 6094
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24.debian.tar.xz": {
+              "md5": "01ab16cdef92b1675c50afefa9b08764",
+              "size": 403716
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24.dsc": {
+              "md5": "b3ef09f51cf1763d03701f262a0ce7eb",
+              "size": 3139
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.1op1.orig.tar.gz": {
+              "md5": "c2e5143d06f21e19ea2b73913185656f",
+              "size": 8113914
+            }
+          }
+        }
+      },
+      "binaries": {
+        "libcups2": {
+          "pocket": "security",
+          "version": "2.4.1op1-1ubuntu4.24"
+        }
+      },
+      "sources": {
+        "cups": {
+          "description": "Common UNIX Printing System(tm)",
+          "version": "2.4.1op1-1ubuntu4.24"
+        }
+      }
+    },
+    "noble": {
+      "allbinaries": {
+        "cups": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "cups-bsd": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "cups-client": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "cups-common": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "cups-core-drivers": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "cups-daemon": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "cups-ipp-utils": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "cups-ppdc": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "cups-server-common": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "libcups2-dev": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "libcups2t64": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "libcupsimage2-dev": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        },
+        "libcupsimage2t64": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.7-1.2ubuntu7.17"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-common_2.4.7-1.2ubuntu7.17_all.deb": {
+              "md5": "8acc73c5d4b37c7662f86cbb897481f2",
+              "size": 266654
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-server-common_2.4.7-1.2ubuntu7.17_all.deb": {
+              "md5": "b5e9b37386c394ef37136d9e44d734cc",
+              "size": 423390
+            }
+          }
+        },
+        "amd64": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-bsd_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "36e9ee9c205f1441ce71bc1082dde59c",
+              "size": 42208
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-client_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "35bf12acf7ad0253ecd6bc26460d2aaf",
+              "size": 153560
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-core-drivers_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "0e245ee8cb4a9f004c08d1d122d89ab1",
+              "size": 29528
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-daemon_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "71199494faf7bb08745ad88590acb079",
+              "size": 365418
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ipp-utils_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "dc22b5b2ae9ff106cffaa999c9a98cd5",
+              "size": 232844
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ppdc_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "35e7de7772cc181ee1c8df62ecee4c54",
+              "size": 119414
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "d07e1acfad72fa2e1b374a2359e2373e",
+              "size": 291900
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2-dev_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "dd86afd94ce6aa64388abdafcbe9f757",
+              "size": 324990
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "13b8185d7acbab66eeb3d4a4b577e33a",
+              "size": 275296
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2-dev_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "4de7e9fa339ece5a1cc0199cc37771f8",
+              "size": 6664
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2t64_2.4.7-1.2ubuntu7.17_amd64.deb": {
+              "md5": "4086628086bf9b33b3712f0b641f453c",
+              "size": 6694
+            }
+          }
+        },
+        "arm64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "fc10199527916b906765c0e0c44df254",
+              "size": 41986
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "70c0e47be7c5a3a228466d81b92bcced",
+              "size": 150520
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "e320d6d857e74e445d50018b6bd8f408",
+              "size": 29110
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "341e0d0867dd274c425054ec162a3515",
+              "size": 358892
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "6ba5583c8e19be2ceb4d961607b47609",
+              "size": 230722
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "1618e692a991a85cf3ea4183bd6afab1",
+              "size": 117282
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "20a73f4f62b085483db1373b1a5bc31f",
+              "size": 286892
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "7db7dbdfe9c5371eddfe6bef307aa43b",
+              "size": 332958
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "58c83b4d0350c357ea52b99833d4e00a",
+              "size": 278718
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "ae5ada10449f225f6dd4320879ce7108",
+              "size": 6696
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.7-1.2ubuntu7.17_arm64.deb": {
+              "md5": "f53ae95f05dce180ee01f61090ad6bb3",
+              "size": 6466
+            }
+          }
+        },
+        "armhf": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "b53ba7a678fed0d85b6bc30355948b55",
+              "size": 40858
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "1e6c91a11d684fd6696576d928d1e240",
+              "size": 149932
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "feb50de8fb97708b9d2518ae15e8ba6d",
+              "size": 29068
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "73b254ed0edde8267686ee12b7cd721d",
+              "size": 352418
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "0c98f37618249885e822f11a35722564",
+              "size": 230054
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "7225f7c5720a69972e0b23a73bb50e44",
+              "size": 113644
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "dae2ff2531d7685d6263337c87723e1d",
+              "size": 284618
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "5cbe7ef0482d3d28b267fe656d99aa0a",
+              "size": 299390
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "e5657e43591644cc745e2f4a7b834d29",
+              "size": 245162
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "1beb76da6d097beb8a7437aef0f2b40c",
+              "size": 6274
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.7-1.2ubuntu7.17_armhf.deb": {
+              "md5": "4661dda4e464ed97b58d460a41d2cfa5",
+              "size": 6120
+            }
+          }
+        },
+        "i386": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-bsd_2.4.7-1.2ubuntu7.17_i386.deb": {
+              "md5": "a3f48353eb28320cf7a1818e91c68d06",
+              "size": 42216
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-client_2.4.7-1.2ubuntu7.17_i386.deb": {
+              "md5": "8e04e06834a173357fb898026faba7b2",
+              "size": 153914
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-daemon_2.4.7-1.2ubuntu7.17_i386.deb": {
+              "md5": "7a1892934463eb3a8a90ae40cabc8c5a",
+              "size": 383130
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ipp-utils_2.4.7-1.2ubuntu7.17_i386.deb": {
+              "md5": "4367d483ea8f31b91bf037f841089bb7",
+              "size": 241838
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ppdc_2.4.7-1.2ubuntu7.17_i386.deb": {
+              "md5": "a4409738c56dcba19a1bac508d1a2b17",
+              "size": 126728
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2-dev_2.4.7-1.2ubuntu7.17_i386.deb": {
+              "md5": "936c4ef96a93e80d18aa54e9ad2145a4",
+              "size": 356264
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2t64_2.4.7-1.2ubuntu7.17_i386.deb": {
+              "md5": "c26f4ebcdb086a79a6f8d4c43bc7efac",
+              "size": 295260
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2-dev_2.4.7-1.2ubuntu7.17_i386.deb": {
+              "md5": "1c7953079c9a49762a38db15d90d21a3",
+              "size": 7194
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2t64_2.4.7-1.2ubuntu7.17_i386.deb": {
+              "md5": "60e165e3fd662a79ad93f48c9c49464d",
+              "size": 6912
+            }
+          }
+        },
+        "ppc64el": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "fccfd60a77180f98f4d9b9c1a3158eac",
+              "size": 44386
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "748a94523fc8d54f73ccb1c7559f7e29",
+              "size": 166356
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "3f8e7267f842ac5fd52012114d89deb1",
+              "size": 33212
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "085037e7858d5eede9802ab37960ee67",
+              "size": 407958
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "8c146b7c1ab43346fdf8cb31ead4a66a",
+              "size": 252826
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "4ed2a2d0c776b5ccd35fa90aa7080d26",
+              "size": 140090
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "11ec7fd7c979e792ce81648834035bab",
+              "size": 336454
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "25fc08d19f271a6245363bf0e97c47b1",
+              "size": 408566
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "d4e9a0950538f99ce1bd5b5a0a5a74e9",
+              "size": 349704
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "cdab623e577d6c424899c7641419591f",
+              "size": 6822
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.7-1.2ubuntu7.17_ppc64el.deb": {
+              "md5": "7908805890c1f7f91a26732d259bcfc2",
+              "size": 6652
+            }
+          }
+        },
+        "riscv64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "01b5889070c6e842c87d9cb824a3d203",
+              "size": 42304
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "a92c0399a34a0063fde9d40a6cb35c08",
+              "size": 154158
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "0e99f2c100e2898ce788c9d0635f2104",
+              "size": 31848
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "847ea541f9965e5d9ba307105d80fea7",
+              "size": 369426
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "be611642bd4d73c72c8851f25b880dbe",
+              "size": 232932
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "d5a4c08a9a9d4ae06a7d17474c9be340",
+              "size": 124844
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "0ee885a970638985c90dcec2034329b8",
+              "size": 308158
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "79ab87fff0c8ac5ba2401788ef82d552",
+              "size": 772586
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "d2a68b33a51a95a57f49411fcb1bf745",
+              "size": 288780
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "fc3fd01375f784cfe68ab20d9805eceb",
+              "size": 8260
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.7-1.2ubuntu7.17_riscv64.deb": {
+              "md5": "2803d59d6f4fbb104867070bc4968b70",
+              "size": 6484
+            }
+          }
+        },
+        "s390x": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "8ae2708d78f420b105ae500eccf4e56a",
+              "size": 42932
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "04656bcde4d8354a195e53000f3f82ed",
+              "size": 158784
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "16fea6e33dae31c3e3ba9de4ef31dfb7",
+              "size": 28944
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "e6ac56b9063e599a282dcde75da49b9b",
+              "size": 366706
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "eb6b574488d8b5824f91de76ef17ee34",
+              "size": 237240
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "9e1d0b381e01b0bd4ff0e8bf25611a47",
+              "size": 120278
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "d10e027a028192745fd5dd3dc4a4da84",
+              "size": 301032
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "4e9c4b92502193f4b70451d6137909c9",
+              "size": 338632
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "b713d6ddcbcee399cd5a179ecdfb3f95",
+              "size": 286692
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "94b68499a2955fd1710f5d6db07df360",
+              "size": 6626
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.7-1.2ubuntu7.17_s390x.deb": {
+              "md5": "8e1296ee62a65819bb10edf3a45b9982",
+              "size": 6560
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.7-1.2ubuntu7.17.debian.tar.xz": {
+              "md5": "9b0660eec0dd82366d0087603638d67c",
+              "size": 446992
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.7-1.2ubuntu7.17.dsc": {
+              "md5": "e65b516bf7101eedd5f1251a588f200f",
+              "size": 3192
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.7.orig.tar.gz": {
+              "md5": "e0a5ddbf53dfad41da26fc1ef60b2256",
+              "size": 8134809
+            }
+          }
+        }
+      },
+      "binaries": {
+        "libcups2t64": {
+          "pocket": "security",
+          "version": "2.4.7-1.2ubuntu7.17"
+        }
+      },
+      "sources": {
+        "cups": {
+          "description": "Common UNIX Printing System(tm)",
+          "version": "2.4.7-1.2ubuntu7.17"
+        }
+      }
+    },
+    "resolute": {
+      "allbinaries": {
+        "cups": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "cups-bsd": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "cups-client": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "cups-common": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "cups-core-drivers": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "cups-daemon": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "cups-ipp-utils": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "cups-ppdc": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "cups-server-common": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "libcups2-dev": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "libcups2t64": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "libcupsimage2-dev": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        },
+        "libcupsimage2t64": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu1.6"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-common_2.4.16-1ubuntu1.6_all.deb": {
+              "md5": "b445dc44162204823b36701d91e427ba",
+              "size": 276444
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-server-common_2.4.16-1ubuntu1.6_all.deb": {
+              "md5": "95dc6548f4f5478fde6f6cd2ce891bef",
+              "size": 418234
+            }
+          }
+        },
+        "amd64": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "2596988c085438f422e3e71c3a3365b4",
+              "size": 42328
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-client_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "c524563e875f266868a154836dc3649c",
+              "size": 153644
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "2a01f318b8182f524ba5404f14f53212",
+              "size": 28970
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "87eda0e58e4e90ed4bb90ba5136c7653",
+              "size": 367790
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "54f76002def16a96f0897d56a28adb13",
+              "size": 231894
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "0214dfcc1f1b4e4eb29c56506c9f6a16",
+              "size": 120532
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "adc79f2c85ce67aff26b8f5fe8fd216e",
+              "size": 292514
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "35e6950ef7ad17b70e27e5b534429ac9",
+              "size": 327344
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "ea5acf57015fd735ba208677974cd8bb",
+              "size": 271142
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "115215832fae57543337ae0dde5be98e",
+              "size": 6672
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu1.6_amd64.deb": {
+              "md5": "4fe259e341cedaca9d3b2141da496741",
+              "size": 6736
+            }
+          }
+        },
+        "amd64v3": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "4828a4521d1412501885e6744ea1e083",
+              "size": 42358
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-client_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "59bfde746c2f27a99a86d435c4692609",
+              "size": 153710
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "806e63a4fcbb4d7a730f15c70370f64e",
+              "size": 29016
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "c0f534eccf6750c7eedac8f20db5d07e",
+              "size": 368252
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "b190b7f54273df41777b36ef07591af4",
+              "size": 232272
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "a1cc4eeaf1c5544d1b5503ee71db8832",
+              "size": 120920
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "cd3568ea619b0dda30cb8e30e7e3420e",
+              "size": 293538
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "0a697baba3c06a8177049c216f439dcd",
+              "size": 329090
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "664b7cd195d965d52c3f316097b66e72",
+              "size": 272230
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "89f83e043f63afa6f4ff81330061a2af",
+              "size": 6828
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu1.6_amd64v3.deb": {
+              "md5": "54b61f742a6a777d54a9bcbc8934ca09",
+              "size": 6894
+            }
+          }
+        },
+        "arm64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "76a6090dbaf52cfaed82b7031327a517",
+              "size": 42034
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "24639312563fc997d31086c9fea0e20a",
+              "size": 151810
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "f4d6acc26e9b06989bbc3ca4176dfbdc",
+              "size": 28846
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "4a8497e0ce2f58419591c26f541d765f",
+              "size": 361720
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "190c63744ada3a9add54ca63e19e3127",
+              "size": 229480
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "fc4856a38b9f68cf30e4adc3f624516c",
+              "size": 116790
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "a2c5a105a37acb06e7063b423e5bf3b3",
+              "size": 286270
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "0143860133930247eda54b7c0fd769a4",
+              "size": 333334
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "79141b16113d6f5193604aa9e037a6c2",
+              "size": 268704
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "5c3aa4f6a6075d7ce1a285ad6aebacb7",
+              "size": 6724
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu1.6_arm64.deb": {
+              "md5": "479fc10263932377ebe1aefeca4b45d4",
+              "size": 6624
+            }
+          }
+        },
+        "armhf": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "b943828ede82448eae5afbf3b56a6adf",
+              "size": 41060
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "aefacef0033b6174b87c23aed92c9f5c",
+              "size": 151906
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "b4bb22483cbccd0d1ba8288b1cd4858f",
+              "size": 29468
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "33662e91df1b1f8d440fc411e895a1dd",
+              "size": 357274
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "88a18ec6ba8a5a78f577cbccf01ffcef",
+              "size": 229552
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "e783579ed8b023f4fab729bb4c495814",
+              "size": 115078
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "a696d247343c88f0a538bec68f4bf0e6",
+              "size": 285708
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "a985b9ef4908d2b2995eb991d7a31ba6",
+              "size": 303052
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "abbbfb3cc1ee97cad6a06afc1dd480ce",
+              "size": 239960
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "b71a933b4b044dba3d5d6d0745b67b75",
+              "size": 6298
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu1.6_armhf.deb": {
+              "md5": "3481db3f2195d770dd8e3d97e8df13a5",
+              "size": 6204
+            }
+          }
+        },
+        "i386": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu1.6_i386.deb": {
+              "md5": "751d416b0b1deb8c06c4df772fbc826a",
+              "size": 42370
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-client_2.4.16-1ubuntu1.6_i386.deb": {
+              "md5": "8f12164cdc6fede312a6d3a7d623361a",
+              "size": 155988
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu1.6_i386.deb": {
+              "md5": "ceb809193f1ed23b770f1e13b5361cc0",
+              "size": 388194
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu1.6_i386.deb": {
+              "md5": "5242808a5f513656c4f47cfdb339e5a1",
+              "size": 241104
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu1.6_i386.deb": {
+              "md5": "a5b7b73a6e3577e1e7abc7ba21f89a40",
+              "size": 127946
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu1.6_i386.deb": {
+              "md5": "f313653452ee877f7f7cbff361f961ef",
+              "size": 359104
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu1.6_i386.deb": {
+              "md5": "bed0696569e2db5490d15e98494a54e7",
+              "size": 289874
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu1.6_i386.deb": {
+              "md5": "ca9b7cc3028c866bff59a21747388da6",
+              "size": 7226
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu1.6_i386.deb": {
+              "md5": "9fda5ec03d0133a845df67831dccc22d",
+              "size": 7002
+            }
+          }
+        },
+        "ppc64el": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "7034ed88aef3440a7b21ae9b131d6ab7",
+              "size": 44598
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "a953f0b87c654e3ca7e1cf5d32ce3d8d",
+              "size": 168140
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "351e9ea785356bda9a135c5980c92194",
+              "size": 33078
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "190a9325c2a09c14f98f87cf6db05d08",
+              "size": 415310
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "daf70c343338b52f6d2aecffea7b24fc",
+              "size": 256074
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "87230d98dc72d26b6f08688679fc00c3",
+              "size": 143136
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "5d3a11bbe3b2588588bee517aa61bd54",
+              "size": 339156
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "df2a3594562b71db803a2ff2a329db73",
+              "size": 416910
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "dd58098b34173712dc6003a5302e40bf",
+              "size": 351552
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "3b7eab0c0b0d09c930c0d76bf3594ae7",
+              "size": 6808
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu1.6_ppc64el.deb": {
+              "md5": "c141b4ccac93422d65b7fcc493559f04",
+              "size": 6696
+            }
+          }
+        },
+        "riscv64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "88796ca14090818f81627e262d989ed0",
+              "size": 42726
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "c03d88521d39407b3be7c7bc772ab293",
+              "size": 156930
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "fd0ec6179a2dfebc078189b7da4b5509",
+              "size": 31438
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "c8b11424a4d266d0a6f19361615216f7",
+              "size": 374010
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "b40e51d746e2aba80c55b3882a4dbd33",
+              "size": 234596
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "5285c26885dd685eda3ec386589f96a5",
+              "size": 125452
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "385088a582a9fb402a6293852338c7e4",
+              "size": 307682
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "1a82bb4a3c18b45038f229221574eae0",
+              "size": 860276
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "43cee5927928535319309fc699df0b8f",
+              "size": 287584
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "b623bfd678be874352566b27cc420a94",
+              "size": 9088
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu1.6_riscv64.deb": {
+              "md5": "05933f2e65a7207fe13bf5288f4be745",
+              "size": 6710
+            }
+          }
+        },
+        "s390x": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "66b733df98b5336ab7b60cfc057dbd55",
+              "size": 43092
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "9dadbceedab02dced3e56eda91f82d6b",
+              "size": 159806
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "9f16469b26361fc18d3adebf5e07d47c",
+              "size": 28936
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "4c51bca4d24247bb524c8112df4fa861",
+              "size": 368970
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "19eb843acecbbf2802a2dbe168339812",
+              "size": 236324
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "50600adafe7e073e5cacb8204f27fc3e",
+              "size": 121354
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "375d06d6f0062e3520fa3989cf9870e7",
+              "size": 300180
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "40d5f3219d372178c2e889ed14936b00",
+              "size": 339000
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "95a1d1602c332837cb9fa30771109c00",
+              "size": 279058
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "8a026d736dc60d1586246df395f5375e",
+              "size": 6634
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu1.6_s390x.deb": {
+              "md5": "7901c48d03bf7af329cbbac4e3d85433",
+              "size": 6660
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu1.6.debian.tar.xz": {
+              "md5": "9d4f9e472394c08d4a00325d01a5bdda",
+              "size": 430420
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu1.6.dsc": {
+              "md5": "e20c7781114e2d189888d5034f5ed63f",
+              "size": 3447
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16.orig.tar.gz": {
+              "md5": "53cccb5d69eaed7e4c6fe66fa12b11c4",
+              "size": 8159166
+            }
+          }
+        }
+      },
+      "binaries": {
+        "libcups2t64": {
+          "pocket": "security",
+          "version": "2.4.16-1ubuntu1.6"
+        }
+      },
+      "sources": {
+        "cups": {
+          "description": "Common UNIX Printing System(tm)",
+          "version": "2.4.16-1ubuntu1.6"
+        }
+      }
+    },
+    "stonking": {
+      "allbinaries": {
+        "cups": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "cups-bsd": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "cups-client": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "cups-common": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "cups-core-drivers": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "cups-daemon": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "cups-ipp-utils": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "cups-ppdc": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "cups-server-common": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "libcups2-dev": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "libcups2t64": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "libcupsimage2-dev": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        },
+        "libcupsimage2t64": {
+          "pocket": "security",
+          "source": "cups",
+          "version": "2.4.16-1ubuntu3.3"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-common_2.4.16-1ubuntu3.3_all.deb": {
+              "md5": "e19c1526db5497bb60ea44908c008214",
+              "size": 276378
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-server-common_2.4.16-1ubuntu3.3_all.deb": {
+              "md5": "b467dbc3ec42706ef1e991ad360937cf",
+              "size": 418170
+            }
+          }
+        },
+        "amd64": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "2872448cfe6c49743668c828410baf40",
+              "size": 42336
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-client_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "f93bc4f002dfd7ccebad3aeb017dc2b6",
+              "size": 153628
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "1471f562d898453117db8bb49ef1cd36",
+              "size": 28974
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "7a0b35d6aa78840ef46325b2dc65d59d",
+              "size": 367758
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "bbce8c39b3f3391ac5398d6c99fb3d43",
+              "size": 231934
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "1e36b4a55d09214f672497f8c266dbb4",
+              "size": 120520
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "75eef451d72d219a4114eb0a0a5f9636",
+              "size": 292588
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "7691d382ee6631bc6fa9f53b9c40e82e",
+              "size": 327190
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "423292ec89c58bc5342646f0d264ed5d",
+              "size": 271062
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "28d943dae67d06074a59de25d78f7294",
+              "size": 6672
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu3.3_amd64.deb": {
+              "md5": "70a14d170ffabd41087a8dcab55d13d4",
+              "size": 6740
+            }
+          }
+        },
+        "amd64v3": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "812d8a128b76aef69e49501a6025ba4c",
+              "size": 42376
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-client_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "1b13de771184aa905cee35d400142820",
+              "size": 153644
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "f4b3dc23a926632ef92b733a2ed5e55e",
+              "size": 29020
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "035c106f694c59038ce33fb933bc945d",
+              "size": 368218
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "d8fdd539dced0c8c09d12ae8afd44f78",
+              "size": 232222
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "627107cd73abcf4aae7dce4f082fd296",
+              "size": 120920
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "737ff3d06696ad8883a61f88e6fae86b",
+              "size": 293544
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "d7ac414924e43cc1c4cd8914c8fd4312",
+              "size": 328874
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "6bd3721ced2094a0426606a083f95728",
+              "size": 272084
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "dcb1883208268fe07d9d891925b00b5d",
+              "size": 6828
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu3.3_amd64v3.deb": {
+              "md5": "0ff4a61cf6a06d60a79a13d137b00e74",
+              "size": 6890
+            }
+          }
+        },
+        "arm64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "09eb6503ea24770e5c063915f8000d62",
+              "size": 42138
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "7dad6916a372ca4308c141c765596475",
+              "size": 151788
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "a2483110e97955d6930e782be2986949",
+              "size": 28860
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "2b1632639473a53fda995a61e279f017",
+              "size": 361566
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "a8c73f62335a48e751f7eb97e810351d",
+              "size": 229376
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "eaeddf6b98d52d6e0a63604afe494eb5",
+              "size": 116830
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "5a23608b9a33e9b04830fa2d69974670",
+              "size": 286058
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "03d01184e311e0894836e442fc8d9060",
+              "size": 333354
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "86455426da26e717914cbafcfd94e912",
+              "size": 268960
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "c5b1d8f95ad89c02ba7e353f0ffef9ae",
+              "size": 6724
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu3.3_arm64.deb": {
+              "md5": "9acc1809f9b5bfc481cb8890b437b14b",
+              "size": 6632
+            }
+          }
+        },
+        "armhf": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "59b22d4869a48d03e412f6938ef859e8",
+              "size": 41082
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "4de6b0094bf77c68eebc44a508041d5e",
+              "size": 151894
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "5684e9b6b70949b219be19188d3637b8",
+              "size": 29466
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "5a36b51c9a16fd6f108c22fb67c87263",
+              "size": 357062
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "823e83dce8a245b519e345a02688dede",
+              "size": 229340
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "4bb7cc6e165f75b7b3de15aed9e3ce6b",
+              "size": 115058
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "61d1c6b89c37385a5f755a562b1d9266",
+              "size": 285754
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "caadf74305cd0767c993b64a1d50f76d",
+              "size": 303056
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "37ba440152f6e5e23389382b54c2972b",
+              "size": 239752
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "2fa0368f5c4f630619c17405f990dec8",
+              "size": 6298
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu3.3_armhf.deb": {
+              "md5": "1a452d3a0ede39f8a07bf0b67d50adc8",
+              "size": 6206
+            }
+          }
+        },
+        "i386": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu3.3_i386.deb": {
+              "md5": "fb2406ec9f8a555813d86b11ee202f27",
+              "size": 42394
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-client_2.4.16-1ubuntu3.3_i386.deb": {
+              "md5": "705962020079e55bb3de0aba0f1f3dd2",
+              "size": 155990
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu3.3_i386.deb": {
+              "md5": "e4c5d2ba056379d0aba7b963cca817c6",
+              "size": 388240
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu3.3_i386.deb": {
+              "md5": "0be30f5bba62d6f0f9700bb1288580ad",
+              "size": 241044
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu3.3_i386.deb": {
+              "md5": "d3785314ce21dadd0d7857d24fe57f35",
+              "size": 127928
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu3.3_i386.deb": {
+              "md5": "cf4325e878ffe302edab35ec4c7259dc",
+              "size": 359216
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu3.3_i386.deb": {
+              "md5": "aed8bbded9cf30e254517b0d776b4067",
+              "size": 289844
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu3.3_i386.deb": {
+              "md5": "0bd9a1a096faa457db9c1b8676338719",
+              "size": 7226
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu3.3_i386.deb": {
+              "md5": "51966476274186773a7e0bda2b3a3532",
+              "size": 7006
+            }
+          }
+        },
+        "ppc64el": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "98eb421fd1a18459cae3a70958bcd7bb",
+              "size": 44556
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "d1fd2b932371a382aa3f59db8f09d206",
+              "size": 168104
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "639fbc64024238a9ec3184a59694ba91",
+              "size": 33064
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "071bdc13dd43577b7c2df6d08b854e06",
+              "size": 415406
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "a47d318d688340accfcb3226548348b5",
+              "size": 256070
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "f131165c09225305ce1fd2f931a08b8d",
+              "size": 143158
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "49db7b29963d7bed9d9600a68ceb6286",
+              "size": 338748
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "d5301cc71f195f916d9f141877c50ab0",
+              "size": 416930
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "5d8bbcd069fa572c58f04416712ba132",
+              "size": 351418
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "3a5302eee1354a65528a3921a76d808d",
+              "size": 6810
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu3.3_ppc64el.deb": {
+              "md5": "d28b1caa28c98d6ba12c05fe1fd1d3bd",
+              "size": 6690
+            }
+          }
+        },
+        "riscv64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "fb8b6e43ecbbb4573f4db91a6cf04959",
+              "size": 42774
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "3c3cd79582526f5911cc5291a230fca6",
+              "size": 156904
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "e143143d571c3d3862a7ab31bf6c4b00",
+              "size": 31430
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "1c1b74a75689eb1d1a4683c85e137dac",
+              "size": 373872
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "224f7aefb62049a724bc947d5c44a40d",
+              "size": 234528
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "588901cda30937cc4859a6f651901982",
+              "size": 125458
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "61a1eb9153f4bcb693d6718298839cee",
+              "size": 307684
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "6ab38b529da28184491faeefe5215324",
+              "size": 860394
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "bc680a0d96c0335d9d22b7a1654384bd",
+              "size": 287454
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "88c69d9b51e723acab278fa7262690b8",
+              "size": 9088
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu3.3_riscv64.deb": {
+              "md5": "c202dbcd6d1855d7fdf884c685380098",
+              "size": 6710
+            }
+          }
+        },
+        "s390x": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-bsd_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "1161db492f605184171a1c5863b13877",
+              "size": 43124
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-client_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "e23a17959a5ba6fcf482c46c4cab3c84",
+              "size": 159812
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-core-drivers_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "0fd03d7d6e18474a57be04652b266ea0",
+              "size": 28940
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-daemon_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "62c42054b86bc2c694cf25408eba8d24",
+              "size": 368714
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ipp-utils_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "b427c42101aa2fb57acc08ffcbf657fc",
+              "size": 236210
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups-ppdc_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "7268b208c44ad7cc5ec31a896a69cb42",
+              "size": 121322
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/cups_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "c8744f82f3caa3d474d41b1ca312d041",
+              "size": 300212
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2-dev_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "2274c57cba0e6662ecaef25fb31e09b2",
+              "size": 339030
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcups2t64_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "8957068e0ff734121e9d922ac572bcf2",
+              "size": 278944
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2-dev_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "4d7031f717df009c8d8c5f537da9214e",
+              "size": 6634
+            },
+            "http://ports.ubuntu.com/pool/main/c/cups/libcupsimage2t64_2.4.16-1ubuntu3.3_s390x.deb": {
+              "md5": "1c4d17229163fff3af3e17b6944406a6",
+              "size": 6658
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu3.3.debian.tar.xz": {
+              "md5": "328ed300b48cebd261b0abcb0d9127b6",
+              "size": 430380
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu3.3.dsc": {
+              "md5": "9447f67ce96df02e9970db59f50659de",
+              "size": 3447
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16.orig.tar.gz": {
+              "md5": "53cccb5d69eaed7e4c6fe66fa12b11c4",
+              "size": 8159166
+            }
+          }
+        }
+      },
+      "binaries": {
+        "libcups2t64": {
+          "pocket": "security",
+          "version": "2.4.16-1ubuntu3.3"
+        }
+      },
+      "sources": {
+        "cups": {
+          "description": "Common UNIX Printing System(tm)",
+          "version": "2.4.16-1ubuntu3.3"
+        }
+      }
+    },
+    "xenial": {
+      "allbinaries": {
+        "cups": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "cups-bsd": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "cups-client": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "cups-common": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "cups-core-drivers": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "cups-daemon": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "cups-ipp-utils": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "cups-ppdc": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "cups-server-common": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "libcups2": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "libcups2-dev": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "libcupscgi1": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "libcupscgi1-dev": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "libcupsimage2": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "libcupsimage2-dev": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "libcupsmime1": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "libcupsmime1-dev": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "libcupsppdc1": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        },
+        "libcupsppdc1-dev": {
+          "pocket": "esm-infra-legacy",
+          "source": "cups",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        }
+      },
+      "binaries": {
+        "libcups2": {
+          "pocket": "esm-infra-legacy",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        }
+      },
+      "sources": {
+        "cups": {
+          "description": "Common UNIX Printing System(tm)",
+          "version": "2.1.3-4ubuntu0.11+esm16"
+        }
+      }
+    }
+  },
+  "summary": "cups regression",
+  "timestamp": 1796931464.95511,
+  "title": "CUPS regression"
+}
