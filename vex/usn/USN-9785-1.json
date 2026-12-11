@@ -1,0 +1,547 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/canonical/ubuntu-security-notices/blob/main/vex/usn/USN-9785-1",
+  "author": "Canonical Ltd.",
+  "timestamp": "2026-12-10T22:23:48.187420Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "@id": "https://ubuntu.com/security/notices/USN-9785-1",
+        "name": "USN-9785-1",
+        "description": "Younghyo Cho, Jaehun Lee, Bhabani Sankar Das, Shuaigangran Yue, Han Qiu, and Giovanni Mancino discovered that Mbed TLS did not enforce the client authentication policy of a virtual host when resuming a session that was established with a different virtual host. A remote attacker could possibly use this issue to bypass client certificate authentication. Server applications that share session caches or session ticket keys between virtual hosts with different client authentication policies must be updated to keep them separate, using new functions added by this update. (CVE-2026-93776)  Oleksii Oleksenko and Alvise de Faveri Tron discovered that Mbed TLS did not protect certain cipher operations against speculative execution side-channel attacks. A privileged local attacker could possibly use this issue to recover parts of encryption keys from software running in isolated environments, such as secure enclaves. This issue only affected Ubuntu 26.04 LTS. (CVE-2026-93833)  A. Pol discovered that Mbed TLS did not null-terminate the output when converting an empty X.509 distinguished name, such as an empty certificate subject or issuer, to a string. An attacker could possibly use this issue with a specially crafted certificate to cause certain applications using Mbed TLS to crash, resulting in a denial of service, obtain sensitive information, or possibly execute arbitrary code. (CVE-2026-115489)  It was discovered that Mbed TLS, when acting as a TLS client, incorrectly handled certain ServerHello messages, which could result in a TLS 1.3 handshake being completed without any secret key material. A remote attacker could possibly use this issue to obtain sensitive information, modify network traffic, or, in some configurations, impersonate a server. This issue only affected Ubuntu 26.04 LTS. (CVE-2026-115490)  Duong Gia Huy discovered that Mbed TLS, when acting as a TLS 1.3 server, did not free memory when rejecting certain session tickets. A remote attacker could possibly use this issue to cause Mbed TLS to consume excessive memory, leading to a denial of service. This issue only affected Ubuntu 26.04 LTS. (CVE-2026-115491)  It was discovered that Mbed TLS could speculatively execute its software implementation of AES and GCM, which is not resistant to timing attacks, even when hardware acceleration was available. A privileged local attacker could possibly use this issue to recover parts of encryption keys or plaintext through a side-channel attack. (CVE-2026-115493)  Duong Gia Huy and Giovanni Mancino discovered that Mbed TLS, when acting as a TLS 1.3 server, did not reset the state derived from the first ClientHello message after sending a HelloRetryRequest message, and allowed the requested server name to change in the second ClientHello message. A remote attacker could possibly use this issue to bypass the client certificate authentication required for a virtual host. This issue only affected Ubuntu 26.04 LTS. (CVE-2026-116375)  Satoru Kanno discovered that Mbed TLS did not fully normalize names when matching the issuer of a certificate revocation list (CRL) entry against the name of a certificate authority (CA). If a CRL encoded the issuer name differently than the CA certificate, an attacker could possibly use this issue to bypass certificate revocation checks. This update only documents this limitation and does not change how names are matched. CRLs should encode the CA name in the same way as the certificates issued by that CA. (CVE-2026-116462)",
+        "aliases": [
+          "CVE-2026-93776",
+          "CVE-2026-93833",
+          "CVE-2026-115489",
+          "CVE-2026-115490",
+          "CVE-2026-115491",
+          "CVE-2026-115493",
+          "CVE-2026-116375",
+          "CVE-2026-116462"
+        ]
+      },
+      "timestamp": "2026-12-10T19:23:09Z",
+      "products": [
+        {
+          "@id": "pkg:deb/ubuntu/mbedtls@2.28.0-1ubuntu0.1~esm3?arch=source&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7@2.28.0-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7@2.28.0-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7@2.28.0-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7@2.28.0-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7@2.28.0-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7@2.28.0-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.0-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.0-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.0-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.0-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.0-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.0-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.0-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.0-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.0-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.0-1ubuntu0.1~esm3?arch=i386&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.0-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.0-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.0-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14@2.28.0-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14@2.28.0-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14@2.28.0-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14@2.28.0-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14@2.28.0-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14@2.28.0-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1@2.28.0-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1@2.28.0-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1@2.28.0-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1@2.28.0-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1@2.28.0-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1@2.28.0-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1-dbgsym@2.28.0-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/mbedtls@2.28.8-1ubuntu0.1~esm3?arch=source&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64@2.28.8-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64@2.28.8-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64@2.28.8-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64@2.28.8-1ubuntu0.1~esm3?arch=i386&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64@2.28.8-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64@2.28.8-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64@2.28.8-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=i386&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto7t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.8-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.8-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.8-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.8-1ubuntu0.1~esm3?arch=i386&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.8-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.8-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@2.28.8-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.8-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.8-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.8-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.8-1ubuntu0.1~esm3?arch=i386&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.8-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.8-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@2.28.8-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64@2.28.8-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64@2.28.8-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64@2.28.8-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64@2.28.8-1ubuntu0.1~esm3?arch=i386&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64@2.28.8-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64@2.28.8-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64@2.28.8-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=i386&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls14t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64@2.28.8-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64@2.28.8-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64@2.28.8-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64@2.28.8-1ubuntu0.1~esm3?arch=i386&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64@2.28.8-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64@2.28.8-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64@2.28.8-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=amd64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=arm64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=armhf&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=i386&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=ppc64el&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=riscv64&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-1t64-dbgsym@2.28.8-1ubuntu0.1~esm3?arch=s390x&distro=esm-apps/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/mbedtls@3.6.5-0.1ubuntu2+esm2?arch=source&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16@3.6.5-0.1ubuntu2+esm2?arch=amd64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16@3.6.5-0.1ubuntu2+esm2?arch=amd64v3&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16@3.6.5-0.1ubuntu2+esm2?arch=arm64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16@3.6.5-0.1ubuntu2+esm2?arch=armhf&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16@3.6.5-0.1ubuntu2+esm2?arch=i386&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16@3.6.5-0.1ubuntu2+esm2?arch=ppc64el&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16@3.6.5-0.1ubuntu2+esm2?arch=riscv64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16@3.6.5-0.1ubuntu2+esm2?arch=s390x&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=amd64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=amd64v3&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=arm64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=armhf&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=i386&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=ppc64el&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=riscv64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedcrypto16-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=s390x&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@3.6.5-0.1ubuntu2+esm2?arch=amd64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@3.6.5-0.1ubuntu2+esm2?arch=amd64v3&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@3.6.5-0.1ubuntu2+esm2?arch=arm64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@3.6.5-0.1ubuntu2+esm2?arch=armhf&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@3.6.5-0.1ubuntu2+esm2?arch=i386&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@3.6.5-0.1ubuntu2+esm2?arch=ppc64el&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@3.6.5-0.1ubuntu2+esm2?arch=riscv64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-dev@3.6.5-0.1ubuntu2+esm2?arch=s390x&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@3.6.5-0.1ubuntu2+esm2?arch=amd64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@3.6.5-0.1ubuntu2+esm2?arch=amd64v3&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@3.6.5-0.1ubuntu2+esm2?arch=arm64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@3.6.5-0.1ubuntu2+esm2?arch=armhf&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@3.6.5-0.1ubuntu2+esm2?arch=i386&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@3.6.5-0.1ubuntu2+esm2?arch=ppc64el&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@3.6.5-0.1ubuntu2+esm2?arch=riscv64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls-doc@3.6.5-0.1ubuntu2+esm2?arch=s390x&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21@3.6.5-0.1ubuntu2+esm2?arch=amd64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21@3.6.5-0.1ubuntu2+esm2?arch=amd64v3&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21@3.6.5-0.1ubuntu2+esm2?arch=arm64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21@3.6.5-0.1ubuntu2+esm2?arch=armhf&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21@3.6.5-0.1ubuntu2+esm2?arch=i386&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21@3.6.5-0.1ubuntu2+esm2?arch=ppc64el&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21@3.6.5-0.1ubuntu2+esm2?arch=riscv64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21@3.6.5-0.1ubuntu2+esm2?arch=s390x&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=amd64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=amd64v3&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=arm64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=armhf&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=i386&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=ppc64el&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=riscv64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedtls21-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=s390x&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7@3.6.5-0.1ubuntu2+esm2?arch=amd64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7@3.6.5-0.1ubuntu2+esm2?arch=amd64v3&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7@3.6.5-0.1ubuntu2+esm2?arch=arm64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7@3.6.5-0.1ubuntu2+esm2?arch=armhf&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7@3.6.5-0.1ubuntu2+esm2?arch=i386&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7@3.6.5-0.1ubuntu2+esm2?arch=ppc64el&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7@3.6.5-0.1ubuntu2+esm2?arch=riscv64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7@3.6.5-0.1ubuntu2+esm2?arch=s390x&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=amd64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=amd64v3&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=arm64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=armhf&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=i386&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=ppc64el&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=riscv64&distro=esm-apps/resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libmbedx509-7-dbgsym@3.6.5-0.1ubuntu2+esm2?arch=s390x&distro=esm-apps/resolute"
+        }
+      ],
+      "status": "fixed",
+      "status_notes": "Several security issues were fixed in Mbed TLS. Available with Ubuntu Pro."
+    }
+  ]
+}
