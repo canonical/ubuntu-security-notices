@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9785-1",
+  "summary": "mbedtls vulnerabilities",
+  "details": "Younghyo Cho, Jaehun Lee, Bhabani Sankar Das, Shuaigangran Yue, Han Qiu,\nand Giovanni Mancino discovered that Mbed TLS did not enforce the client\nauthentication policy of a virtual host when resuming a session that was\nestablished with a different virtual host. A remote attacker could possibly\nuse this issue to bypass client certificate authentication. Server\napplications that share session caches or session ticket keys between\nvirtual hosts with different client authentication policies must be updated\nto keep them separate, using new functions added by this update.\n(CVE-2026-93776)\n\nOleksii Oleksenko and Alvise de Faveri Tron discovered that Mbed TLS did\nnot protect certain cipher operations against speculative execution\nside-channel attacks. A privileged local attacker could possibly use this\nissue to recover parts of encryption keys from software running in isolated\nenvironments, such as secure enclaves. This issue only affected Ubuntu\n26.04 LTS. (CVE-2026-93833)\n\nA. Pol discovered that Mbed TLS did not null-terminate the output when\nconverting an empty X.509 distinguished name, such as an empty certificate\nsubject or issuer, to a string. An attacker could possibly use this issue\nwith a specially crafted certificate to cause certain applications using\nMbed TLS to crash, resulting in a denial of service, obtain sensitive\ninformation, or possibly execute arbitrary code. (CVE-2026-115489)\n\nIt was discovered that Mbed TLS, when acting as a TLS client, incorrectly\nhandled certain ServerHello messages, which could result in a TLS 1.3\nhandshake being completed without any secret key material. A remote\nattacker could possibly use this issue to obtain sensitive information,\nmodify network traffic, or, in some configurations, impersonate a server.\nThis issue only affected Ubuntu 26.04 LTS. (CVE-2026-115490)\n\nDuong Gia Huy discovered that Mbed TLS, when acting as a TLS 1.3 server,\ndid not free memory when rejecting certain session tickets. A remote\nattacker could possibly use this issue to cause Mbed TLS to consume\nexcessive memory, leading to a denial of service. This issue only affected\nUbuntu 26.04 LTS. (CVE-2026-115491)\n\nIt was discovered that Mbed TLS could speculatively execute its software\nimplementation of AES and GCM, which is not resistant to timing attacks,\neven when hardware acceleration was available. A privileged local attacker\ncould possibly use this issue to recover parts of encryption keys or\nplaintext through a side-channel attack. (CVE-2026-115493)\n\nDuong Gia Huy and Giovanni Mancino discovered that Mbed TLS, when acting as\na TLS 1.3 server, did not reset the state derived from the first\nClientHello message after sending a HelloRetryRequest message, and allowed\nthe requested server name to change in the second ClientHello message. A\nremote attacker could possibly use this issue to bypass the client\ncertificate authentication required for a virtual host. This issue only\naffected Ubuntu 26.04 LTS. (CVE-2026-116375)\n\nSatoru Kanno discovered that Mbed TLS did not fully normalize names when\nmatching the issuer of a certificate revocation list (CRL) entry against\nthe name of a certificate authority (CA). If a CRL encoded the issuer name\ndifferently than the CA certificate, an attacker could possibly use this\nissue to bypass certificate revocation checks. This update only documents\nthis limitation and does not change how names are matched. CRLs should\nencode the CA name in the same way as the certificates issued by that CA.\n(CVE-2026-116462)",
+  "aliases": [],
+  "upstream": [
+    "UBUNTU-CVE-2026-93776",
+    "UBUNTU-CVE-2026-93833",
+    "UBUNTU-CVE-2026-115489",
+    "UBUNTU-CVE-2026-115490",
+    "UBUNTU-CVE-2026-115491",
+    "UBUNTU-CVE-2026-115493",
+    "UBUNTU-CVE-2026-116375",
+    "UBUNTU-CVE-2026-116462"
+  ],
+  "related": [],
+  "published": "2026-12-10T19:23:09Z",
+  "modified": "2026-12-11T08:17:36Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:22.04:LTS",
+        "name": "mbedtls",
+        "purl": "pkg:deb/ubuntu/mbedtls@2.28.0-1ubuntu0.1~esm3?arch=source&distro=esm-apps/jammy"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.28.0-1ubuntu0.1~esm3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.16.9-0.1ubuntu1",
+        "2.16.11-0.1ubuntu1",
+        "2.16.11-0.3",
+        "2.28.0-1",
+        "2.28.0-1build1",
+        "2.28.0-1ubuntu0.1~esm1",
+        "2.28.0-1ubuntu0.1~esm2"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libmbedcrypto7",
+            "binary_version": "2.28.0-1ubuntu0.1~esm3"
+          },
+          {
+            "binary_name": "libmbedtls14",
+            "binary_version": "2.28.0-1ubuntu0.1~esm3"
+          },
+          {
+            "binary_name": "libmbedx509-1",
+            "binary_version": "2.28.0-1ubuntu0.1~esm3"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:22.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-93776",
+              "severity": [
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-115489",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-115493",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-116462",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:24.04:LTS",
+        "name": "mbedtls",
+        "purl": "pkg:deb/ubuntu/mbedtls@2.28.8-1ubuntu0.1~esm3?arch=source&distro=esm-apps/noble"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.28.8-1ubuntu0.1~esm3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.28.3-1",
+        "2.28.6-1ubuntu1",
+        "2.28.7-1ubuntu1",
+        "2.28.7-1.1ubuntu1",
+        "2.28.8-1",
+        "2.28.8-1ubuntu0.1~esm1",
+        "2.28.8-1ubuntu0.1~esm2"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libmbedcrypto7t64",
+            "binary_version": "2.28.8-1ubuntu0.1~esm3"
+          },
+          {
+            "binary_name": "libmbedtls14t64",
+            "binary_version": "2.28.8-1ubuntu0.1~esm3"
+          },
+          {
+            "binary_name": "libmbedx509-1t64",
+            "binary_version": "2.28.8-1ubuntu0.1~esm3"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:24.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-93776",
+              "severity": [
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-115489",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-115493",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-116462",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:26.04:LTS",
+        "name": "mbedtls",
+        "purl": "pkg:deb/ubuntu/mbedtls@3.6.5-0.1ubuntu2+esm2?arch=source&distro=esm-apps/resolute"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.6.5-0.1ubuntu2+esm2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "3.6.2-3ubuntu1",
+        "3.6.5-0.1ubuntu1",
+        "3.6.5-0.1ubuntu2",
+        "3.6.5-0.1ubuntu2+esm1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libmbedcrypto16",
+            "binary_version": "3.6.5-0.1ubuntu2+esm2"
+          },
+          {
+            "binary_name": "libmbedtls21",
+            "binary_version": "3.6.5-0.1ubuntu2+esm2"
+          },
+          {
+            "binary_name": "libmbedx509-7",
+            "binary_version": "3.6.5-0.1ubuntu2+esm2"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:26.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-93776",
+              "severity": [
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-93833",
+              "severity": [
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-115489",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-115490",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-115491",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-115493",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-116375",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-116462",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9785-1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-93776"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-93833"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-115489"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-115490"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-115491"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-115493"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-116375"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-116462"
+    }
+  ]
+}

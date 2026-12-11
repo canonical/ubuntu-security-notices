@@ -1,0 +1,712 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9753-2",
+  "summary": "cups regression",
+  "details": "USN-9753-1 fixed vulnerabilities in CUPS. Unfortunately, the additional\nvalidation of IPP responses in the CUPS library introduced a regression\nthat caused applications to stop listing local printers when any printer\nhad an invalid attribute value, such as a location that contained invalid\ncharacters. This update reverts that validation until a complete fix is\navailable.\n\nWe apologize for the inconvenience.\n\nOriginal advisory details:\n\n Ariel Silver discovered that CUPS incorrectly handled username comparisons\nduring authorization checks. A local attacker could possibly use this issue\nto gain unauthorized access to restricted operations. This issue only\naffected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, and Ubuntu 20.04 LTS.\n(CVE-2026-27447)\n\n Asim Viladi Oglu Manizada discovered that CUPS incorrectly handled notify-\nrecipient-uri values in the RSS notifier. A remote attacker could possibly\nuse this issue to overwrite lp-writable files and cause a denial of\nservice. This issue only affected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, and\nUbuntu 20.04 LTS. (CVE-2026-34978)\n\n Jacob Newman discovered that CUPS incorrectly handled filter option\nstrings  when processing job attributes. An attacker could possibly use\nthis issue  to cause CUPS to crash, resulting in a denial of service, or\nexecute  arbitrary code. This issue only affected Ubuntu 16.04 LTS, Ubuntu\n18.04  LTS, and Ubuntu 20.04 LTS. (CVE-2026-34979)\n\n Asim Viladi Oglu Manizada discovered that CUPS incorrectly handled page-\nborder values in shared PostScript queues. A remote attacker could possibly\nuse this issue to execute arbitrary code. The original fix for this issue\nin Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, and Ubuntu 26.04 LTS was incomplete,\nas CUPS still passed newline characters in octetString values to print\nfilters. This update also prevents print filters from setting Foomatic PPD\nkeywords. (CVE-2026-34980)\n\n Tomer Fichman discovered that CUPS incorrectly handled negative job-\npassword-supported values. A local attacker could possibly use this issue\nto cause CUPS to crash, resulting in a denial of service. This issue only\naffected Ubuntu 18.04 LTS and Ubuntu 20.04 LTS. (CVE-2026-39314)\n\n Tomer Fichman discovered that CUPS incorrectly handled temporary printer\ndeletion. An attacker could possibly use this issue to cause CUPS to crash,\nresulting in a denial of service, or execute arbitrary code. This issue\nonly affected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, and Ubuntu 20.04 LTS.\n(CVE-2026-39316)\n\n Tomer Fichman discovered that CUPS incorrectly handled certain malformed\nSNMP responses. An attacker could possibly use this issue to obtain\nsensitive information. This issue only affected Ubuntu 16.04 LTS, Ubuntu\n18.04 LTS, and Ubuntu 20.04 LTS. (CVE-2026-41079)\n\n It was discovered that the CUPS IPP backend did not properly sanitize\ncontrol characters in status messages received from printers. A malicious\nprinter could possibly use this issue to inject PPD keywords and execute\narbitrary code as the lp user. (CVE-2026-55453)\n\n It was discovered that CUPS incorrectly handled temporary PPD files when\nadding or modifying printers. A local attacker in the lp group could\npossibly use this issue to overwrite arbitrary files. (CVE-2026-55480)\n\n It was discovered that CUPS did not properly validate the attributes-\nnatural-language value when printing banner pages. An attacker could\npossibly use this issue to obtain sensitive information. (CVE-2026-61702)\n\n It was discovered that CUPS used an incorrect data type for UTF-32 strings\non 64-bit systems, which could lead to an out-of-bounds read when\nprocessing SNMP supply descriptions. A malicious printer could possibly use\nthis issue to obtain sensitive information. (CVE-2026-87875)\n\n It was discovered that the CUPS mailto notifier did not properly validate\nemail addresses before passing them to sendmail. When email notifications\nwere configured, a remote attacker could possibly use this issue to execute\narbitrary commands. (CVE-2026-105326)\n\n It was discovered that CUPS incorrectly handled job ticket comments\nembedded in print documents. A remote attacker could possibly use this\nissue to cause CUPS to crash, resulting in a denial of service. This update\ndisables support for job ticket comments by default. (CVE-2026-107655)\n\n It was discovered that CUPS did not properly handle job submission\ntimeouts  while a Send-Document request was in progress. A remote attacker\ncould  possibly use this issue to cause CUPS to stop accepting new print\njobs,  resulting in a denial of service. (CVE-2026-107885)\n\n It was discovered that CUPS incorrectly handled memory when modifying\nprinter classes, which could lead to a double free. An attacker with print\nadministrator privileges could possibly use this issue to cause CUPS to\ncrash, resulting in a denial of service. (CVE-2026-107886)\n\n It was discovered that CUPS did not properly handle jobs for temporary\nprinters that had been automatically deleted. An attacker could possibly\nuse these issues to cause CUPS to crash, resulting in a denial of service,\nor possibly execute arbitrary code. These issues only affected Ubuntu 18.04\nLTS, Ubuntu 20.04 LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 26.04\nLTS, and Ubuntu 26.10. (CVE-2026-107888)\n\n It was discovered that CUPS incorrectly handled repeated group tags in job\ncreation requests. A remote attacker could possibly use this issue to cause\nCUPS to crash, resulting in a denial of service. (CVE-2026-107890)\n\n Marco Ventura, Andrea Carlo Maria Dattola, and Massimiliano Brolli\ndiscovered that CUPS did not properly handle clients that stopped sending\ndata during chunked HTTP requests. An unauthenticated attacker could\npossibly use this issue to exhaust the available client connections,\nresulting in a denial of service. This update mitigates the issue by\nclosing stalled client connections sooner. (CVE-2026-118978)\n\n It was discovered that the CUPS scheduler did not properly validate\ncertain  IPP requests and attributes, which could lead to an infinite loop,\nuse-  after-free, NULL pointer dereference, out-of-bounds read, or heap-\nbased  buffer overflow conditions. An attacker could possibly use these\nissues to  cause CUPS to crash or stop responding, resulting in a denial of\nservice,  or possibly execute arbitrary code.\n\n It was discovered that the CUPS network backends did not properly check\nbuffer sizes when processing SNMP supply levels and names, which could lead\nto stack-based buffer overflows. An attacker on the local network could\npossibly use these issues to cause CUPS print backends to crash, resulting\nin a denial of service.\n\n It was discovered that the CUPS library did not properly validate certain\nIPP responses from printers and servers. A malicious printer or server\ncould possibly use these issues to cause CUPS to crash, resulting in a\ndenial of service, or change a user's default printer.\n\n It was discovered that CUPS could send local authentication certificates\nto  a local socket controlled by an attacker. A local attacker could\npossibly  use these issues to obtain the root certificate and gain\nadministrative  access to CUPS. These issues only affected Ubuntu 18.04\nLTS, Ubuntu 20.04  LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 26.04\nLTS, and Ubuntu  26.10.\n\n It was discovered that CUPS used predictable random numbers when creating\nlocal authentication certificates. A local attacker could possibly use this\nissue to guess the root certificate and gain administrative access to CUPS.\nThis issue only affected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, Ubuntu 20.04\nLTS, and Ubuntu 22.04 LTS.\n\n It was discovered that CUPS did not apply the printer's operation policy\nto  CUPS-Get-Document requests. A remote attacker could possibly use this\nissue  to obtain the contents of other users' print jobs.\n\n It was discovered that CUPS did not limit recursion when parsing nested\ncollections in IPP messages. An unauthenticated attacker could possibly use\nthis issue to cause CUPS to crash, resulting in a denial of service. This\nissue only affected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, Ubuntu 20.04 LTS,\nUbuntu 22.04 LTS, and Ubuntu 24.04 LTS.\n\n This update also fixes a regression introduced by USN-8578-1 in Ubuntu\n16.04 LTS. That update caused CUPS to crash or stop responding when a print\njob had options that contained spaces or control characters, such as when\nprinting a file whose name contained a space. It also caused CUPS to ignore\nall but the first PPD keyword in status messages from print filters.",
+  "aliases": [],
+  "upstream": [],
+  "related": [],
+  "published": "2026-12-10T19:37:44Z",
+  "modified": "2026-12-10T19:37:44Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:16.04:LTS",
+        "name": "cups",
+        "purl": "pkg:deb/ubuntu/cups@2.1.3-4ubuntu0.11+esm16?arch=source&distro=esm-infra-legacy/xenial"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.1.3-4ubuntu0.11+esm16"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.1.0-4ubuntu3",
+        "2.1.0-5",
+        "2.1.0-6",
+        "2.1.0-6ubuntu1",
+        "2.1.0-7",
+        "2.1.2-1",
+        "2.1.2-2",
+        "2.1.3-1",
+        "2.1.3-1build1",
+        "2.1.3-3",
+        "2.1.3-4",
+        "2.1.3-4ubuntu0.2",
+        "2.1.3-4ubuntu0.3",
+        "2.1.3-4ubuntu0.4",
+        "2.1.3-4ubuntu0.5",
+        "2.1.3-4ubuntu0.6",
+        "2.1.3-4ubuntu0.7",
+        "2.1.3-4ubuntu0.8",
+        "2.1.3-4ubuntu0.9",
+        "2.1.3-4ubuntu0.10",
+        "2.1.3-4ubuntu0.11",
+        "2.1.3-4ubuntu0.11+esm1",
+        "2.1.3-4ubuntu0.11+esm2",
+        "2.1.3-4ubuntu0.11+esm3",
+        "2.1.3-4ubuntu0.11+esm4",
+        "2.1.3-4ubuntu0.11+esm5",
+        "2.1.3-4ubuntu0.11+esm6",
+        "2.1.3-4ubuntu0.11+esm7",
+        "2.1.3-4ubuntu0.11+esm8",
+        "2.1.3-4ubuntu0.11+esm9",
+        "2.1.3-4ubuntu0.11+esm11",
+        "2.1.3-4ubuntu0.11+esm12",
+        "2.1.3-4ubuntu0.11+esm13",
+        "2.1.3-4ubuntu0.11+esm15"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "cups",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "cups-bsd",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "cups-client",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "cups-common",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "cups-core-drivers",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "cups-daemon",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "cups-ipp-utils",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "cups-ppdc",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "cups-server-common",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "libcups2",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "libcupscgi1",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "libcupsimage2",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "libcupsmime1",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          },
+          {
+            "binary_name": "libcupsppdc1",
+            "binary_version": "2.1.3-4ubuntu0.11+esm16"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro with Legacy support add-on: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:16.04:LTS",
+          "cves": []
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:18.04:LTS",
+        "name": "cups",
+        "purl": "pkg:deb/ubuntu/cups@2.2.7-1ubuntu2.10+esm13?arch=source&distro=esm-infra/bionic"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.2.7-1ubuntu2.10+esm13"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.2.4-7ubuntu2",
+        "2.2.5-2",
+        "2.2.6-2",
+        "2.2.6-3",
+        "2.2.6-4",
+        "2.2.6-5",
+        "2.2.7-1ubuntu1",
+        "2.2.7-1ubuntu2",
+        "2.2.7-1ubuntu2.1",
+        "2.2.7-1ubuntu2.2",
+        "2.2.7-1ubuntu2.3",
+        "2.2.7-1ubuntu2.4",
+        "2.2.7-1ubuntu2.5",
+        "2.2.7-1ubuntu2.6",
+        "2.2.7-1ubuntu2.7",
+        "2.2.7-1ubuntu2.8",
+        "2.2.7-1ubuntu2.9",
+        "2.2.7-1ubuntu2.10",
+        "2.2.7-1ubuntu2.10+esm1",
+        "2.2.7-1ubuntu2.10+esm2",
+        "2.2.7-1ubuntu2.10+esm3",
+        "2.2.7-1ubuntu2.10+esm4",
+        "2.2.7-1ubuntu2.10+esm5",
+        "2.2.7-1ubuntu2.10+esm6",
+        "2.2.7-1ubuntu2.10+esm7",
+        "2.2.7-1ubuntu2.10+esm9",
+        "2.2.7-1ubuntu2.10+esm10",
+        "2.2.7-1ubuntu2.10+esm12"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "cups",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "cups-bsd",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "cups-client",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "cups-common",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "cups-core-drivers",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "cups-daemon",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "cups-ipp-utils",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "cups-ppdc",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "cups-server-common",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "libcups2",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "libcupscgi1",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "libcupsimage2",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "libcupsmime1",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          },
+          {
+            "binary_name": "libcupsppdc1",
+            "binary_version": "2.2.7-1ubuntu2.10+esm13"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro (Infra-only): https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:18.04:LTS",
+          "cves": []
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:20.04:LTS",
+        "name": "cups",
+        "purl": "pkg:deb/ubuntu/cups@2.3.1-9ubuntu1.9+esm7?arch=source&distro=esm-infra/focal"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.3.1-9ubuntu1.9+esm7"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.2.12-2ubuntu1",
+        "2.3.0-6",
+        "2.3.0-7",
+        "2.3.0-7ubuntu1",
+        "2.3.1-1ubuntu1",
+        "2.3.1-2",
+        "2.3.1-4",
+        "2.3.1-7",
+        "2.3.1-9ubuntu1",
+        "2.3.1-9ubuntu1.1",
+        "2.3.1-9ubuntu1.2",
+        "2.3.1-9ubuntu1.3",
+        "2.3.1-9ubuntu1.4",
+        "2.3.1-9ubuntu1.5",
+        "2.3.1-9ubuntu1.6",
+        "2.3.1-9ubuntu1.7",
+        "2.3.1-9ubuntu1.8",
+        "2.3.1-9ubuntu1.9",
+        "2.3.1-9ubuntu1.9+esm1",
+        "2.3.1-9ubuntu1.9+esm3",
+        "2.3.1-9ubuntu1.9+esm4",
+        "2.3.1-9ubuntu1.9+esm6"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "cups",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          },
+          {
+            "binary_name": "cups-bsd",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          },
+          {
+            "binary_name": "cups-client",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          },
+          {
+            "binary_name": "cups-common",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          },
+          {
+            "binary_name": "cups-core-drivers",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          },
+          {
+            "binary_name": "cups-daemon",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          },
+          {
+            "binary_name": "cups-ipp-utils",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          },
+          {
+            "binary_name": "cups-ppdc",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          },
+          {
+            "binary_name": "cups-server-common",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          },
+          {
+            "binary_name": "libcups2",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          },
+          {
+            "binary_name": "libcupsimage2",
+            "binary_version": "2.3.1-9ubuntu1.9+esm7"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro (Infra-only): https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:20.04:LTS",
+          "cves": []
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:22.04:LTS",
+        "name": "cups",
+        "purl": "pkg:deb/ubuntu/cups@2.4.1op1-1ubuntu4.24?arch=source&distro=jammy"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.4.1op1-1ubuntu4.24"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.3.3op2-7ubuntu2",
+        "2.4.1op1-1ubuntu1",
+        "2.4.1op1-1ubuntu2",
+        "2.4.1op1-1ubuntu3",
+        "2.4.1op1-1ubuntu4",
+        "2.4.1op1-1ubuntu4.1",
+        "2.4.1op1-1ubuntu4.2",
+        "2.4.1op1-1ubuntu4.4",
+        "2.4.1op1-1ubuntu4.6",
+        "2.4.1op1-1ubuntu4.7",
+        "2.4.1op1-1ubuntu4.8",
+        "2.4.1op1-1ubuntu4.9",
+        "2.4.1op1-1ubuntu4.10",
+        "2.4.1op1-1ubuntu4.11",
+        "2.4.1op1-1ubuntu4.12",
+        "2.4.1op1-1ubuntu4.15",
+        "2.4.1op1-1ubuntu4.16",
+        "2.4.1op1-1ubuntu4.20",
+        "2.4.1op1-1ubuntu4.21",
+        "2.4.1op1-1ubuntu4.23"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "cups",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          },
+          {
+            "binary_name": "cups-bsd",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          },
+          {
+            "binary_name": "cups-client",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          },
+          {
+            "binary_name": "cups-common",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          },
+          {
+            "binary_name": "cups-core-drivers",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          },
+          {
+            "binary_name": "cups-daemon",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          },
+          {
+            "binary_name": "cups-ipp-utils",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          },
+          {
+            "binary_name": "cups-ppdc",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          },
+          {
+            "binary_name": "cups-server-common",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          },
+          {
+            "binary_name": "libcups2",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          },
+          {
+            "binary_name": "libcupsimage2",
+            "binary_version": "2.4.1op1-1ubuntu4.24"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:22.04:LTS",
+          "cves": []
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:24.04:LTS",
+        "name": "cups",
+        "purl": "pkg:deb/ubuntu/cups@2.4.7-1.2ubuntu7.17?arch=source&distro=noble"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.4.7-1.2ubuntu7.17"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.4.6-0ubuntu3",
+        "2.4.7-1.2ubuntu2",
+        "2.4.7-1.2ubuntu3",
+        "2.4.7-1.2ubuntu7",
+        "2.4.7-1.2ubuntu7.1",
+        "2.4.7-1.2ubuntu7.2",
+        "2.4.7-1.2ubuntu7.3",
+        "2.4.7-1.2ubuntu7.4",
+        "2.4.7-1.2ubuntu7.7",
+        "2.4.7-1.2ubuntu7.9",
+        "2.4.7-1.2ubuntu7.13",
+        "2.4.7-1.2ubuntu7.14",
+        "2.4.7-1.2ubuntu7.16"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "cups",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          },
+          {
+            "binary_name": "cups-bsd",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          },
+          {
+            "binary_name": "cups-client",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          },
+          {
+            "binary_name": "cups-common",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          },
+          {
+            "binary_name": "cups-core-drivers",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          },
+          {
+            "binary_name": "cups-daemon",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          },
+          {
+            "binary_name": "cups-ipp-utils",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          },
+          {
+            "binary_name": "cups-ppdc",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          },
+          {
+            "binary_name": "cups-server-common",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          },
+          {
+            "binary_name": "libcups2t64",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          },
+          {
+            "binary_name": "libcupsimage2t64",
+            "binary_version": "2.4.7-1.2ubuntu7.17"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "cves": []
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:26.10",
+        "name": "cups",
+        "purl": "pkg:deb/ubuntu/cups@2.4.16-1ubuntu3.3?arch=source&distro=stonking"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.4.16-1ubuntu3.3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.4.16-1ubuntu1",
+        "2.4.16-1ubuntu3",
+        "2.4.16-1ubuntu3.2"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "cups",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          },
+          {
+            "binary_name": "cups-bsd",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          },
+          {
+            "binary_name": "cups-client",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          },
+          {
+            "binary_name": "cups-common",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          },
+          {
+            "binary_name": "cups-core-drivers",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          },
+          {
+            "binary_name": "cups-daemon",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          },
+          {
+            "binary_name": "cups-ipp-utils",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          },
+          {
+            "binary_name": "cups-ppdc",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          },
+          {
+            "binary_name": "cups-server-common",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          },
+          {
+            "binary_name": "libcups2t64",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          },
+          {
+            "binary_name": "libcupsimage2t64",
+            "binary_version": "2.4.16-1ubuntu3.3"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:26.10",
+          "cves": []
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:26.04:LTS",
+        "name": "cups",
+        "purl": "pkg:deb/ubuntu/cups@2.4.16-1ubuntu1.6?arch=source&distro=resolute"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.4.16-1ubuntu1.6"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.4.12-0ubuntu3",
+        "2.4.12-0ubuntu5",
+        "2.4.16-1ubuntu1",
+        "2.4.16-1ubuntu1.2",
+        "2.4.16-1ubuntu1.3",
+        "2.4.16-1ubuntu1.5"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "cups",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          },
+          {
+            "binary_name": "cups-bsd",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          },
+          {
+            "binary_name": "cups-client",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          },
+          {
+            "binary_name": "cups-common",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          },
+          {
+            "binary_name": "cups-core-drivers",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          },
+          {
+            "binary_name": "cups-daemon",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          },
+          {
+            "binary_name": "cups-ipp-utils",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          },
+          {
+            "binary_name": "cups-ppdc",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          },
+          {
+            "binary_name": "cups-server-common",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          },
+          {
+            "binary_name": "libcups2t64",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          },
+          {
+            "binary_name": "libcupsimage2t64",
+            "binary_version": "2.4.16-1ubuntu1.6"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:26.04:LTS",
+          "cves": []
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9753-2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://launchpad.net/bugs/2191534"
+    }
+  ]
+}
