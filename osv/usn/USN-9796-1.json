@@ -1,0 +1,736 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9796-1",
+  "summary": "nginx vulnerabilities",
+  "details": "It was discovered that nginx could repeatedly retry a stalled write when\nTLS 1.3 early data was enabled. A remote attacker could possibly use this\nissue to make a worker process consume excessive CPU time, resulting in a\ndenial of service. This issue only affected Ubuntu 24.04 LTS and Ubuntu\n26.04 LTS. (CVE-2026-132779)\n\nSagi Tzadik discovered that nginx could free a request while it was still\nin use when processing certain subrequests. A remote attacker could\npossibly use this issue to crash a worker process, resulting in a denial of\nservice. (CVE-2026-137663)\n\nSagi Tzadik discovered that nginx incorrectly handled a pending TLS write\nwhen keeping an HTTP connection open for another request. A remote attacker\ncould possibly use this issue to crash a worker process, resulting in a\ndenial of service. (CVE-2026-141128)\n\nSagi Tzadik discovered that nginx incorrectly passed request headers to\ncertain upstream application servers when underscores were allowed in\nheader names. A remote attacker could possibly use this issue to crash a\nworker process, resulting in a denial of service. This issue only affected\nUbuntu 24.04 LTS and Ubuntu 26.04 LTS. (CVE-2026-141132)\n\nIt was discovered that nginx incorrectly handled file paths built from\nvariables in certain configurations. A remote attacker could possibly use\nthis issue to obtain sensitive information from worker process memory.\n(CVE-2026-141133)\n\nIt was discovered that the nginx MP4 module incorrectly handled certain\nmedia files. A local attacker who could supply a file served by the module\ncould possibly use this issue to crash a worker process, resulting in a\ndenial of service. This issue only affected Ubuntu 24.04 LTS and Ubuntu\n26.04 LTS. (CVE-2026-141138)",
+  "aliases": [],
+  "upstream": [
+    "UBUNTU-CVE-2026-132779",
+    "UBUNTU-CVE-2026-137663",
+    "UBUNTU-CVE-2026-141128",
+    "UBUNTU-CVE-2026-141132",
+    "UBUNTU-CVE-2026-141133",
+    "UBUNTU-CVE-2026-141138"
+  ],
+  "related": [],
+  "published": "2026-12-14T14:24:27Z",
+  "modified": "2026-12-14T14:24:27Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:22.04:LTS",
+        "name": "nginx",
+        "purl": "pkg:deb/ubuntu/nginx@1.18.0-6ubuntu14.25?arch=source&distro=jammy"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.18.0-6ubuntu14.25"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "1.18.0-6ubuntu11",
+        "1.18.0-6ubuntu12",
+        "1.18.0-6ubuntu14",
+        "1.18.0-6ubuntu14.1",
+        "1.18.0-6ubuntu14.2",
+        "1.18.0-6ubuntu14.3",
+        "1.18.0-6ubuntu14.4",
+        "1.18.0-6ubuntu14.5",
+        "1.18.0-6ubuntu14.6",
+        "1.18.0-6ubuntu14.7",
+        "1.18.0-6ubuntu14.8",
+        "1.18.0-6ubuntu14.10",
+        "1.18.0-6ubuntu14.11",
+        "1.18.0-6ubuntu14.12",
+        "1.18.0-6ubuntu14.13",
+        "1.18.0-6ubuntu14.14",
+        "1.18.0-6ubuntu14.15",
+        "1.18.0-6ubuntu14.16",
+        "1.18.0-6ubuntu14.17",
+        "1.18.0-6ubuntu14.18",
+        "1.18.0-6ubuntu14.19",
+        "1.18.0-6ubuntu14.20",
+        "1.18.0-6ubuntu14.21",
+        "1.18.0-6ubuntu14.22",
+        "1.18.0-6ubuntu14.23",
+        "1.18.0-6ubuntu14.24"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libnginx-mod-http-auth-pam",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-cache-purge",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-dav-ext",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-echo",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-fancyindex",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-geoip",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-geoip2",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-headers-more-filter",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-image-filter",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-ndk",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-perl",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-subs-filter",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-uploadprogress",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-upstream-fair",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-http-xslt-filter",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-mail",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-nchan",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-rtmp",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-stream",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-stream-geoip",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "libnginx-mod-stream-geoip2",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "nginx",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "nginx-common",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "nginx-core",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "nginx-extras",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "nginx-full",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          },
+          {
+            "binary_name": "nginx-light",
+            "binary_version": "1.18.0-6ubuntu14.25"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:22.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-137663",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-141128",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-141133",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:24.04:LTS",
+        "name": "nginx",
+        "purl": "pkg:deb/ubuntu/nginx@1.24.0-2ubuntu7.23?arch=source&distro=noble"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.24.0-2ubuntu7.23"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "1.24.0-1ubuntu1",
+        "1.24.0-2ubuntu1",
+        "1.24.0-2ubuntu2",
+        "1.24.0-2ubuntu3",
+        "1.24.0-2ubuntu4",
+        "1.24.0-2ubuntu6",
+        "1.24.0-2ubuntu7",
+        "1.24.0-2ubuntu7.1",
+        "1.24.0-2ubuntu7.3",
+        "1.24.0-2ubuntu7.4",
+        "1.24.0-2ubuntu7.5",
+        "1.24.0-2ubuntu7.6",
+        "1.24.0-2ubuntu7.7",
+        "1.24.0-2ubuntu7.8",
+        "1.24.0-2ubuntu7.9",
+        "1.24.0-2ubuntu7.10",
+        "1.24.0-2ubuntu7.11",
+        "1.24.0-2ubuntu7.12",
+        "1.24.0-2ubuntu7.13",
+        "1.24.0-2ubuntu7.14",
+        "1.24.0-2ubuntu7.15",
+        "1.24.0-2ubuntu7.16",
+        "1.24.0-2ubuntu7.17",
+        "1.24.0-2ubuntu7.18",
+        "1.24.0-2ubuntu7.19",
+        "1.24.0-2ubuntu7.20",
+        "1.24.0-2ubuntu7.21"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libnginx-mod-http-geoip",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "libnginx-mod-http-image-filter",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "libnginx-mod-http-perl",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "libnginx-mod-http-xslt-filter",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "libnginx-mod-mail",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "libnginx-mod-stream",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "libnginx-mod-stream-geoip",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "nginx",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "nginx-common",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "nginx-core",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "nginx-extras",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "nginx-full",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          },
+          {
+            "binary_name": "nginx-light",
+            "binary_version": "1.24.0-2ubuntu7.23"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-132779",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-137663",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-141128",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-141132",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-141133",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-141138",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:26.04:LTS",
+        "name": "nginx",
+        "purl": "pkg:deb/ubuntu/nginx@1.28.3-2ubuntu1.16?arch=source&distro=resolute"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.28.3-2ubuntu1.16"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "1.28.0-6ubuntu1",
+        "1.28.1-2ubuntu1",
+        "1.28.1-3ubuntu1",
+        "1.28.2-2ubuntu1",
+        "1.28.3-2ubuntu1",
+        "1.28.3-2ubuntu1.1",
+        "1.28.3-2ubuntu1.2",
+        "1.28.3-2ubuntu1.3",
+        "1.28.3-2ubuntu1.4",
+        "1.28.3-2ubuntu1.5",
+        "1.28.3-2ubuntu1.6",
+        "1.28.3-2ubuntu1.7",
+        "1.28.3-2ubuntu1.8",
+        "1.28.3-2ubuntu1.9",
+        "1.28.3-2ubuntu1.10",
+        "1.28.3-2ubuntu1.11",
+        "1.28.3-2ubuntu1.12",
+        "1.28.3-2ubuntu1.13",
+        "1.28.3-2ubuntu1.14"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libnginx-mod-http-geoip",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "libnginx-mod-http-image-filter",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "libnginx-mod-http-perl",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "libnginx-mod-http-xslt-filter",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "libnginx-mod-mail",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "libnginx-mod-stream",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "libnginx-mod-stream-geoip",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "nginx",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "nginx-common",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "nginx-core",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "nginx-extras",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "nginx-full",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          },
+          {
+            "binary_name": "nginx-light",
+            "binary_version": "1.28.3-2ubuntu1.16"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:26.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-132779",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-137663",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-141128",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-141132",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-141133",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-141138",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9796-1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-132779"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-137663"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-141128"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-141132"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-141133"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-141138"
+    }
+  ]
+}
