@@ -1,0 +1,50 @@
+{
+  "action": "In general, a standard system update will make all the necessary changes.",
+  "cves": [
+    "https://launchpad.net/bugs/2191611"
+  ],
+  "description": "USN-9709-1 fixed vulnerabilities in Varnish. Unfortunately, on Ubuntu\n24.04 LTS the update shipped the Varnish systemd service file in both\n/lib/systemd/system and /usr/lib/systemd/system, which caused the\npackage to fail to install on systems with a merged /usr and could\nleave the Varnish service stopped. This update fixes the problem.\n\nWe apologize for the inconvenience.\n\nOriginal advisory details:\n\n It was discovered that Varnish did not close HTTP/1 connections when it\n failed to discard a request body. A remote attacker could possibly use\n this issue to perform HTTP request smuggling attacks. This issue only\n affected Ubuntu 14.04 LTS and Ubuntu 16.04 LTS. (CVE-2022-23959)\n\n It was discovered that Varnish did not properly account for HTTP/2 streams\n that it reset in response to client-triggered errors. When HTTP/2 support\n was enabled, a remote attacker could possibly use this issue to cause\n Varnish to consume excessive resources, resulting in a denial of service.\n This issue only affected Ubuntu 18.04 LTS, Ubuntu 20.04 LTS, Ubuntu 22.04\n LTS, and Ubuntu 24.04 LTS. (CVE-2025-8671)\n\n It was discovered that Varnish did not close HTTP/1 connections after\n receiving certain malformed requests. A remote attacker could possibly use\n this issue to perform HTTP request smuggling attacks. This issue only\n affected Ubuntu 24.04 LTS. (CVE-2025-30346)\n\n It was discovered that Varnish incorrectly allowed the CRLF sequence that\n ends each chunk of a chunked HTTP/1 request body to be skipped. A remote\n attacker could possibly use this issue to perform HTTP request smuggling\n attacks. This issue only affected Ubuntu 14.04 LTS, Ubuntu 16.04 LTS,\n Ubuntu 18.04 LTS, Ubuntu 20.04 LTS, Ubuntu 22.04 LTS, and Ubuntu 24.04\n LTS. (CVE-2025-47905)\n\n It was discovered that Varnish incorrectly handled certain HTTP/1.1\n request URLs, such as absolute-form URLs with an empty path. A remote\n attacker could possibly use this issue to perform cache poisoning attacks\n or bypass authentication. (CVE-2026-34475)\n\n It was discovered that Varnish incorrectly matched HTTP/2 pseudo-header\n names by prefix. When HTTP/2 support was enabled, a remote attacker could\n possibly use this issue to perform HTTP request smuggling attacks, which\n could lead to cache poisoning, authentication bypass, or the disclosure of\n sensitive information. This issue only affected Ubuntu 26.04 LTS and\n Ubuntu 26.10. (CVE-2026-50052)\n\n It was discovered that Varnish did not check workspace bounds when\n converting the case of strings in VCL. A remote attacker could possibly\n use this issue to cause the Varnish child process to crash, resulting in a\n denial of service. This issue only affected Ubuntu 22.04 LTS, Ubuntu 24.04\n LTS, Ubuntu 26.04 LTS, and Ubuntu 26.10. (CVE-2026-93894)",
+  "id": "USN-9709-2",
+  "isummary": "USN-9709-1 introduced a regression in Varnish",
+  "releases": {
+    "noble": {
+      "allbinaries": {
+        "libvarnishapi-dev": {
+          "pocket": "esm-apps",
+          "source": "varnish",
+          "version": "7.1.1-1.1ubuntu1+esm2"
+        },
+        "libvarnishapi3": {
+          "pocket": "esm-apps",
+          "source": "varnish",
+          "version": "7.1.1-1.1ubuntu1+esm2"
+        },
+        "varnish": {
+          "pocket": "esm-apps",
+          "source": "varnish",
+          "version": "7.1.1-1.1ubuntu1+esm2"
+        },
+        "varnish-doc": {
+          "pocket": "esm-apps",
+          "source": "varnish",
+          "version": "7.1.1-1.1ubuntu1+esm2"
+        }
+      },
+      "binaries": {
+        "varnish": {
+          "pocket": "esm-apps",
+          "version": "7.1.1-1.1ubuntu1+esm2"
+        }
+      },
+      "sources": {
+        "varnish": {
+          "description": "state of the art, high-performance web accelerator",
+          "version": "7.1.1-1.1ubuntu1+esm2"
+        }
+      }
+    }
+  },
+  "summary": "varnish regression",
+  "timestamp": 1797363726.592567,
+  "title": "Varnish regression"
+}
