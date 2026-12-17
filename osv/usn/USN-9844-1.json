@@ -1,0 +1,1922 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9844-1",
+  "summary": "sssd vulnerabilities",
+  "details": "It was discovered that the SSSD NSS responder did not properly validate\nthe address length in host lookup requests. A local attacker could\npossibly use this issue to cause SSSD to crash, resulting in a denial of\nservice. (CVE-2026-68742)\n\nIt was discovered that the SSSD NSS responder did not properly shrink\ngroup membership replies when some groups were skipped. A local attacker\ncould possibly use this issue to obtain sensitive information.\n(CVE-2026-68744)\n\nIt was discovered that the SSSD KCM responder preallocated memory based\non an unverified request length. A local attacker could possibly use this\nissue to cause SSSD to consume excessive memory, leading to a denial of\nservice. (CVE-2026-80048)\n\nIt was discovered that SSSD did not properly handle file descriptor\nexhaustion in its responders. A local attacker could possibly use this\nissue to cause SSSD to use excessive resources, leading to a denial of\nservice. (CVE-2026-88252)\n\nIt was discovered that the SSSD LDAP access provider incorrectly allowed\naccess when a password policy or lockout check found no matching user\nentry. A deleted or deprovisioned user could possibly use this issue to\nbypass access restrictions. (CVE-2026-90462)\n\nIt was discovered that the SSSD NSS responder did not properly validate\nservice lookup requests. A local attacker could possibly use this issue\nto cause SSSD to crash, resulting in a denial of service.\n(CVE-2026-90463)\n\nIt was discovered that the SSSD PAM responder did not properly handle\nempty or truncated protocol version 1 requests. A local attacker could\npossibly use this issue to cause SSSD to crash, resulting in a denial of\nservice. (CVE-2026-90994)\n\nIt was discovered that the SSSD PAM responder did not properly handle\nrequests without a service item when application services were\nconfigured. A local attacker could possibly use this issue to cause SSSD\nto crash, resulting in a denial of service. (CVE-2026-90995)\n\nIt was discovered that the SSSD NSS responder did not properly handle\nrequests with an empty body. A local attacker could possibly use this\nissue to cause SSSD to crash, resulting in a denial of service.\n(CVE-2026-90996)\n\nIt was discovered that the SSSD autofs responder incorrectly calculated\nbuffer offsets when parsing requests. A local attacker could possibly use\nthis issue to cause SSSD to crash, resulting in a denial of service.\n(CVE-2026-104029)\n\nIt was discovered that SSSD did not properly handle passkey\nauthentication tokens that lacked NUL terminators. A local attacker could\npossibly use this issue to cause SSSD to crash, resulting in a denial of\nservice. This issue only affected Ubuntu 24.04 LTS and Ubuntu 26.04 LTS.\n(CVE-2026-104030)\n\nIt was discovered that the SSSD autofs responder did not release memory\nafter completing requests until the client disconnected. A local\nattacker could possibly use this issue to cause SSSD to consume excessive\nmemory, leading to a denial of service. (CVE-2026-104031)\n\nIt was discovered that the SSSD autofs responder did not restrict which\nusers could request automount map updates. A local attacker could\npossibly use this issue to cause SSSD to use excessive resources, leading\nto a denial of service. (CVE-2026-104032)\n\nIt was discovered that SSSD did not treat a shadow account expiration\nvalue of zero as expired when using LDAP shadow attributes. An attacker\nwith valid credentials for an expired account could possibly use this\nissue to bypass access restrictions. (CVE-2026-104033)\n\nIt was discovered that the SSSD KCM responder accessed freed memory\nduring Kerberos ticket renewal. A local attacker could possibly use this\nissue to cause SSSD to crash, resulting in a denial of service. This\nissue only affected Ubuntu 24.04 LTS and Ubuntu 26.04 LTS.\n(CVE-2026-104034)\n\nIt was discovered that the SSSD KCM responder did not release cached\ncredentials from memory when they were removed. A local attacker could\npossibly use this issue to cause SSSD to consume excessive memory,\nleading to a denial of service. (CVE-2026-104035)\n\nIt was discovered that the SSSD NFS idmap plugin did not properly handle\ncached names that were too long for the destination buffer. A local\nattacker could possibly use this issue to cause a denial of service, or\npossibly have other unspecified impact. (CVE-2026-104036)\n\nIt was discovered that the SSSD autofs responder did not properly\nvalidate packet lengths. A local attacker could possibly use this issue\nto cause SSSD to crash, resulting in a denial of service.\n(CVE-2026-104037)\n\nIt was discovered that SSSD did not check for the security identifier\n(SID) extension in certificates when applying SID-based certificate\nmapping rules. A remote attacker could possibly use this issue to cause\nSSSD to crash, resulting in a denial of service. This issue only affected\nUbuntu 24.04 LTS and Ubuntu 26.04 LTS. (CVE-2026-104038)\n\nIt was discovered that the SSSD PAM responder did not properly clear\nGSSAPI connection state after freeing it. A local attacker could possibly\nuse this issue to cause SSSD to crash, resulting in a denial of service.\n(CVE-2026-104039)\n\nIt was discovered that the SSSD negative cache did not limit the number\nof stored entries. A local attacker could possibly use this issue to\ncause SSSD to consume excessive memory, leading to a denial of service.\n(CVE-2026-104041)\n\nIt was discovered that the SSSD PAM responder did not properly validate\nthe length of authentication tokens. A local attacker could possibly use\nthis issue to cause SSSD to crash, resulting in a denial of service.\n(CVE-2026-104042)\n\nIt was discovered that the SSSD NSS responder did not properly handle\nrequests with an undersized packet header. A local attacker could\npossibly use this issue to cause SSSD to crash, resulting in a denial of\nservice. (CVE-2026-104043)\n\nIt was discovered that the SSSD PAM responder did not properly validate\nits state when handling passkey Kerberos requests. A local attacker could\npossibly use this issue to cause SSSD to crash, resulting in a denial of\nservice. This issue only affected Ubuntu 24.04 LTS and Ubuntu 26.04 LTS.\n(CVE-2026-104044)\n\nIt was discovered that the SSSD autofs responder contained a race\ncondition between map enumeration and map invalidation. A local attacker\ncould possibly use this issue to cause SSSD to consume excessive memory,\nleading to a denial of service. (CVE-2026-104045)\n\nIt was discovered that the SSSD IdP authentication provider did not clear\nor expire the state of unfinished authentication requests. A local\nattacker could possibly use this issue to cause SSSD to consume excessive\nmemory, leading to a denial of service. This issue only affected Ubuntu\n26.04 LTS. (CVE-2026-104046)\n\nIt was discovered that SSSD did not properly sanitize search input when\nbuilding Microsoft Entra ID directory queries. A local attacker could\npossibly use this issue to obtain sensitive information. This issue only\naffected Ubuntu 26.04 LTS. (CVE-2026-104047)\n\nIt was discovered that the SSSD PAM responder did not properly handle\nzero-length password authentication tokens. A local attacker could\npossibly use this issue to cause SSSD to crash, resulting in a denial of\nservice. (CVE-2026-146566)\n\nIt was discovered that the SSSD PAM responder did not properly handle\nzero-length string items in requests. A local attacker could possibly use\nthis issue to cause SSSD to crash, resulting in a denial of service.\n(CVE-2026-149757)\n\nIt was discovered that the SSSD NSS responder did not release memory\nafter failed netgroup lookups. A local attacker could possibly use this\nissue to cause SSSD to consume excessive memory, leading to a denial of\nservice. (CVE-2026-149758)",
+  "aliases": [],
+  "upstream": [
+    "UBUNTU-CVE-2026-68742",
+    "UBUNTU-CVE-2026-68744",
+    "UBUNTU-CVE-2026-80048",
+    "UBUNTU-CVE-2026-88252",
+    "UBUNTU-CVE-2026-90462",
+    "UBUNTU-CVE-2026-90463",
+    "UBUNTU-CVE-2026-90994",
+    "UBUNTU-CVE-2026-90995",
+    "UBUNTU-CVE-2026-90996",
+    "UBUNTU-CVE-2026-104029",
+    "UBUNTU-CVE-2026-104030",
+    "UBUNTU-CVE-2026-104031",
+    "UBUNTU-CVE-2026-104032",
+    "UBUNTU-CVE-2026-104033",
+    "UBUNTU-CVE-2026-104034",
+    "UBUNTU-CVE-2026-104035",
+    "UBUNTU-CVE-2026-104036",
+    "UBUNTU-CVE-2026-104037",
+    "UBUNTU-CVE-2026-104038",
+    "UBUNTU-CVE-2026-104039",
+    "UBUNTU-CVE-2026-104041",
+    "UBUNTU-CVE-2026-104042",
+    "UBUNTU-CVE-2026-104043",
+    "UBUNTU-CVE-2026-104044",
+    "UBUNTU-CVE-2026-104045",
+    "UBUNTU-CVE-2026-104046",
+    "UBUNTU-CVE-2026-104047",
+    "UBUNTU-CVE-2026-146566",
+    "UBUNTU-CVE-2026-149757",
+    "UBUNTU-CVE-2026-149758"
+  ],
+  "related": [],
+  "published": "2026-12-16T14:59:02Z",
+  "modified": "2026-12-16T14:59:02Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:22.04:LTS",
+        "name": "sssd",
+        "purl": "pkg:deb/ubuntu/sssd@2.6.3-1ubuntu3.11?arch=source&distro=jammy"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.6.3-1ubuntu3.11"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.4.1-2ubuntu4",
+        "2.5.2-4ubuntu1",
+        "2.5.2-4ubuntu3",
+        "2.5.2-4ubuntu4",
+        "2.6.1-1ubuntu3",
+        "2.6.3-1ubuntu3",
+        "2.6.3-1ubuntu3.1",
+        "2.6.3-1ubuntu3.2",
+        "2.6.3-1ubuntu3.3",
+        "2.6.3-1ubuntu3.4",
+        "2.6.3-1ubuntu3.5",
+        "2.6.3-1ubuntu3.6",
+        "2.6.3-1ubuntu3.8",
+        "2.6.3-1ubuntu3.9",
+        "2.6.3-1ubuntu3.10"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libipa-hbac0",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "libnss-sss",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "libpam-sss",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "libsss-certmap0",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "libsss-idmap0",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "libsss-nss-idmap0",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "libsss-simpleifp0",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "libsss-sudo",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "python3-libipa-hbac",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "python3-libsss-nss-idmap",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "python3-sss",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-ad",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-ad-common",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-common",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-dbus",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-ipa",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-kcm",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-krb5",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-krb5-common",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-ldap",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-proxy",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          },
+          {
+            "binary_name": "sssd-tools",
+            "binary_version": "2.6.3-1ubuntu3.11"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:22.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-68742",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-68744",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-80048",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-88252",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90462",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90463",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90994",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90995",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90996",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104029",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104031",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104032",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104033",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104035",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104036",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104037",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104039",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104041",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104042",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104043",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104045",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-146566",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-149757",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-149758",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:24.04:LTS",
+        "name": "sssd",
+        "purl": "pkg:deb/ubuntu/sssd@2.9.4-1.1ubuntu6.12?arch=source&distro=noble"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.9.4-1.1ubuntu6.12"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.9.1-2ubuntu2",
+        "2.9.1-2ubuntu3",
+        "2.9.2-1ubuntu2",
+        "2.9.4-1ubuntu1",
+        "2.9.4-1.1ubuntu3",
+        "2.9.4-1.1ubuntu5",
+        "2.9.4-1.1ubuntu6",
+        "2.9.4-1.1ubuntu6.1",
+        "2.9.4-1.1ubuntu6.2",
+        "2.9.4-1.1ubuntu6.3",
+        "2.9.4-1.1ubuntu6.4",
+        "2.9.4-1.1ubuntu6.5",
+        "2.9.4-1.1ubuntu6.6",
+        "2.9.4-1.1ubuntu6.7",
+        "2.9.4-1.1ubuntu6.8",
+        "2.9.4-1.1ubuntu6.9",
+        "2.9.4-1.1ubuntu6.11"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libipa-hbac0t64",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "libnss-sss",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "libpam-sss",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "libsss-certmap0",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "libsss-idmap0",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "libsss-nss-idmap0",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "libsss-sudo",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "python3-libipa-hbac",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "python3-libsss-nss-idmap",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "python3-sss",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-ad",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-ad-common",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-common",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-dbus",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-idp",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-ipa",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-kcm",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-krb5",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-krb5-common",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-ldap",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-passkey",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-proxy",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          },
+          {
+            "binary_name": "sssd-tools",
+            "binary_version": "2.9.4-1.1ubuntu6.12"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-68742",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-68744",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-80048",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-88252",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90462",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90463",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90994",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90995",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90996",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104029",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104030",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104031",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104032",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104033",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104034",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104035",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104036",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104037",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104038",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104039",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104041",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104042",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104043",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104044",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104045",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-146566",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-149757",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-149758",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:26.04:LTS",
+        "name": "sssd",
+        "purl": "pkg:deb/ubuntu/sssd@2.12.0-1ubuntu5.8?arch=source&distro=resolute"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.12.0-1ubuntu5.8"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.10.1-2ubuntu5",
+        "2.10.1-2ubuntu7",
+        "2.12.0-1ubuntu3",
+        "2.12.0-1ubuntu4",
+        "2.12.0-1ubuntu5",
+        "2.12.0-1ubuntu5.1",
+        "2.12.0-1ubuntu5.2",
+        "2.12.0-1ubuntu5.3",
+        "2.12.0-1ubuntu5.4",
+        "2.12.0-1ubuntu5.5",
+        "2.12.0-1ubuntu5.6",
+        "2.12.0-1ubuntu5.7"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libipa-hbac0t64",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "libnss-sss",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "libpam-sss",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "libsss-certmap0",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "libsss-idmap0",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "libsss-nss-idmap0",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "libsss-sudo",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "python3-libipa-hbac",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "python3-libsss-nss-idmap",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "python3-sss",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-ad",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-ad-common",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-common",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-dbus",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-idp",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-ipa",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-kcm",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-krb5",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-krb5-common",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-ldap",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-passkey",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-proxy",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          },
+          {
+            "binary_name": "sssd-tools",
+            "binary_version": "2.12.0-1ubuntu5.8"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:26.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-68742",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-68744",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-80048",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-88252",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90462",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90463",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90994",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90995",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-90996",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104029",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104030",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104031",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104032",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104033",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104034",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104035",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104036",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104037",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104038",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104039",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104041",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104042",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104043",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104044",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104045",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104046",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-104047",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-146566",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-149757",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-149758",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9844-1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-68742"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-68744"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-80048"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-88252"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-90462"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-90463"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-90994"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-90995"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-90996"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104029"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104030"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104031"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104032"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104033"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104034"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104035"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104036"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104037"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104038"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104039"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104041"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104042"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104043"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104044"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104045"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104046"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-104047"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-146566"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-149757"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-149758"
+    }
+  ]
+}

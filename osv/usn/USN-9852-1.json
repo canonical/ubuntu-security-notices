@@ -1,0 +1,1214 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9852-1",
+  "summary": "python-pip vulnerabilities",
+  "details": "It was discovered that pip did not properly sanitize filenames provided by\nservers when downloading packages. A remote attacker could possibly use\nthis issue to write files outside of the intended download directory. This\nissue only affected Ubuntu 14.04 LTS and Ubuntu 16.04 LTS. (CVE-2019-20916)\n\nIt was discovered that pip did not properly check that symbolic links in\ntar archives pointed inside the extraction directory. If a user were\ntricked into installing a specially crafted package, an attacker could\npossibly use this issue to write files outside of the intended directory.\nThis issue only affected Ubuntu 14.04 LTS, Ubuntu 16.04 LTS,\nUbuntu 18.04 LTS, and Ubuntu 20.04 LTS. (CVE-2025-8869)\n\nIt was discovered that pip did not properly restrict where files were\nextracted when installing wheel archives. If a user were tricked into\ninstalling a specially crafted wheel, an attacker could possibly use this\nissue to write files outside of the installation directory. This issue only\naffected Ubuntu 14.04 LTS, Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, and\nUbuntu 20.04 LTS. (CVE-2026-1703)\n\nIt was discovered that pip treated files that were both tar and ZIP\narchives as ZIP archives, regardless of their filenames. An attacker could\npossibly use this issue to cause pip to install files other than the ones\nexpected. (CVE-2026-3219)\n\nIt was discovered that pip ran its self-update check after installing\nwheels, which could import modules from the newly installed packages. If a\nuser were tricked into installing a specially crafted wheel, an attacker\ncould possibly use this issue to execute arbitrary code. This issue only\naffected Ubuntu 26.04 LTS. (CVE-2026-6357)\n\nIt was discovered that pip incorrectly handled doubly-encoded package URLs\nprovided by package indexes. A malicious package index could possibly use\nthis issue to cause pip to write files to arbitrary locations. This issue\nonly affected Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, Ubuntu 20.04 LTS,\nUbuntu 22.04 LTS, Ubuntu 24.04 LTS, and Ubuntu 26.04 LTS. (CVE-2026-13346)\n\nIt was discovered that pip's bundled Requests library used predictable\nfilenames when extracting files from ZIP archives into the temporary\ndirectory. A local attacker could possibly use this issue to execute\narbitrary code. This issue only affected Ubuntu 20.04 LTS,\nUbuntu 22.04 LTS, Ubuntu 24.04 LTS, and Ubuntu 26.04 LTS. (CVE-2026-25645)\n\nIt was discovered that pip's bundled idna library did not properly reject\noversized inputs before performing expensive processing. An attacker could\npossibly use this issue to cause pip to consume significant resources,\nleading to a denial of service. This issue only affected Ubuntu 18.04 LTS,\nUbuntu 20.04 LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, and Ubuntu 26.04 LTS.\n(CVE-2026-45409)\n\nIt was discovered that pip's bundled urllib3 library did not properly\nremove sensitive headers when following redirects to a different host. A\nremote attacker could possibly use this issue to expose Authorization,\nProxy-Authorization, or Cookie information. This issue only affected\nUbuntu 16.04 LTS, Ubuntu 18.04 LTS, and Ubuntu 20.04 LTS. (CVE-2026-44431)\n\nMartin Desrumaux discovered that pip's bundled urllib3 library did not\ncorrectly handle decoding certain deflate responses. A remote attacker\ncould possibly use this issue to cause pip to hang, leading to a denial of\nservice. This issue only affected Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, and\nUbuntu 26.04 LTS. (CVE-2026-97688)\n\nIt was discovered that pip's bundled urllib3 library incorrectly handled\nchunked transfer-encoded responses. A remote attacker could possibly use\nthis issue to cause pip to allocate unbounded amounts of memory, leading to\na denial of service. This issue only affected Ubuntu 18.04 LTS and\nUbuntu 20.04 LTS. (CVE-2026-97689)",
+  "aliases": [],
+  "upstream": [
+    "UBUNTU-CVE-2019-20916",
+    "UBUNTU-CVE-2025-8869",
+    "UBUNTU-CVE-2026-1703",
+    "UBUNTU-CVE-2026-3219",
+    "UBUNTU-CVE-2026-6357",
+    "UBUNTU-CVE-2026-13346",
+    "UBUNTU-CVE-2026-25645",
+    "UBUNTU-CVE-2026-44431",
+    "UBUNTU-CVE-2026-45409",
+    "UBUNTU-CVE-2026-97688",
+    "UBUNTU-CVE-2026-97689"
+  ],
+  "related": [],
+  "published": "2026-12-16T15:54:47Z",
+  "modified": "2026-12-16T15:54:47Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:14.04:LTS",
+        "name": "python-pip",
+        "purl": "pkg:deb/ubuntu/python-pip@1.5.4-1ubuntu4+esm6?arch=source&distro=esm-infra-legacy/trusty"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.5.4-1ubuntu4+esm6"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "1.4.1-2",
+        "1.5.4-1",
+        "1.5.4-1ubuntu1",
+        "1.5.4-1ubuntu3",
+        "1.5.4-1ubuntu4",
+        "1.5.4-1ubuntu4+esm1",
+        "1.5.4-1ubuntu4+esm2",
+        "1.5.4-1ubuntu4+esm3",
+        "1.5.4-1ubuntu4+esm4",
+        "1.5.4-1ubuntu4+esm5"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "python-pip",
+            "binary_version": "1.5.4-1ubuntu4+esm6"
+          },
+          {
+            "binary_name": "python-pip-whl",
+            "binary_version": "1.5.4-1ubuntu4+esm6"
+          },
+          {
+            "binary_name": "python3-pip",
+            "binary_version": "1.5.4-1ubuntu4+esm6"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro with Legacy support add-on: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:14.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2019-20916",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2025-8869",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-1703",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-3219",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:16.04:LTS",
+        "name": "python-pip",
+        "purl": "pkg:deb/ubuntu/python-pip@8.1.1-2ubuntu0.6+esm13?arch=source&distro=esm-apps-legacy/xenial"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "8.1.1-2ubuntu0.6+esm13"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "1.5.6-7ubuntu1",
+        "1.5.6-7ubuntu2",
+        "8.0.2-7",
+        "8.0.3-1",
+        "8.0.3-2",
+        "8.1.0-1",
+        "8.1.0-2",
+        "8.1.1-1",
+        "8.1.1-2",
+        "8.1.1-2ubuntu0.1",
+        "8.1.1-2ubuntu0.2",
+        "8.1.1-2ubuntu0.4",
+        "8.1.1-2ubuntu0.6",
+        "8.1.1-2ubuntu0.6+esm2",
+        "8.1.1-2ubuntu0.6+esm3",
+        "8.1.1-2ubuntu0.6+esm4",
+        "8.1.1-2ubuntu0.6+esm5",
+        "8.1.1-2ubuntu0.6+esm6",
+        "8.1.1-2ubuntu0.6+esm8",
+        "8.1.1-2ubuntu0.6+esm10",
+        "8.1.1-2ubuntu0.6+esm11",
+        "8.1.1-2ubuntu0.6+esm12"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "python-pip",
+            "binary_version": "8.1.1-2ubuntu0.6+esm13"
+          },
+          {
+            "binary_name": "python-pip-whl",
+            "binary_version": "8.1.1-2ubuntu0.6+esm13"
+          },
+          {
+            "binary_name": "python3-pip",
+            "binary_version": "8.1.1-2ubuntu0.6+esm13"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro with Legacy support add-on: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:16.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2019-20916",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2025-8869",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-1703",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-3219",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-13346",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-44431",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:18.04:LTS",
+        "name": "python-pip",
+        "purl": "pkg:deb/ubuntu/python-pip@9.0.1-2.3~ubuntu1.18.04.8+esm10?arch=source&distro=esm-apps/bionic"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "9.0.1-2.3~ubuntu1.18.04.8+esm10"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "9.0.1-2",
+        "9.0.1-2.3~ubuntu1",
+        "9.0.1-2.3~ubuntu1.18.04.1",
+        "9.0.1-2.3~ubuntu1.18.04.2",
+        "9.0.1-2.3~ubuntu1.18.04.3",
+        "9.0.1-2.3~ubuntu1.18.04.4",
+        "9.0.1-2.3~ubuntu1.18.04.5",
+        "9.0.1-2.3~ubuntu1.18.04.5+esm2",
+        "9.0.1-2.3~ubuntu1.18.04.5+esm3",
+        "9.0.1-2.3~ubuntu1.18.04.6",
+        "9.0.1-2.3~ubuntu1.18.04.6+esm1",
+        "9.0.1-2.3~ubuntu1.18.04.7",
+        "9.0.1-2.3~ubuntu1.18.04.7+esm1",
+        "9.0.1-2.3~ubuntu1.18.04.8",
+        "9.0.1-2.3~ubuntu1.18.04.8+esm1",
+        "9.0.1-2.3~ubuntu1.18.04.8+esm2",
+        "9.0.1-2.3~ubuntu1.18.04.8+esm4",
+        "9.0.1-2.3~ubuntu1.18.04.8+esm6",
+        "9.0.1-2.3~ubuntu1.18.04.8+esm7",
+        "9.0.1-2.3~ubuntu1.18.04.8+esm8"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "python-pip",
+            "binary_version": "9.0.1-2.3~ubuntu1.18.04.8+esm10"
+          },
+          {
+            "binary_name": "python-pip-whl",
+            "binary_version": "9.0.1-2.3~ubuntu1.18.04.8+esm10"
+          },
+          {
+            "binary_name": "python3-pip",
+            "binary_version": "9.0.1-2.3~ubuntu1.18.04.8+esm10"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:18.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2025-8869",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-1703",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-3219",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-13346",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-44431",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-45409",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-97689",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:20.04:LTS",
+        "name": "python-pip",
+        "purl": "pkg:deb/ubuntu/python-pip@20.0.2-5ubuntu1.11+esm6?arch=source&distro=esm-apps/focal"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "20.0.2-5ubuntu1.11+esm6"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "18.1-5",
+        "18.1-5build1",
+        "18.1-5ubuntu1",
+        "20.0.2-2",
+        "20.0.2-4",
+        "20.0.2-5",
+        "20.0.2-5ubuntu1",
+        "20.0.2-5ubuntu1.1",
+        "20.0.2-5ubuntu1.3",
+        "20.0.2-5ubuntu1.4",
+        "20.0.2-5ubuntu1.5",
+        "20.0.2-5ubuntu1.6",
+        "20.0.2-5ubuntu1.7",
+        "20.0.2-5ubuntu1.8",
+        "20.0.2-5ubuntu1.9",
+        "20.0.2-5ubuntu1.10",
+        "20.0.2-5ubuntu1.10+esm2",
+        "20.0.2-5ubuntu1.11",
+        "20.0.2-5ubuntu1.11+esm2",
+        "20.0.2-5ubuntu1.11+esm3",
+        "20.0.2-5ubuntu1.11+esm4"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "python-pip-whl",
+            "binary_version": "20.0.2-5ubuntu1.11+esm6"
+          },
+          {
+            "binary_name": "python3-pip",
+            "binary_version": "20.0.2-5ubuntu1.11+esm6"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:20.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2025-8869",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-1703",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-3219",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-13346",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-25645",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-44431",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-45409",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-97689",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:22.04:LTS",
+        "name": "python-pip",
+        "purl": "pkg:deb/ubuntu/python-pip@22.0.2+dfsg-1ubuntu0.7+esm6?arch=source&distro=esm-apps/jammy"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "22.0.2+dfsg-1ubuntu0.7+esm6"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "20.3.4-4",
+        "21.3.1+dfsg-3",
+        "22.0.2+dfsg-1",
+        "22.0.2+dfsg-1ubuntu0.1",
+        "22.0.2+dfsg-1ubuntu0.2",
+        "22.0.2+dfsg-1ubuntu0.3",
+        "22.0.2+dfsg-1ubuntu0.4",
+        "22.0.2+dfsg-1ubuntu0.5",
+        "22.0.2+dfsg-1ubuntu0.6",
+        "22.0.2+dfsg-1ubuntu0.7",
+        "22.0.2+dfsg-1ubuntu0.7+esm1",
+        "22.0.2+dfsg-1ubuntu0.7+esm2",
+        "22.0.2+dfsg-1ubuntu0.7+esm3",
+        "22.0.2+dfsg-1ubuntu0.7+esm5"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "python3-pip",
+            "binary_version": "22.0.2+dfsg-1ubuntu0.7+esm6"
+          },
+          {
+            "binary_name": "python3-pip-whl",
+            "binary_version": "22.0.2+dfsg-1ubuntu0.7+esm6"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:22.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-3219",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-13346",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-25645",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-45409",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-97688",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:24.04:LTS",
+        "name": "python-pip",
+        "purl": "pkg:deb/ubuntu/python-pip@24.0+dfsg-1ubuntu1.3+esm6?arch=source&distro=esm-apps/noble"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "24.0+dfsg-1ubuntu1.3+esm6"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "23.2+dfsg-1",
+        "23.3+dfsg-1",
+        "24.0+dfsg-1",
+        "24.0+dfsg-1ubuntu1",
+        "24.0+dfsg-1ubuntu1.1",
+        "24.0+dfsg-1ubuntu1.2",
+        "24.0+dfsg-1ubuntu1.3",
+        "24.0+dfsg-1ubuntu1.3+esm1",
+        "24.0+dfsg-1ubuntu1.3+esm2",
+        "24.0+dfsg-1ubuntu1.3+esm3",
+        "24.0+dfsg-1ubuntu1.3+esm5"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "python3-pip",
+            "binary_version": "24.0+dfsg-1ubuntu1.3+esm6"
+          },
+          {
+            "binary_name": "python3-pip-whl",
+            "binary_version": "24.0+dfsg-1ubuntu1.3+esm6"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:24.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-3219",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-13346",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-25645",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-45409",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-97688",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:26.04:LTS",
+        "name": "python-pip",
+        "purl": "pkg:deb/ubuntu/python-pip@25.1.1+dfsg-1ubuntu2+esm6?arch=source&distro=esm-apps/resolute"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "25.1.1+dfsg-1ubuntu2+esm6"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "25.1.1+dfsg-1ubuntu2",
+        "25.1.1+dfsg-1ubuntu2+esm1",
+        "25.1.1+dfsg-1ubuntu2+esm2",
+        "25.1.1+dfsg-1ubuntu2+esm3",
+        "25.1.1+dfsg-1ubuntu2+esm5"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "python3-pip",
+            "binary_version": "25.1.1+dfsg-1ubuntu2+esm6"
+          },
+          {
+            "binary_name": "python3-pip-whl",
+            "binary_version": "25.1.1+dfsg-1ubuntu2+esm6"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:26.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-3219",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-6357",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-13346",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-25645",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "low",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-45409",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-97688",
+              "severity": [
+                {
+                  "type": "CVSS_V4",
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+                  "source": "CNA"
+                },
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                  "source": "NVD"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9852-1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2019-20916"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2025-8869"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-1703"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-3219"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-6357"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-13346"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-25645"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-44431"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-45409"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-97688"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-97689"
+    }
+  ]
+}
