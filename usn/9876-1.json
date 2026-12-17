@@ -1,0 +1,300 @@
+{
+  "action": "After a standard system update you need to restart any OpenStack services\nthat use Keystone Middleware to make all the necessary changes.\n\nIn Ubuntu 18.04 LTS, Ubuntu 20.04 LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS,\nand Ubuntu 26.04 LTS, this update changes the default value of the\nservice_token_roles_required option to True. Requests whose service token\nlacks one of the roles listed in service_token_roles are now rejected,\nunless delay_auth_decision is enabled.\n\nAccess rule paths no longer accept regular expression syntax. Characters\nother than the *, ** and {tag} wildcards are now matched literally.",
+  "cves": [
+    "CVE-2026-131922",
+    "CVE-2026-115642"
+  ],
+  "description": "Nassim Abbaoui discovered that Keystone Middleware did not check that a\nservice token supplied in the X-Service-Token header was valid before\nskipping application credential access rules and token bind checks. An\nattacker with an access-restricted application credential could possibly\nuse this issue to bypass those restrictions and escalate privileges. In\nUbuntu 18.04 LTS, this issue applied only to deployments that enforced\ntoken binding. (CVE-2026-115642)\n\nRock Xu and Andriy Kurilin discovered that Keystone Middleware converted\napplication credential access rule paths into regular expressions without\nlimiting their complexity. An authenticated user could possibly use this\nissue to cause services that use Keystone Middleware to consume excessive\nresources, leading to a denial of service. This issue only affected\nUbuntu 20.04 LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 26.04 LTS,\nand Ubuntu 26.10. (CVE-2026-131922)",
+  "id": "USN-9876-1",
+  "isummary": "Several security issues were fixed in Keystone Middleware.",
+  "releases": {
+    "bionic": {
+      "allbinaries": {
+        "python-keystonemiddleware": {
+          "pocket": "esm-infra",
+          "source": "python-keystonemiddleware",
+          "version": "4.21.0-0ubuntu1+esm1"
+        },
+        "python-keystonemiddleware-doc": {
+          "pocket": "esm-infra",
+          "source": "python-keystonemiddleware",
+          "version": "4.21.0-0ubuntu1+esm1"
+        },
+        "python3-keystonemiddleware": {
+          "pocket": "esm-infra",
+          "source": "python-keystonemiddleware",
+          "version": "4.21.0-0ubuntu1+esm1"
+        }
+      },
+      "binaries": {
+        "python-keystonemiddleware": {
+          "pocket": "esm-infra",
+          "version": "4.21.0-0ubuntu1+esm1"
+        },
+        "python3-keystonemiddleware": {
+          "pocket": "esm-infra",
+          "version": "4.21.0-0ubuntu1+esm1"
+        }
+      },
+      "sources": {
+        "python-keystonemiddleware": {
+          "description": "Middleware for OpenStack Identity (Keystone)",
+          "version": "4.21.0-0ubuntu1+esm1"
+        }
+      }
+    },
+    "focal": {
+      "allbinaries": {
+        "python-keystonemiddleware-doc": {
+          "pocket": "esm-infra",
+          "source": "python-keystonemiddleware",
+          "version": "9.0.0-0ubuntu1.1+esm1"
+        },
+        "python3-keystonemiddleware": {
+          "pocket": "esm-infra",
+          "source": "python-keystonemiddleware",
+          "version": "9.0.0-0ubuntu1.1+esm1"
+        }
+      },
+      "binaries": {
+        "python3-keystonemiddleware": {
+          "pocket": "esm-infra",
+          "version": "9.0.0-0ubuntu1.1+esm1"
+        }
+      },
+      "sources": {
+        "python-keystonemiddleware": {
+          "description": "Middleware for OpenStack Identity (Keystone)",
+          "version": "9.0.0-0ubuntu1.1+esm1"
+        }
+      }
+    },
+    "jammy": {
+      "allbinaries": {
+        "python-keystonemiddleware-doc": {
+          "pocket": "security",
+          "source": "python-keystonemiddleware",
+          "version": "9.4.0-0ubuntu1.2"
+        },
+        "python3-keystonemiddleware": {
+          "pocket": "security",
+          "source": "python-keystonemiddleware",
+          "version": "9.4.0-0ubuntu1.2"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware-doc_9.4.0-0ubuntu1.2_all.deb": {
+              "md5": "c1dcf21e9dc9350477b9f9272c6e1e9f",
+              "size": 959188
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python3-keystonemiddleware_9.4.0-0ubuntu1.2_all.deb": {
+              "md5": "0262e785c151ba4414b60910bd5aa90c",
+              "size": 71358
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_9.4.0-0ubuntu1.2.debian.tar.xz": {
+              "md5": "f52bfe83da1ed72767d96984fb2515aa",
+              "size": 18228
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_9.4.0-0ubuntu1.2.dsc": {
+              "md5": "dfc24315f525be50124d90091eab3017",
+              "size": 3722
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_9.4.0.orig.tar.gz": {
+              "md5": "e1ee3011b869a48a718a79f43dde8567",
+              "size": 184829
+            }
+          }
+        }
+      },
+      "binaries": {
+        "python3-keystonemiddleware": {
+          "pocket": "security",
+          "version": "9.4.0-0ubuntu1.2"
+        }
+      },
+      "sources": {
+        "python-keystonemiddleware": {
+          "description": "Middleware for OpenStack Identity (Keystone)",
+          "version": "9.4.0-0ubuntu1.2"
+        }
+      }
+    },
+    "noble": {
+      "allbinaries": {
+        "python-keystonemiddleware-doc": {
+          "pocket": "security",
+          "source": "python-keystonemiddleware",
+          "version": "10.6.0-0ubuntu1.2"
+        },
+        "python3-keystonemiddleware": {
+          "pocket": "security",
+          "source": "python-keystonemiddleware",
+          "version": "10.6.0-0ubuntu1.2"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware-doc_10.6.0-0ubuntu1.2_all.deb": {
+              "md5": "9eb2059e6751c83e93327c5c662e568a",
+              "size": 964102
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python3-keystonemiddleware_10.6.0-0ubuntu1.2_all.deb": {
+              "md5": "fc43af56d8f555199a9e0d1a20fc7520",
+              "size": 86636
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_10.6.0-0ubuntu1.2.debian.tar.xz": {
+              "md5": "df9ab2d8e33388deb926f5cfb98d37d9",
+              "size": 20652
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_10.6.0-0ubuntu1.2.dsc": {
+              "md5": "f2ed3909f939a7aa4feaaf9547db35b5",
+              "size": 3645
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_10.6.0.orig.tar.gz": {
+              "md5": "978d7f4c32163aeb7b75450c5603fefe",
+              "size": 212269
+            }
+          }
+        }
+      },
+      "binaries": {
+        "python3-keystonemiddleware": {
+          "pocket": "security",
+          "version": "10.6.0-0ubuntu1.2"
+        }
+      },
+      "sources": {
+        "python-keystonemiddleware": {
+          "description": "Middleware for OpenStack Identity (Keystone)",
+          "version": "10.6.0-0ubuntu1.2"
+        }
+      }
+    },
+    "resolute": {
+      "allbinaries": {
+        "python-keystonemiddleware-doc": {
+          "pocket": "security",
+          "source": "python-keystonemiddleware",
+          "version": "12.0.0-1ubuntu0.1"
+        },
+        "python3-keystonemiddleware": {
+          "pocket": "security",
+          "source": "python-keystonemiddleware",
+          "version": "12.0.0-1ubuntu0.1"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware-doc_12.0.0-1ubuntu0.1_all.deb": {
+              "md5": "4b3326346fe47671c197dd347f086621",
+              "size": 960660
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python3-keystonemiddleware_12.0.0-1ubuntu0.1_all.deb": {
+              "md5": "4f7aa58f2525351bad37766fbec35222",
+              "size": 81454
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_12.0.0-1ubuntu0.1.debian.tar.xz": {
+              "md5": "16346a6e7d527863c5b2854eb40ccda7",
+              "size": 18080
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_12.0.0-1ubuntu0.1.dsc": {
+              "md5": "839ae2caa7bbb0b8a8a3109db15f40f9",
+              "size": 3279
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_12.0.0.orig.tar.xz": {
+              "md5": "2a129dc726cf014f12102b0b04640717",
+              "size": 144356
+            }
+          }
+        }
+      },
+      "binaries": {
+        "python3-keystonemiddleware": {
+          "pocket": "security",
+          "version": "12.0.0-1ubuntu0.1"
+        }
+      },
+      "sources": {
+        "python-keystonemiddleware": {
+          "description": "Middleware for OpenStack Identity (Keystone)",
+          "version": "12.0.0-1ubuntu0.1"
+        }
+      }
+    },
+    "stonking": {
+      "allbinaries": {
+        "python-keystonemiddleware-doc": {
+          "pocket": "security",
+          "source": "python-keystonemiddleware",
+          "version": "13.0.1-0ubuntu1.1"
+        },
+        "python3-keystonemiddleware": {
+          "pocket": "security",
+          "source": "python-keystonemiddleware",
+          "version": "13.0.1-0ubuntu1.1"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware-doc_13.0.1-0ubuntu1.1_all.deb": {
+              "md5": "f4e2ffffdabeb92bbb19430702e318ab",
+              "size": 1167356
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python3-keystonemiddleware_13.0.1-0ubuntu1.1_all.deb": {
+              "md5": "291db5f0c3a7d28a12ce4940c862d99b",
+              "size": 78872
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_13.0.1-0ubuntu1.1.debian.tar.xz": {
+              "md5": "5c11054d1818fa0d3d94e8673ad91a67",
+              "size": 18224
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_13.0.1-0ubuntu1.1.dsc": {
+              "md5": "183a34d804a653033fab7de67b145369",
+              "size": 3573
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/python-keystonemiddleware/python-keystonemiddleware_13.0.1.orig.tar.gz": {
+              "md5": "514639ef5924a6a73de9119f25dda838",
+              "size": 205619
+            }
+          }
+        }
+      },
+      "binaries": {
+        "python3-keystonemiddleware": {
+          "pocket": "security",
+          "version": "13.0.1-0ubuntu1.1"
+        }
+      },
+      "sources": {
+        "python-keystonemiddleware": {
+          "description": "Middleware for OpenStack Identity (Keystone)",
+          "version": "13.0.1-0ubuntu1.1"
+        }
+      }
+    }
+  },
+  "summary": "python-keystonemiddleware vulnerabilities",
+  "timestamp": 1797471453.119381,
+  "title": "Keystone Middleware vulnerabilities"
+}
