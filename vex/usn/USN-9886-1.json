@@ -1,0 +1,1988 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/canonical/ubuntu-security-notices/blob/main/vex/usn/USN-9886-1",
+  "author": "Canonical Ltd.",
+  "timestamp": "2026-12-18T08:45:06.209998Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "@id": "https://ubuntu.com/security/notices/USN-9886-1",
+        "name": "USN-9886-1",
+        "description": "Joshua Rogers discovered that curl could send a password from a .netrc file for the wrong account when a URL specified a username without a password. A remote attacker could possibly use this issue to obtain another user's password for the same host. This issue only affected Ubuntu 14.04 LTS, Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, Ubuntu 20.04 LTS, Ubuntu 22.04 LTS, and Ubuntu 24.04 LTS. (CVE-2026-8926)  Daniel Wade discovered that libcurl could access freed memory when an application paused or resumed a transfer from its write callback. This issue could cause the application to crash during the transfer. This issue only affected Ubuntu 26.04 LTS and Ubuntu 26.10. (CVE-2026-111480)  Samuel Henrique discovered that curl stopped loading saved cookies when it encountered a long entry in its cookie file. A malicious HTTP server could use this issue to make curl ignore other sites' cookies the next time it read the file. This issue only affected Ubuntu 26.04 LTS and Ubuntu 26.10. (CVE-2026-111481)  Samuel Henrique discovered that curl, when using libssh2, could select the wrong SSH host key algorithm when one hostname was a prefix of another in the known hosts file. An attacker could possibly use this issue to prevent an SFTP or SCP connection from succeeding. This issue only affected Ubuntu 26.04 LTS and Ubuntu 26.10. (CVE-2026-111482)  Sujit Jaunjal and another researcher discovered that libcurl could access freed memory when closing a connection that used an OpenSSL provider. An attacker could possibly use this issue to crash an application that managed transfers through the libcurl multi interface. This issue only affected Ubuntu 26.04 LTS and Ubuntu 26.10. (CVE-2026-111878)  It was discovered that curl could resume a TLS session for a different protocol on the same host and port. An attacker able to redirect network traffic could possibly use this issue to make curl send a request to the wrong service. This issue only affected Ubuntu 14.04 LTS, Ubuntu 16.04 LTS, Ubuntu 26.04 LTS, and Ubuntu 26.10. (CVE-2026-111950)  Matt\u00e9o Bezet-Torres discovered that the curl command line tool could truncate an existing file when the -O and -J options were used together. A malicious server could use this issue to erase the contents of a file matching the download name by sending specially crafted response headers. This issue only affected Ubuntu 20.04 LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 26.04 LTS, and Ubuntu 26.10. (CVE-2026-111951)  It was discovered that libcurl could retain cached certificates after the OpenSSL provider context used to load them had been freed. An attacker could possibly use this issue to cause an application to crash when a later connection was closed. This issue only affected Ubuntu 26.04 LTS and Ubuntu 26.10. (CVE-2026-111952)  Bobbeh Rhino discovered that libcurl could access freed memory when an application reused a transfer handle for a different protocol after an HTTP redirect failed. A malicious server could possibly use this issue to crash the application by sending an invalid redirect. This issue only affected Ubuntu 26.04 LTS and Ubuntu 26.10. (CVE-2026-111954)  It was discovered that curl could send buffered request data after a public key pin check failed when it reused a TLS session with early data enabled. An attacker on the network with a certificate trusted for the requested host could use this issue to obtain sensitive request data. This issue only affected Ubuntu 26.04 LTS and Ubuntu 26.10. (CVE-2026-124333)  It was discovered that curl, when using libssh2, could report a successful SCP upload after the connection had been cut short. An attacker on the network could use this issue to leave an incomplete file on the server without alerting the sender. This issue only affected Ubuntu 26.04 LTS and Ubuntu 26.10. (CVE-2026-124334)  \u00d6zg\u00fcn K\u00fcltekin discovered that libcurl could access freed memory when an application cleared its custom message headers after an SMTP or IMAP transfer and then duplicated the transfer handle. This issue could cause the application to crash. This issue only affected Ubuntu 18.04 LTS, Ubuntu 20.04 LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 26.04 LTS, and Ubuntu 26.10. (CVE-2026-125700)",
+        "aliases": [
+          "CVE-2026-8926",
+          "CVE-2026-111480",
+          "CVE-2026-111481",
+          "CVE-2026-111482",
+          "CVE-2026-111878",
+          "CVE-2026-111950",
+          "CVE-2026-111951",
+          "CVE-2026-111952",
+          "CVE-2026-111954",
+          "CVE-2026-124333",
+          "CVE-2026-124334",
+          "CVE-2026-125700"
+        ]
+      },
+      "timestamp": "2026-12-18T02:25:54Z",
+      "products": [
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.35.0-1ubuntu2.20+esm26?arch=source&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-udeb@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-udeb@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-udeb@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-udeb@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-udeb@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-udeb-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-udeb-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-udeb-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-udeb-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-udeb-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-udeb@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-udeb@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-udeb@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-udeb@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-udeb@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-udeb-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-udeb-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-udeb-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-udeb-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-udeb-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=amd64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=arm64&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=armhf&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=i386&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.35.0-1ubuntu2.20+esm26?arch=ppc64el&distro=esm-infra-legacy/trusty"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.47.0-1ubuntu2.19+esm23?arch=source&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbg@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=amd64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=arm64&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=armhf&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=i386&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=ppc64el&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev-dbgsym@7.47.0-1ubuntu2.19+esm23?arch=s390x&distro=esm-infra-legacy/xenial"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.58.0-2ubuntu3.24+esm16?arch=source&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.58.0-2ubuntu3.24+esm16?arch=amd64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.58.0-2ubuntu3.24+esm16?arch=arm64&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.58.0-2ubuntu3.24+esm16?arch=armhf&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.58.0-2ubuntu3.24+esm16?arch=i386&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.58.0-2ubuntu3.24+esm16?arch=ppc64el&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.58.0-2ubuntu3.24+esm16?arch=s390x&distro=esm-infra/bionic"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.68.0-1ubuntu2.25+esm12?arch=source&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.68.0-1ubuntu2.25+esm12?arch=amd64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.68.0-1ubuntu2.25+esm12?arch=arm64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.68.0-1ubuntu2.25+esm12?arch=armhf&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.68.0-1ubuntu2.25+esm12?arch=i386&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.68.0-1ubuntu2.25+esm12?arch=ppc64el&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.68.0-1ubuntu2.25+esm12?arch=riscv64&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.68.0-1ubuntu2.25+esm12?arch=s390x&distro=esm-infra/focal"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.32?arch=source&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-gnutls-dbgsym@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3-nss-dbgsym@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-dbgsym@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-nss-dev@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.81.0-1ubuntu1.32?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.81.0-1ubuntu1.32?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.81.0-1ubuntu1.32?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.81.0-1ubuntu1.32?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.81.0-1ubuntu1.32?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.81.0-1ubuntu1.32?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@7.81.0-1ubuntu1.32?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=source&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.5.0-2ubuntu10.17?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.5.0-2ubuntu10.17?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.5.0-2ubuntu10.17?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.5.0-2ubuntu10.17?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.5.0-2ubuntu10.17?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.5.0-2ubuntu10.17?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.5.0-2ubuntu10.17?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.5.0-2ubuntu10.17?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.5.0-2ubuntu10.17?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.5.0-2ubuntu10.17?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.5.0-2ubuntu10.17?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.5.0-2ubuntu10.17?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.5.0-2ubuntu10.17?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.5.0-2ubuntu10.17?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.5.0-2ubuntu10.17?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.5.0-2ubuntu10.17?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.5.0-2ubuntu10.17?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.5.0-2ubuntu10.17?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.5.0-2ubuntu10.17?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.5.0-2ubuntu10.17?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.5.0-2ubuntu10.17?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.5.0-2ubuntu10.17?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.5.0-2ubuntu10.17?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.5.0-2ubuntu10.17?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.5.0-2ubuntu10.17?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.5.0-2ubuntu10.17?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.5.0-2ubuntu10.17?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.5.0-2ubuntu10.17?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.5.0-2ubuntu10.17?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.5.0-2ubuntu10.17?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.5.0-2ubuntu10.17?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.5.0-2ubuntu10.17?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.5.0-2ubuntu10.17?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.5.0-2ubuntu10.17?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.5.0-2ubuntu10.17?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.5.0-2ubuntu10.17?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.5.0-2ubuntu10.17?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.5.0-2ubuntu10.17?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.5.0-2ubuntu10.17?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.5.0-2ubuntu10.17?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.5.0-2ubuntu10.17?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.5.0-2ubuntu10.17?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.17?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.17?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.17?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.17?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.17?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.17?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.5.0-2ubuntu10.17?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.5.0-2ubuntu10.17?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.5.0-2ubuntu10.17?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.5.0-2ubuntu10.17?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.5.0-2ubuntu10.17?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.5.0-2ubuntu10.17?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.5.0-2ubuntu10.17?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.5.0-2ubuntu10.17?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.20.0-2ubuntu11.2?arch=source&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.20.0-2ubuntu11.2?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.20.0-2ubuntu11.2?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.20.0-2ubuntu11.2?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.20.0-2ubuntu11.2?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.20.0-2ubuntu11.2?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.20.0-2ubuntu11.2?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.20.0-2ubuntu11.2?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.20.0-2ubuntu11.2?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.20.0-2ubuntu11.2?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.20.0-2ubuntu11.2?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.20.0-2ubuntu11.2?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.20.0-2ubuntu11.2?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.20.0-2ubuntu11.2?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.20.0-2ubuntu11.2?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.20.0-2ubuntu11.2?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.20.0-2ubuntu11.2?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.20.0-2ubuntu11.2?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.20.0-2ubuntu11.2?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.20.0-2ubuntu11.2?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.20.0-2ubuntu11.2?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.20.0-2ubuntu11.2?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.20.0-2ubuntu11.2?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.20.0-2ubuntu11.2?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.20.0-2ubuntu11.2?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.20.0-2ubuntu11.2?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.20.0-2ubuntu11.2?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.20.0-2ubuntu11.2?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.20.0-2ubuntu11.2?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.20.0-2ubuntu11.2?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.20.0-2ubuntu11.2?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.20.0-2ubuntu11.2?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.20.0-2ubuntu11.2?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.20.0-2ubuntu11.2?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.20.0-2ubuntu11.2?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.20.0-2ubuntu11.2?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.20.0-2ubuntu11.2?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.20.0-2ubuntu11.2?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.20.0-2ubuntu11.2?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.20.0-2ubuntu11.2?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.20.0-2ubuntu11.2?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.20.0-2ubuntu11.2?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.20.0-2ubuntu11.2?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.20.0-2ubuntu11.2?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.20.0-2ubuntu11.2?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.20.0-2ubuntu11.2?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.20.0-2ubuntu11.2?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.20.0-2ubuntu11.2?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.20.0-2ubuntu11.2?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.20.0-2ubuntu11.2?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.20.0-2ubuntu11.2?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.20.0-2ubuntu11.2?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.20.0-2ubuntu11.2?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.20.0-2ubuntu11.2?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.20.0-2ubuntu11.2?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.20.0-2ubuntu11.2?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.20.0-2ubuntu11.2?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.20.0-2ubuntu11.2?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.20.0-2ubuntu11.2?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.20.0-2ubuntu11.2?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.20.0-2ubuntu11.2?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.20.0-2ubuntu11.2?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.20.0-2ubuntu11.2?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.20.0-2ubuntu11.2?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.20.0-2ubuntu11.2?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.20.0-2ubuntu11.2?arch=amd64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.20.0-2ubuntu11.2?arch=amd64v3&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.20.0-2ubuntu11.2?arch=arm64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.20.0-2ubuntu11.2?arch=armhf&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.20.0-2ubuntu11.2?arch=i386&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.20.0-2ubuntu11.2?arch=ppc64el&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.20.0-2ubuntu11.2?arch=riscv64&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.20.0-2ubuntu11.2?arch=s390x&distro=stonking"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.9?arch=source&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.9?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.9?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.9?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.9?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.9?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.9?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.9?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl@8.18.0-1ubuntu2.9?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.18.0-1ubuntu2.9?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.18.0-1ubuntu2.9?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.18.0-1ubuntu2.9?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.18.0-1ubuntu2.9?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.18.0-1ubuntu2.9?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.18.0-1ubuntu2.9?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.18.0-1ubuntu2.9?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/curl-dbgsym@8.18.0-1ubuntu2.9?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.18.0-1ubuntu2.9?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.18.0-1ubuntu2.9?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.18.0-1ubuntu2.9?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.18.0-1ubuntu2.9?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.18.0-1ubuntu2.9?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.18.0-1ubuntu2.9?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.18.0-1ubuntu2.9?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls@8.18.0-1ubuntu2.9?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.18.0-1ubuntu2.9?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.18.0-1ubuntu2.9?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.18.0-1ubuntu2.9?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.18.0-1ubuntu2.9?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.18.0-1ubuntu2.9?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.18.0-1ubuntu2.9?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.18.0-1ubuntu2.9?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl3t64-gnutls-dbgsym@8.18.0-1ubuntu2.9?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.18.0-1ubuntu2.9?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.18.0-1ubuntu2.9?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.18.0-1ubuntu2.9?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.18.0-1ubuntu2.9?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.18.0-1ubuntu2.9?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.18.0-1ubuntu2.9?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.18.0-1ubuntu2.9?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-doc@8.18.0-1ubuntu2.9?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.18.0-1ubuntu2.9?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.18.0-1ubuntu2.9?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.18.0-1ubuntu2.9?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.18.0-1ubuntu2.9?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.18.0-1ubuntu2.9?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.18.0-1ubuntu2.9?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.18.0-1ubuntu2.9?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-gnutls-dev@8.18.0-1ubuntu2.9?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.18.0-1ubuntu2.9?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.18.0-1ubuntu2.9?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.18.0-1ubuntu2.9?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.18.0-1ubuntu2.9?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.18.0-1ubuntu2.9?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.18.0-1ubuntu2.9?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.18.0-1ubuntu2.9?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4-openssl-dev@8.18.0-1ubuntu2.9?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.9?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.9?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.9?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.9?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.9?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.9?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.9?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64@8.18.0-1ubuntu2.9?arch=s390x&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.18.0-1ubuntu2.9?arch=amd64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.18.0-1ubuntu2.9?arch=amd64v3&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.18.0-1ubuntu2.9?arch=arm64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.18.0-1ubuntu2.9?arch=armhf&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.18.0-1ubuntu2.9?arch=i386&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.18.0-1ubuntu2.9?arch=ppc64el&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.18.0-1ubuntu2.9?arch=riscv64&distro=resolute"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/libcurl4t64-dbgsym@8.18.0-1ubuntu2.9?arch=s390x&distro=resolute"
+        }
+      ],
+      "status": "fixed",
+      "status_notes": "Several security issues were fixed in curl."
+    }
+  ]
+}
