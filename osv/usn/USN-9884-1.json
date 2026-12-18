@@ -1,0 +1,1515 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9884-1",
+  "summary": "perl vulnerabilities",
+  "details": "It was discovered that Perl's Storable module did not validate the length\nof a class name when reading serialized data. An attacker could possibly\nuse this issue to crash an application that read specially crafted data,\nresulting in a denial of service. This issue only affected Ubuntu 14.04 LTS\nand Ubuntu 16.04 LTS among the releases covered by this notice.\n(CVE-2017-20230)\n\nVincent Lefevre discovered that Perl temporarily changed the working\ndirectory for all threads when a new thread inherited an open directory\nhandle. A local attacker could possibly use this issue to cause another\nthread to access files or load code from an unintended directory. This\nissue only affected Ubuntu 14.04 LTS, Ubuntu 16.04 LTS, Ubuntu 18.04 LTS,\nand Ubuntu 20.04 LTS among the releases covered by this notice.\n(CVE-2025-40909)\n\nIt was discovered that Perl's File::Path module followed symbolic links\nwhen setting ownership or permissions on a newly created directory. A local\nattacker with write access to its parent directory could possibly use this\nissue to trick a privileged application into changing the ownership or\npermissions of an arbitrary file. (CVE-2026-139841)\n\nIt was discovered that Perl's File::Path module used excessive resources\nwhen creating a directory from a path with many components. An attacker who\ncould supply such a path could possibly use this issue to exhaust CPU and\nmemory, resulting in a denial of service. (CVE-2026-139842)\n\nIt was discovered that Perl's File::Path module used excessive memory when\nremoving deeply nested directories. A local attacker who could create\ndirectories in a tree that an application later removed could possibly use\nthis issue to cause a denial of service. (CVE-2026-139843)\n\nIt was discovered that Perl's File::Path module could follow a symbolic\nlink to a named pipe while removing a directory tree. A local attacker who\ncould replace a directory entry could possibly use this issue to make the\napplication wait indefinitely, resulting in a denial of service.\n(CVE-2026-139845)\n\nIt was discovered that Perl's CPAN::Meta::YAML module took excessive time\nto parse values containing long sequences of whitespace. An attacker who\ncould supply a crafted YAML document could possibly use this issue to\nexhaust CPU resources, resulting in a denial of service. This issue only\naffected Ubuntu 14.04 LTS, Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, Ubuntu 20.04\nLTS, and Ubuntu 26.10 among the releases covered by this notice.\n(CVE-2026-148636)\n\nIt was discovered that Perl's Module::Load module interpreted package\nnames, module names, and import arguments as Perl code under certain\ncircumstances. An attacker who could supply one of these values could\npossibly use this issue to execute arbitrary code with the privileges of\nthe application. This issue only affected Ubuntu 16.04 LTS, Ubuntu 18.04\nLTS, Ubuntu 20.04 LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 26.04\nLTS, and Ubuntu 26.10 among the releases covered by this notice.\n(CVE-2026-151128)\n\nIt was discovered that Perl's Module::Load module could interpret a module\nname with repeated leading separators as an absolute file path. An attacker\nwho could supply the module name and place a file outside the module search\npath could possibly use this issue to execute arbitrary code.\n(CVE-2026-151129)\n\nIt was discovered that Perl allocated too little memory when matching\ncertain regular expressions against very long strings. An attacker who\ncould supply a crafted string could possibly use this issue to corrupt\nmemory or crash the application, resulting in a denial of service. This\nissue only affected Ubuntu 26.10 among the releases covered by this notice.\n(CVE-2026-15534)\n\nIt was discovered that Perl's FTP client trusted the address supplied by a\nserver for a passive data connection. A malicious FTP server could possibly\nuse this issue to make the client connect to an arbitrary host and port,\nincluding services on an internal network. This issue only affected Ubuntu\n14.04 LTS, Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, Ubuntu 20.04 LTS, and Ubuntu\n26.10 among the releases covered by this notice. (CVE-2026-40558)",
+  "aliases": [],
+  "upstream": [
+    "UBUNTU-CVE-2017-20230",
+    "UBUNTU-CVE-2025-40909",
+    "UBUNTU-CVE-2026-15534",
+    "UBUNTU-CVE-2026-40558",
+    "UBUNTU-CVE-2026-139841",
+    "UBUNTU-CVE-2026-139842",
+    "UBUNTU-CVE-2026-139843",
+    "UBUNTU-CVE-2026-139845",
+    "UBUNTU-CVE-2026-148636",
+    "UBUNTU-CVE-2026-151128",
+    "UBUNTU-CVE-2026-151129"
+  ],
+  "related": [],
+  "published": "2026-12-18T01:14:32Z",
+  "modified": "2026-12-18T01:14:32Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:14.04:LTS",
+        "name": "perl",
+        "purl": "pkg:deb/ubuntu/perl@5.18.2-2ubuntu1.7+esm12?arch=source&distro=esm-infra-legacy/trusty"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "5.18.2-2ubuntu1.7+esm12"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "5.14.2-21build1",
+        "5.18.1-4",
+        "5.18.1-4build1",
+        "5.18.1-5",
+        "5.18.2-2",
+        "5.18.2-2ubuntu1",
+        "5.18.2-2ubuntu1.1",
+        "5.18.2-2ubuntu1.3",
+        "5.18.2-2ubuntu1.4",
+        "5.18.2-2ubuntu1.6",
+        "5.18.2-2ubuntu1.7",
+        "5.18.2-2ubuntu1.7+esm3",
+        "5.18.2-2ubuntu1.7+esm4",
+        "5.18.2-2ubuntu1.7+esm5",
+        "5.18.2-2ubuntu1.7+esm7",
+        "5.18.2-2ubuntu1.7+esm8",
+        "5.18.2-2ubuntu1.7+esm9",
+        "5.18.2-2ubuntu1.7+esm10",
+        "5.18.2-2ubuntu1.7+esm11"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libcgi-fast-perl",
+            "binary_version": "5.18.2-2ubuntu1.7+esm12"
+          },
+          {
+            "binary_name": "libperl5.18",
+            "binary_version": "5.18.2-2ubuntu1.7+esm12"
+          },
+          {
+            "binary_name": "perl",
+            "binary_version": "5.18.2-2ubuntu1.7+esm12"
+          },
+          {
+            "binary_name": "perl-base",
+            "binary_version": "5.18.2-2ubuntu1.7+esm12"
+          },
+          {
+            "binary_name": "perl-debug",
+            "binary_version": "5.18.2-2ubuntu1.7+esm12"
+          },
+          {
+            "binary_name": "perl-modules",
+            "binary_version": "5.18.2-2ubuntu1.7+esm12"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro with Legacy support add-on: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:14.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2017-20230",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2025-40909",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-40558",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139841",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139842",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139843",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139845",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-148636",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151129",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:16.04:LTS",
+        "name": "perl",
+        "purl": "pkg:deb/ubuntu/perl@5.22.1-9ubuntu0.9+esm7?arch=source&distro=esm-infra-legacy/xenial"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "5.22.1-9ubuntu0.9+esm7"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "5.20.2-6",
+        "5.22.1-3",
+        "5.22.1-4",
+        "5.22.1-5",
+        "5.22.1-7",
+        "5.22.1-8",
+        "5.22.1-9",
+        "5.22.1-9ubuntu0.2",
+        "5.22.1-9ubuntu0.3",
+        "5.22.1-9ubuntu0.5",
+        "5.22.1-9ubuntu0.6",
+        "5.22.1-9ubuntu0.9",
+        "5.22.1-9ubuntu0.9+esm1",
+        "5.22.1-9ubuntu0.9+esm2",
+        "5.22.1-9ubuntu0.9+esm3",
+        "5.22.1-9ubuntu0.9+esm4",
+        "5.22.1-9ubuntu0.9+esm5",
+        "5.22.1-9ubuntu0.9+esm6"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libperl5.22",
+            "binary_version": "5.22.1-9ubuntu0.9+esm7"
+          },
+          {
+            "binary_name": "perl",
+            "binary_version": "5.22.1-9ubuntu0.9+esm7"
+          },
+          {
+            "binary_name": "perl-base",
+            "binary_version": "5.22.1-9ubuntu0.9+esm7"
+          },
+          {
+            "binary_name": "perl-debug",
+            "binary_version": "5.22.1-9ubuntu0.9+esm7"
+          },
+          {
+            "binary_name": "perl-modules-5.22",
+            "binary_version": "5.22.1-9ubuntu0.9+esm7"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro with Legacy support add-on: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:16.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2017-20230",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2025-40909",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-40558",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139841",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139842",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139843",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139845",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-148636",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151128",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151129",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:18.04:LTS",
+        "name": "perl",
+        "purl": "pkg:deb/ubuntu/perl@5.26.1-6ubuntu0.7+esm7?arch=source&distro=esm-infra/bionic"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "5.26.1-6ubuntu0.7+esm7"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "5.26.0-8ubuntu1",
+        "5.26.1-2ubuntu1",
+        "5.26.1-3",
+        "5.26.1-4",
+        "5.26.1-4build1",
+        "5.26.1-5",
+        "5.26.1-6",
+        "5.26.1-6ubuntu0.1",
+        "5.26.1-6ubuntu0.2",
+        "5.26.1-6ubuntu0.3",
+        "5.26.1-6ubuntu0.5",
+        "5.26.1-6ubuntu0.6",
+        "5.26.1-6ubuntu0.7",
+        "5.26.1-6ubuntu0.7+esm2",
+        "5.26.1-6ubuntu0.7+esm3",
+        "5.26.1-6ubuntu0.7+esm4",
+        "5.26.1-6ubuntu0.7+esm5",
+        "5.26.1-6ubuntu0.7+esm6"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libperl5.26",
+            "binary_version": "5.26.1-6ubuntu0.7+esm7"
+          },
+          {
+            "binary_name": "perl",
+            "binary_version": "5.26.1-6ubuntu0.7+esm7"
+          },
+          {
+            "binary_name": "perl-base",
+            "binary_version": "5.26.1-6ubuntu0.7+esm7"
+          },
+          {
+            "binary_name": "perl-debug",
+            "binary_version": "5.26.1-6ubuntu0.7+esm7"
+          },
+          {
+            "binary_name": "perl-modules-5.26",
+            "binary_version": "5.26.1-6ubuntu0.7+esm7"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro (Infra-only): https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:18.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2025-40909",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-40558",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139841",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139842",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139843",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139845",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-148636",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151128",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151129",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:20.04:LTS",
+        "name": "perl",
+        "purl": "pkg:deb/ubuntu/perl@5.30.0-9ubuntu0.5+esm7?arch=source&distro=esm-infra/focal"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "5.30.0-9ubuntu0.5+esm7"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "5.28.1-6build1",
+        "5.30.0-7",
+        "5.30.0-9",
+        "5.30.0-9build1",
+        "5.30.0-9ubuntu0.2",
+        "5.30.0-9ubuntu0.3",
+        "5.30.0-9ubuntu0.4",
+        "5.30.0-9ubuntu0.5",
+        "5.30.0-9ubuntu0.5+esm2",
+        "5.30.0-9ubuntu0.5+esm3",
+        "5.30.0-9ubuntu0.5+esm4",
+        "5.30.0-9ubuntu0.5+esm5",
+        "5.30.0-9ubuntu0.5+esm6"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libperl5.30",
+            "binary_version": "5.30.0-9ubuntu0.5+esm7"
+          },
+          {
+            "binary_name": "perl",
+            "binary_version": "5.30.0-9ubuntu0.5+esm7"
+          },
+          {
+            "binary_name": "perl-base",
+            "binary_version": "5.30.0-9ubuntu0.5+esm7"
+          },
+          {
+            "binary_name": "perl-debug",
+            "binary_version": "5.30.0-9ubuntu0.5+esm7"
+          },
+          {
+            "binary_name": "perl-modules-5.30",
+            "binary_version": "5.30.0-9ubuntu0.5+esm7"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro (Infra-only): https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:20.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2025-40909",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-40558",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139841",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139842",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139843",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139845",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-148636",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151128",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151129",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:22.04:LTS",
+        "name": "perl",
+        "purl": "pkg:deb/ubuntu/perl@5.34.0-3ubuntu1.13?arch=source&distro=jammy"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "5.34.0-3ubuntu1.13"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "5.32.1-3ubuntu3",
+        "5.34.0-3ubuntu1",
+        "5.34.0-3ubuntu1.1",
+        "5.34.0-3ubuntu1.2",
+        "5.34.0-3ubuntu1.3",
+        "5.34.0-3ubuntu1.4",
+        "5.34.0-3ubuntu1.5",
+        "5.34.0-3ubuntu1.7",
+        "5.34.0-3ubuntu1.8",
+        "5.34.0-3ubuntu1.9",
+        "5.34.0-3ubuntu1.10",
+        "5.34.0-3ubuntu1.11",
+        "5.34.0-3ubuntu1.12"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libperl5.34",
+            "binary_version": "5.34.0-3ubuntu1.13"
+          },
+          {
+            "binary_name": "perl",
+            "binary_version": "5.34.0-3ubuntu1.13"
+          },
+          {
+            "binary_name": "perl-base",
+            "binary_version": "5.34.0-3ubuntu1.13"
+          },
+          {
+            "binary_name": "perl-debug",
+            "binary_version": "5.34.0-3ubuntu1.13"
+          },
+          {
+            "binary_name": "perl-modules-5.34",
+            "binary_version": "5.34.0-3ubuntu1.13"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:22.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-139841",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139842",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139843",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139845",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151128",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151129",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:24.04:LTS",
+        "name": "perl",
+        "purl": "pkg:deb/ubuntu/perl@5.38.2-3.2ubuntu0.9?arch=source&distro=noble"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "5.38.2-3.2ubuntu0.9"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "5.36.0-9ubuntu1",
+        "5.36.0-10ubuntu1",
+        "5.38.2-3",
+        "5.38.2-3.2",
+        "5.38.2-3.2build1",
+        "5.38.2-3.2build2",
+        "5.38.2-3.2build2.1",
+        "5.38.2-3.2ubuntu0.1",
+        "5.38.2-3.2ubuntu0.2",
+        "5.38.2-3.2ubuntu0.3",
+        "5.38.2-3.2ubuntu0.4",
+        "5.38.2-3.2ubuntu0.6",
+        "5.38.2-3.2ubuntu0.7",
+        "5.38.2-3.2ubuntu0.8"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libperl5.38t64",
+            "binary_version": "5.38.2-3.2ubuntu0.9"
+          },
+          {
+            "binary_name": "perl",
+            "binary_version": "5.38.2-3.2ubuntu0.9"
+          },
+          {
+            "binary_name": "perl-base",
+            "binary_version": "5.38.2-3.2ubuntu0.9"
+          },
+          {
+            "binary_name": "perl-debug",
+            "binary_version": "5.38.2-3.2ubuntu0.9"
+          },
+          {
+            "binary_name": "perl-modules-5.38",
+            "binary_version": "5.38.2-3.2ubuntu0.9"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-139841",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139842",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139843",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139845",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151128",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151129",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:26.10",
+        "name": "perl",
+        "purl": "pkg:deb/ubuntu/perl@5.42.3-1ubuntu0.2?arch=source&distro=stonking"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "5.42.3-1ubuntu0.2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "5.40.1-7build1",
+        "5.40.1-8",
+        "5.40.1-8ubuntu1",
+        "5.42.3-1",
+        "5.42.3-1ubuntu0.1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libperl5.42",
+            "binary_version": "5.42.3-1ubuntu0.2"
+          },
+          {
+            "binary_name": "perl",
+            "binary_version": "5.42.3-1ubuntu0.2"
+          },
+          {
+            "binary_name": "perl-base",
+            "binary_version": "5.42.3-1ubuntu0.2"
+          },
+          {
+            "binary_name": "perl-debug",
+            "binary_version": "5.42.3-1ubuntu0.2"
+          },
+          {
+            "binary_name": "perl-modules-5.42",
+            "binary_version": "5.42.3-1ubuntu0.2"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:26.10",
+          "cves": [
+            {
+              "id": "CVE-2026-15534",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-40558",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139841",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139842",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139843",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139845",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-148636",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151128",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151129",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:26.04:LTS",
+        "name": "perl",
+        "purl": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.7?arch=source&distro=resolute"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "5.40.1-7ubuntu0.7"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "5.40.1-6build1",
+        "5.40.1-7build1",
+        "5.40.1-7ubuntu0.1",
+        "5.40.1-7ubuntu0.2",
+        "5.40.1-7ubuntu0.3",
+        "5.40.1-7ubuntu0.4",
+        "5.40.1-7ubuntu0.5",
+        "5.40.1-7ubuntu0.6"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "libperl5.40",
+            "binary_version": "5.40.1-7ubuntu0.7"
+          },
+          {
+            "binary_name": "perl",
+            "binary_version": "5.40.1-7ubuntu0.7"
+          },
+          {
+            "binary_name": "perl-base",
+            "binary_version": "5.40.1-7ubuntu0.7"
+          },
+          {
+            "binary_name": "perl-debug",
+            "binary_version": "5.40.1-7ubuntu0.7"
+          },
+          {
+            "binary_name": "perl-modules-5.40",
+            "binary_version": "5.40.1-7ubuntu0.7"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:26.04:LTS",
+          "cves": [
+            {
+              "id": "CVE-2026-139841",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139842",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139843",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-139845",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151128",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-151129",
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+                },
+                {
+                  "type": "Ubuntu",
+                  "score": "medium",
+                  "source": "SELF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9884-1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2017-20230"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2025-40909"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-15534"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-40558"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-139841"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-139842"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-139843"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-139845"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-148636"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-151128"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-151129"
+    }
+  ]
+}
