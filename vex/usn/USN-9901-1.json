@@ -1,0 +1,954 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/canonical/ubuntu-security-notices/blob/main/vex/usn/USN-9901-1",
+  "author": "Canonical Ltd.",
+  "timestamp": "2026-12-23T18:09:12.337984Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "@id": "https://ubuntu.com/security/notices/USN-9901-1",
+        "name": "USN-9901-1",
+        "description": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems:   - Overlay file system;   - ARM64 architecture;   - MIPS architecture;   - PowerPC architecture;   - S390 architecture;   - x86 architecture;   - Block layer subsystem;   - Speakup Console Speech Driver;   - ACPI drivers;   - Serial ATA and Parallel ATA drivers;   - Drivers core;   - Virtio block driver;   - Xen block device drivers;   - Bluetooth drivers;   - Hardware random number generator core;   - GPU drivers;   - HID subsystem;   - Microsoft Hyper-V drivers;   - Hardware monitoring drivers;   - IOMMU subsystem;   - Multiple devices driver;   - Media drivers;   - Network drivers;   - Ethernet team driver;   - MediaTek network drivers;   - NVME drivers;   - PHY drivers;   - Power supply drivers;   - PTP clock framework;   - RapidIO drivers;   - Voltage and Current Regulator drivers;   - S/390 drivers;   - SCSI subsystem;   - Realtek RTL8723BS SDIO drivers;   - TCM subsystem;   - Thunderbolt and USB4 drivers;   - TTY drivers;   - USB Gadget drivers;   - USB Host Controller drivers;   - vDPA drivers;   - Virtio Host (VHOST) subsystem;   - Backlight driver;   - Framebuffer layer;   - 9P distributed file system;   - AFS file system;   - BTRFS file system;   - Ceph distributed file system;   - File systems infrastructure;   - Ext4 file system;   - F2FS file system;   - Network file system (NFS) client;   - Network file system (NFS) server daemon;   - OCFS2 file system;   - Proc file system;   - SMB network file system;   - UDF file system;   - XFS file system;   - Memory management;   - CAN network layer;   - XFRM subsystem;   - Networking core;   - IPv4 networking;   - Multipath TCP;   - SCTP protocol;   - ALSA framework;   - Tracing infrastructure;   - User-space API (UAPI);   - io_uring subsystem;   - IPC subsystem;   - Kernel fork() syscall;   - IRQ subsystem;   - Linked list library;   - 9P file system network protocol;   - B.A.T.M.A.N. meshing protocol;   - Bluetooth subsystem;   - Ceph Core library;   - IPv6 networking;   - MAC80211 subsystem;   - Netfilter;   - RxRPC session sockets;   - Network traffic control;   - SMC sockets;   - Sun RPC protocol;   - VMware vSockets driver;   - AppArmor security module;   - Landlock security;   - Generic sound devices;   - Cirrus Logic CS46xx ALSA driver;   - Sound sequencer drivers;   - USB sound devices;   - Intel HDMI LPE audio driver;   - KVM subsystem; (CVE-2024-46742, CVE-2025-40274, CVE-2026-139281, CVE-2026-89866, CVE-2026-92499, CVE-2026-93241, CVE-2026-98176, CVE-2026-98177, CVE-2026-98389, CVE-2026-98439, CVE-2026-98449, CVE-2026-98466, CVE-2026-98682, CVE-2026-98683, CVE-2026-98684, CVE-2026-98685, CVE-2026-98714, CVE-2026-98715, CVE-2026-98786, CVE-2026-98853, CVE-2026-98863, CVE-2026-98978, CVE-2026-98989, CVE-2026-98996, CVE-2026-99021, CVE-2026-99026, CVE-2026-99076, CVE-2026-99086, CVE-2026-99087, CVE-2026-99109, CVE-2026-99122, CVE-2026-99146, CVE-2026-99172, CVE-2026-99270, CVE-2026-99271, CVE-2026-99272, CVE-2026-99273, CVE-2026-99274, CVE-2026-99275, CVE-2026-99281, CVE-2026-99282, CVE-2026-99283, CVE-2026-99284, CVE-2026-99287, CVE-2026-99292, CVE-2026-99295, CVE-2026-99296, CVE-2026-99297, CVE-2026-99298, CVE-2026-99299, CVE-2026-99300, CVE-2026-99302, CVE-2026-99303, CVE-2026-99304, CVE-2026-99305, CVE-2026-99306, CVE-2026-99307, CVE-2026-99308, CVE-2026-99309, CVE-2026-99310, CVE-2026-99311, CVE-2026-99314, CVE-2026-99315, CVE-2026-99316, CVE-2026-99317, CVE-2026-99318, CVE-2026-99319, CVE-2026-99320, CVE-2026-99323, CVE-2026-99324, CVE-2026-99327, CVE-2026-99328, CVE-2026-99330, CVE-2026-99331, CVE-2026-99332, CVE-2026-99333, CVE-2026-99334, CVE-2026-99335, CVE-2026-99339, CVE-2026-99340, CVE-2026-99341, CVE-2026-99342, CVE-2026-99343, CVE-2026-99344, CVE-2026-99345, CVE-2026-99346, CVE-2026-99347, CVE-2026-99348, CVE-2026-99350, CVE-2026-99351, CVE-2026-99352, CVE-2026-99353, CVE-2026-99354, CVE-2026-99355, CVE-2026-99356, CVE-2026-99357, CVE-2026-99358, CVE-2026-99360, CVE-2026-99361, CVE-2026-99362, CVE-2026-99363, CVE-2026-99364, CVE-2026-99365, CVE-2026-99366, CVE-2026-99367, CVE-2026-99368, CVE-2026-99370, CVE-2026-99371, CVE-2026-99375, CVE-2026-99376, CVE-2026-99377, CVE-2026-99378, CVE-2026-99379, CVE-2026-99382, CVE-2026-99384, CVE-2026-99385, CVE-2026-99386, CVE-2026-99387, CVE-2026-99388, CVE-2026-99389, CVE-2026-99390, CVE-2026-99392, CVE-2026-99393, CVE-2026-99395, CVE-2026-99396, CVE-2026-99397, CVE-2026-99399, CVE-2026-99400, CVE-2026-99403, CVE-2026-99404, CVE-2026-99413, CVE-2026-99414, CVE-2026-99415, CVE-2026-99416, CVE-2026-99417, CVE-2026-99418, CVE-2026-99419, CVE-2026-99420, CVE-2026-99421, CVE-2026-99422, CVE-2026-99423, CVE-2026-99424, CVE-2026-99425, CVE-2026-99426, CVE-2026-99427, CVE-2026-99428, CVE-2026-99429, CVE-2026-99430, CVE-2026-99431, CVE-2026-99432, CVE-2026-99433, CVE-2026-99434, CVE-2026-99435, CVE-2026-99436, CVE-2026-99437, CVE-2026-99438, CVE-2026-99439, CVE-2026-99440, CVE-2026-99441, CVE-2026-99444, CVE-2026-99446, CVE-2026-99448, CVE-2026-99449, CVE-2026-99451, CVE-2026-99452, CVE-2026-99453, CVE-2026-99454, CVE-2026-99455, CVE-2026-99456, CVE-2026-99460, CVE-2026-99461, CVE-2026-99464, CVE-2026-99465, CVE-2026-99466, CVE-2026-99467, CVE-2026-99468, CVE-2026-99469, CVE-2026-99470, CVE-2026-99471, CVE-2026-99473, CVE-2026-99474, CVE-2026-99475, CVE-2026-99477, CVE-2026-99479, CVE-2026-99481, CVE-2026-99483, CVE-2026-99484, CVE-2026-99488, CVE-2026-99489, CVE-2026-99490, CVE-2026-99491, CVE-2026-99492, CVE-2026-99494, CVE-2026-99496, CVE-2026-99497, CVE-2026-99503, CVE-2026-99505, CVE-2026-99506, CVE-2026-99507, CVE-2026-99508, CVE-2026-99509, CVE-2026-99510, CVE-2026-99511, CVE-2026-99512, CVE-2026-99513, CVE-2026-99514, CVE-2026-99516, CVE-2026-99521, CVE-2026-99525, CVE-2026-99526, CVE-2026-99528, CVE-2026-99529, CVE-2026-99531, CVE-2026-99532, CVE-2026-99534, CVE-2026-99535, CVE-2026-99537, CVE-2026-99538, CVE-2026-99539, CVE-2026-99540, CVE-2026-99542, CVE-2026-99543, CVE-2026-99544, CVE-2026-99545, CVE-2026-99546, CVE-2026-99547, CVE-2026-99548, CVE-2026-99549, CVE-2026-99550, CVE-2026-99551, CVE-2026-99552, CVE-2026-99554, CVE-2026-99555, CVE-2026-99556, CVE-2026-99557, CVE-2026-99558, CVE-2026-99561, CVE-2026-99565, CVE-2026-99568, CVE-2026-99569, CVE-2026-99570, CVE-2026-99573, CVE-2026-99574, CVE-2026-99575, CVE-2026-99576, CVE-2026-99577, CVE-2026-99578, CVE-2026-99579, CVE-2026-99582, CVE-2026-99583, CVE-2026-99587, CVE-2026-99588, CVE-2026-99589, CVE-2026-99590, CVE-2026-99591, CVE-2026-99593, CVE-2026-99594, CVE-2026-99596, CVE-2026-99598, CVE-2026-99599, CVE-2026-99600, CVE-2026-99601, CVE-2026-99602, CVE-2026-99603, CVE-2026-99604, CVE-2026-99606, CVE-2026-99607, CVE-2026-99608, CVE-2026-99609, CVE-2026-99610, CVE-2026-99611, CVE-2026-99613, CVE-2026-99614, CVE-2026-99616, CVE-2026-99617, CVE-2026-99618, CVE-2026-99619, CVE-2026-99620, CVE-2026-99622, CVE-2026-99625, CVE-2026-99628, CVE-2026-99629, CVE-2026-99632, CVE-2026-99633, CVE-2026-99634, CVE-2026-99635, CVE-2026-99636, CVE-2026-99637, CVE-2026-99638, CVE-2026-99643, CVE-2026-99644, CVE-2026-99646, CVE-2026-99650, CVE-2026-99651, CVE-2026-99654, CVE-2026-99655, CVE-2026-99656, CVE-2026-99657, CVE-2026-99658, CVE-2026-99659, CVE-2026-99660, CVE-2026-99661, CVE-2026-99662, CVE-2026-99669, CVE-2026-99670, CVE-2026-99671, CVE-2026-99672, CVE-2026-99673, CVE-2026-99674, CVE-2026-99675, CVE-2026-99676, CVE-2026-99677, CVE-2026-99678, CVE-2026-99679, CVE-2026-99680, CVE-2026-99682, CVE-2026-99683, CVE-2026-99684, CVE-2026-99685, CVE-2026-99687, CVE-2026-99688, CVE-2026-99689, CVE-2026-99690, CVE-2026-99691, CVE-2026-99692, CVE-2026-99693, CVE-2026-99694, CVE-2026-99695, CVE-2026-99696, CVE-2026-99697, CVE-2026-99698, CVE-2026-99703, CVE-2026-99704, CVE-2026-99706, CVE-2026-99707, CVE-2026-99709, CVE-2026-99710, CVE-2026-99711, CVE-2026-99712, CVE-2026-99713, CVE-2026-99716, CVE-2026-99717, CVE-2026-99718, CVE-2026-99719, CVE-2026-99721, CVE-2026-99722, CVE-2026-99723, CVE-2026-99725, CVE-2026-99729, CVE-2026-99730, CVE-2026-99731, CVE-2026-99732, CVE-2026-99734, CVE-2026-99735, CVE-2026-99736, CVE-2026-99740, CVE-2026-99741, CVE-2026-99742, CVE-2026-99743, CVE-2026-99744, CVE-2026-99749, CVE-2026-99750, CVE-2026-99751, CVE-2026-99752, CVE-2026-99753, CVE-2026-99754, CVE-2026-99755, CVE-2026-99756, CVE-2026-99757, CVE-2026-99758, CVE-2026-99759, CVE-2026-99760, CVE-2026-99761, CVE-2026-99762, CVE-2026-99763, CVE-2026-99764, CVE-2026-99765, CVE-2026-99766, CVE-2026-99768, CVE-2026-99770, CVE-2026-99771, CVE-2026-99774, CVE-2026-99775, CVE-2026-99784, CVE-2026-99785, CVE-2026-99786, CVE-2026-99788, CVE-2026-99791, CVE-2026-99793, CVE-2026-99794, CVE-2026-99796, CVE-2026-99797, CVE-2026-99799, CVE-2026-99804)",
+        "aliases": [
+          "CVE-2024-46742",
+          "CVE-2025-40274",
+          "CVE-2026-89866",
+          "CVE-2026-92499",
+          "CVE-2026-93241",
+          "CVE-2026-98176",
+          "CVE-2026-98177",
+          "CVE-2026-98389",
+          "CVE-2026-98439",
+          "CVE-2026-98449",
+          "CVE-2026-98466",
+          "CVE-2026-98682",
+          "CVE-2026-98683",
+          "CVE-2026-98684",
+          "CVE-2026-98685",
+          "CVE-2026-98714",
+          "CVE-2026-98715",
+          "CVE-2026-98786",
+          "CVE-2026-98853",
+          "CVE-2026-98863",
+          "CVE-2026-98978",
+          "CVE-2026-98989",
+          "CVE-2026-98996",
+          "CVE-2026-99021",
+          "CVE-2026-99026",
+          "CVE-2026-99076",
+          "CVE-2026-99086",
+          "CVE-2026-99087",
+          "CVE-2026-99109",
+          "CVE-2026-99122",
+          "CVE-2026-99146",
+          "CVE-2026-99172",
+          "CVE-2026-99270",
+          "CVE-2026-99271",
+          "CVE-2026-99272",
+          "CVE-2026-99273",
+          "CVE-2026-99274",
+          "CVE-2026-99275",
+          "CVE-2026-99281",
+          "CVE-2026-99282",
+          "CVE-2026-99283",
+          "CVE-2026-99284",
+          "CVE-2026-99287",
+          "CVE-2026-99292",
+          "CVE-2026-99295",
+          "CVE-2026-99296",
+          "CVE-2026-99297",
+          "CVE-2026-99298",
+          "CVE-2026-99299",
+          "CVE-2026-99300",
+          "CVE-2026-99302",
+          "CVE-2026-99303",
+          "CVE-2026-99304",
+          "CVE-2026-99305",
+          "CVE-2026-99306",
+          "CVE-2026-99307",
+          "CVE-2026-99308",
+          "CVE-2026-99309",
+          "CVE-2026-99310",
+          "CVE-2026-99311",
+          "CVE-2026-99314",
+          "CVE-2026-99315",
+          "CVE-2026-99316",
+          "CVE-2026-99317",
+          "CVE-2026-99318",
+          "CVE-2026-99319",
+          "CVE-2026-99320",
+          "CVE-2026-99323",
+          "CVE-2026-99324",
+          "CVE-2026-99327",
+          "CVE-2026-99328",
+          "CVE-2026-99330",
+          "CVE-2026-99331",
+          "CVE-2026-99332",
+          "CVE-2026-99333",
+          "CVE-2026-99334",
+          "CVE-2026-99335",
+          "CVE-2026-99339",
+          "CVE-2026-99340",
+          "CVE-2026-99341",
+          "CVE-2026-99342",
+          "CVE-2026-99343",
+          "CVE-2026-99344",
+          "CVE-2026-99345",
+          "CVE-2026-99346",
+          "CVE-2026-99347",
+          "CVE-2026-99348",
+          "CVE-2026-99350",
+          "CVE-2026-99351",
+          "CVE-2026-99352",
+          "CVE-2026-99353",
+          "CVE-2026-99354",
+          "CVE-2026-99355",
+          "CVE-2026-99356",
+          "CVE-2026-99357",
+          "CVE-2026-99358",
+          "CVE-2026-99360",
+          "CVE-2026-99361",
+          "CVE-2026-99362",
+          "CVE-2026-99363",
+          "CVE-2026-99364",
+          "CVE-2026-99365",
+          "CVE-2026-99366",
+          "CVE-2026-99367",
+          "CVE-2026-99368",
+          "CVE-2026-99370",
+          "CVE-2026-99371",
+          "CVE-2026-99375",
+          "CVE-2026-99376",
+          "CVE-2026-99377",
+          "CVE-2026-99378",
+          "CVE-2026-99379",
+          "CVE-2026-99382",
+          "CVE-2026-99384",
+          "CVE-2026-99385",
+          "CVE-2026-99386",
+          "CVE-2026-99387",
+          "CVE-2026-99388",
+          "CVE-2026-99389",
+          "CVE-2026-99390",
+          "CVE-2026-99392",
+          "CVE-2026-99393",
+          "CVE-2026-99395",
+          "CVE-2026-99396",
+          "CVE-2026-99397",
+          "CVE-2026-99399",
+          "CVE-2026-99400",
+          "CVE-2026-99403",
+          "CVE-2026-99404",
+          "CVE-2026-99413",
+          "CVE-2026-99414",
+          "CVE-2026-99415",
+          "CVE-2026-99416",
+          "CVE-2026-99417",
+          "CVE-2026-99418",
+          "CVE-2026-99419",
+          "CVE-2026-99420",
+          "CVE-2026-99421",
+          "CVE-2026-99422",
+          "CVE-2026-99423",
+          "CVE-2026-99424",
+          "CVE-2026-99425",
+          "CVE-2026-99426",
+          "CVE-2026-99427",
+          "CVE-2026-99428",
+          "CVE-2026-99429",
+          "CVE-2026-99430",
+          "CVE-2026-99431",
+          "CVE-2026-99432",
+          "CVE-2026-99433",
+          "CVE-2026-99434",
+          "CVE-2026-99435",
+          "CVE-2026-99436",
+          "CVE-2026-99437",
+          "CVE-2026-99438",
+          "CVE-2026-99439",
+          "CVE-2026-99440",
+          "CVE-2026-99441",
+          "CVE-2026-99444",
+          "CVE-2026-99446",
+          "CVE-2026-99448",
+          "CVE-2026-99449",
+          "CVE-2026-99451",
+          "CVE-2026-99452",
+          "CVE-2026-99453",
+          "CVE-2026-99454",
+          "CVE-2026-99455",
+          "CVE-2026-99456",
+          "CVE-2026-99460",
+          "CVE-2026-99461",
+          "CVE-2026-99464",
+          "CVE-2026-99465",
+          "CVE-2026-99466",
+          "CVE-2026-99467",
+          "CVE-2026-99468",
+          "CVE-2026-99469",
+          "CVE-2026-99470",
+          "CVE-2026-99471",
+          "CVE-2026-99473",
+          "CVE-2026-99474",
+          "CVE-2026-99475",
+          "CVE-2026-99477",
+          "CVE-2026-99479",
+          "CVE-2026-99481",
+          "CVE-2026-99483",
+          "CVE-2026-99484",
+          "CVE-2026-99488",
+          "CVE-2026-99489",
+          "CVE-2026-99490",
+          "CVE-2026-99491",
+          "CVE-2026-99492",
+          "CVE-2026-99494",
+          "CVE-2026-99496",
+          "CVE-2026-99497",
+          "CVE-2026-99503",
+          "CVE-2026-99505",
+          "CVE-2026-99506",
+          "CVE-2026-99507",
+          "CVE-2026-99508",
+          "CVE-2026-99509",
+          "CVE-2026-99510",
+          "CVE-2026-99511",
+          "CVE-2026-99512",
+          "CVE-2026-99513",
+          "CVE-2026-99514",
+          "CVE-2026-99516",
+          "CVE-2026-99521",
+          "CVE-2026-99525",
+          "CVE-2026-99526",
+          "CVE-2026-99528",
+          "CVE-2026-99529",
+          "CVE-2026-99531",
+          "CVE-2026-99532",
+          "CVE-2026-99534",
+          "CVE-2026-99535",
+          "CVE-2026-99537",
+          "CVE-2026-99538",
+          "CVE-2026-99539",
+          "CVE-2026-99540",
+          "CVE-2026-99542",
+          "CVE-2026-99543",
+          "CVE-2026-99544",
+          "CVE-2026-99545",
+          "CVE-2026-99546",
+          "CVE-2026-99547",
+          "CVE-2026-99548",
+          "CVE-2026-99549",
+          "CVE-2026-99550",
+          "CVE-2026-99551",
+          "CVE-2026-99552",
+          "CVE-2026-99554",
+          "CVE-2026-99555",
+          "CVE-2026-99556",
+          "CVE-2026-99557",
+          "CVE-2026-99558",
+          "CVE-2026-99561",
+          "CVE-2026-99565",
+          "CVE-2026-99568",
+          "CVE-2026-99569",
+          "CVE-2026-99570",
+          "CVE-2026-99573",
+          "CVE-2026-99574",
+          "CVE-2026-99575",
+          "CVE-2026-99576",
+          "CVE-2026-99577",
+          "CVE-2026-99578",
+          "CVE-2026-99579",
+          "CVE-2026-99582",
+          "CVE-2026-99583",
+          "CVE-2026-99587",
+          "CVE-2026-99588",
+          "CVE-2026-99589",
+          "CVE-2026-99590",
+          "CVE-2026-99591",
+          "CVE-2026-99593",
+          "CVE-2026-99594",
+          "CVE-2026-99596",
+          "CVE-2026-99598",
+          "CVE-2026-99599",
+          "CVE-2026-99600",
+          "CVE-2026-99601",
+          "CVE-2026-99602",
+          "CVE-2026-99603",
+          "CVE-2026-99604",
+          "CVE-2026-99606",
+          "CVE-2026-99607",
+          "CVE-2026-99608",
+          "CVE-2026-99609",
+          "CVE-2026-99610",
+          "CVE-2026-99611",
+          "CVE-2026-99613",
+          "CVE-2026-99614",
+          "CVE-2026-99616",
+          "CVE-2026-99617",
+          "CVE-2026-99618",
+          "CVE-2026-99619",
+          "CVE-2026-99620",
+          "CVE-2026-99622",
+          "CVE-2026-99625",
+          "CVE-2026-99628",
+          "CVE-2026-99629",
+          "CVE-2026-99632",
+          "CVE-2026-99633",
+          "CVE-2026-99634",
+          "CVE-2026-99635",
+          "CVE-2026-99636",
+          "CVE-2026-99637",
+          "CVE-2026-99638",
+          "CVE-2026-99643",
+          "CVE-2026-99644",
+          "CVE-2026-99646",
+          "CVE-2026-99650",
+          "CVE-2026-99651",
+          "CVE-2026-99654",
+          "CVE-2026-99655",
+          "CVE-2026-99656",
+          "CVE-2026-99657",
+          "CVE-2026-99658",
+          "CVE-2026-99659",
+          "CVE-2026-99660",
+          "CVE-2026-99661",
+          "CVE-2026-99662",
+          "CVE-2026-99669",
+          "CVE-2026-99670",
+          "CVE-2026-99671",
+          "CVE-2026-99672",
+          "CVE-2026-99673",
+          "CVE-2026-99674",
+          "CVE-2026-99675",
+          "CVE-2026-99676",
+          "CVE-2026-99677",
+          "CVE-2026-99678",
+          "CVE-2026-99679",
+          "CVE-2026-99680",
+          "CVE-2026-99682",
+          "CVE-2026-99683",
+          "CVE-2026-99684",
+          "CVE-2026-99685",
+          "CVE-2026-99687",
+          "CVE-2026-99688",
+          "CVE-2026-99689",
+          "CVE-2026-99690",
+          "CVE-2026-99691",
+          "CVE-2026-99692",
+          "CVE-2026-99693",
+          "CVE-2026-99694",
+          "CVE-2026-99695",
+          "CVE-2026-99696",
+          "CVE-2026-99697",
+          "CVE-2026-99698",
+          "CVE-2026-99703",
+          "CVE-2026-99704",
+          "CVE-2026-99706",
+          "CVE-2026-99707",
+          "CVE-2026-99709",
+          "CVE-2026-99710",
+          "CVE-2026-99711",
+          "CVE-2026-99712",
+          "CVE-2026-99713",
+          "CVE-2026-99716",
+          "CVE-2026-99717",
+          "CVE-2026-99718",
+          "CVE-2026-99719",
+          "CVE-2026-99721",
+          "CVE-2026-99722",
+          "CVE-2026-99723",
+          "CVE-2026-99725",
+          "CVE-2026-99729",
+          "CVE-2026-99730",
+          "CVE-2026-99731",
+          "CVE-2026-99732",
+          "CVE-2026-99734",
+          "CVE-2026-99735",
+          "CVE-2026-99736",
+          "CVE-2026-99740",
+          "CVE-2026-99741",
+          "CVE-2026-99742",
+          "CVE-2026-99743",
+          "CVE-2026-99744",
+          "CVE-2026-99749",
+          "CVE-2026-99750",
+          "CVE-2026-99751",
+          "CVE-2026-99752",
+          "CVE-2026-99753",
+          "CVE-2026-99754",
+          "CVE-2026-99755",
+          "CVE-2026-99756",
+          "CVE-2026-99757",
+          "CVE-2026-99758",
+          "CVE-2026-99759",
+          "CVE-2026-99760",
+          "CVE-2026-99761",
+          "CVE-2026-99762",
+          "CVE-2026-99763",
+          "CVE-2026-99764",
+          "CVE-2026-99765",
+          "CVE-2026-99766",
+          "CVE-2026-99768",
+          "CVE-2026-99770",
+          "CVE-2026-99771",
+          "CVE-2026-99774",
+          "CVE-2026-99775",
+          "CVE-2026-99784",
+          "CVE-2026-99785",
+          "CVE-2026-99786",
+          "CVE-2026-99788",
+          "CVE-2026-99791",
+          "CVE-2026-99793",
+          "CVE-2026-99794",
+          "CVE-2026-99796",
+          "CVE-2026-99797",
+          "CVE-2026-99799",
+          "CVE-2026-99804",
+          "CVE-2026-139281"
+        ]
+      },
+      "timestamp": "2026-12-23T15:56:18Z",
+      "products": [
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8@6.8.0-1076.82~22.04.1?arch=source&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8-cloud-tools-6.8.0-1076@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8-headers-6.8.0-1076@6.8.0-1076.82~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8-headers-6.8.0-1076@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8-headers-6.8.0-1076@6.8.0-1076.82~22.04.1?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8-headers-6.8.0-1076@6.8.0-1076.82~22.04.1?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8-headers-6.8.0-1076@6.8.0-1076.82~22.04.1?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8-headers-6.8.0-1076@6.8.0-1076.82~22.04.1?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8-headers-6.8.0-1076@6.8.0-1076.82~22.04.1?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8-tools-6.8.0-1076@6.8.0-1076.82~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-6.8-tools-6.8.0-1076@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-1076-aws-64k@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-cloud-tools-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-cloud-tools-6.8.0-1076-aws-64k@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-1076-aws-64k@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-aws-64k@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-aws-64k-dbgsym@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-aws-dbgsym@6.8.0-1076.82~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-aws-dbgsym@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-1076-aws-64k@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-1076-aws-64k@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-1076-aws@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-1076-aws-64k@6.8.0-1076.82~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-6.8@6.8.0-1076.77~22.04.1?arch=source&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-1076-ibm@6.8.0-1076.77~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-1076-ibm@6.8.0-1076.77~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-6.8-headers-6.8.0-1076@6.8.0-1076.77~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-6.8-headers-6.8.0-1076@6.8.0-1076.77~22.04.1?arch=arm64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-6.8-headers-6.8.0-1076@6.8.0-1076.77~22.04.1?arch=armhf&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-6.8-headers-6.8.0-1076@6.8.0-1076.77~22.04.1?arch=i386&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-6.8-headers-6.8.0-1076@6.8.0-1076.77~22.04.1?arch=ppc64el&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-6.8-headers-6.8.0-1076@6.8.0-1076.77~22.04.1?arch=riscv64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-6.8-headers-6.8.0-1076@6.8.0-1076.77~22.04.1?arch=s390x&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-6.8-tools-6.8.0-1076@6.8.0-1076.77~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-ibm@6.8.0-1076.77~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-ibm-dbgsym@6.8.0-1076.77~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-1076-ibm@6.8.0-1076.77~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-1076-ibm@6.8.0-1076.77~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-iwlwifi-6.8.0-1076-ibm@6.8.0-1076.77~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-1076-ibm@6.8.0-1076.77~22.04.1?arch=amd64&distro=jammy"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm@6.8.0-1076.77?arch=source&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-1076-ibm@6.8.0-1076.77?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-1076-ibm@6.8.0-1076.77?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-headers-6.8.0-1076@6.8.0-1076.77?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-headers-6.8.0-1076@6.8.0-1076.77?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-headers-6.8.0-1076@6.8.0-1076.77?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-headers-6.8.0-1076@6.8.0-1076.77?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-headers-6.8.0-1076@6.8.0-1076.77?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-headers-6.8.0-1076@6.8.0-1076.77?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-headers-6.8.0-1076@6.8.0-1076.77?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-ibm-tools-6.8.0-1076@6.8.0-1076.77?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-ibm@6.8.0-1076.77?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-ibm-dbgsym@6.8.0-1076.77?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-1076-ibm@6.8.0-1076.77?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-1076-ibm@6.8.0-1076.77?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-iwlwifi-6.8.0-1076-ibm@6.8.0-1076.77?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-1076-ibm@6.8.0-1076.77?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-oracle@6.8.0-1074.78?arch=source&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-1074-oracle@6.8.0-1074.78?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-1074-oracle@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-1074-oracle-64k@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-1074-oracle@6.8.0-1074.78?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-1074-oracle@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-1074-oracle-64k@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1074-oracle@6.8.0-1074.78?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1074-oracle@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1074-oracle-64k@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1074-oracle-64k-dbgsym@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1074-oracle-dbgsym@6.8.0-1074.78?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1074-oracle-dbgsym@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-1074-oracle@6.8.0-1074.78?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-1074-oracle@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-1074-oracle-64k@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-1074-oracle@6.8.0-1074.78?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-1074-oracle@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-1074-oracle-64k@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-oracle-headers-6.8.0-1074@6.8.0-1074.78?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-oracle-headers-6.8.0-1074@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-oracle-headers-6.8.0-1074@6.8.0-1074.78?arch=armhf&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-oracle-headers-6.8.0-1074@6.8.0-1074.78?arch=i386&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-oracle-headers-6.8.0-1074@6.8.0-1074.78?arch=ppc64el&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-oracle-headers-6.8.0-1074@6.8.0-1074.78?arch=riscv64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-oracle-headers-6.8.0-1074@6.8.0-1074.78?arch=s390x&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-oracle-tools-6.8.0-1074@6.8.0-1074.78?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-oracle-tools-6.8.0-1074@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-1074-oracle@6.8.0-1074.78?arch=amd64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-1074-oracle@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-1074-oracle-64k@6.8.0-1074.78?arch=arm64&distro=noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips@6.8.0-1076.82+fips1?arch=source&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips-cloud-tools-6.8.0-1076@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips-headers-6.8.0-1076@6.8.0-1076.82+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips-headers-6.8.0-1076@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips-headers-6.8.0-1076@6.8.0-1076.82+fips1?arch=armhf&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips-headers-6.8.0-1076@6.8.0-1076.82+fips1?arch=i386&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips-headers-6.8.0-1076@6.8.0-1076.82+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips-headers-6.8.0-1076@6.8.0-1076.82+fips1?arch=riscv64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips-headers-6.8.0-1076@6.8.0-1076.82+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips-tools-6.8.0-1076@6.8.0-1076.82+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-aws-fips-tools-6.8.0-1076@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-cloud-tools-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-aws-fips-dbgsym@6.8.0-1076.82+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-1076-aws-fips-dbgsym@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-hmac-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-hmac-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-1076-aws-fips@6.8.0-1076.82+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips@6.8.0-163.163+fips1?arch=source&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-163-fips@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-163-fips@6.8.0-163.163+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-buildinfo-6.8.0-163-fips@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-cloud-tools-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-cloud-tools-6.8.0-163-fips@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-cloud-tools-6.8.0-163-fips@6.8.0-163.163+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-cloud-tools-6.8.0-163-fips@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-cloud-tools-6.8.0-163@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-headers-6.8.0-163@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-headers-6.8.0-163@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-headers-6.8.0-163@6.8.0-163.163+fips1?arch=armhf&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-headers-6.8.0-163@6.8.0-163.163+fips1?arch=i386&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-headers-6.8.0-163@6.8.0-163.163+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-headers-6.8.0-163@6.8.0-163.163+fips1?arch=riscv64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-headers-6.8.0-163@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-lib-rust-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-tools-6.8.0-163@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-tools-6.8.0-163@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-fips-tools-6.8.0-163@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-163-fips@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-163-fips@6.8.0-163.163+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-headers-6.8.0-163-fips@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-6.8.0-163-fips@6.8.0-163.163+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-6.8.0-163-fips-dbgsym@6.8.0-163.163+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-hmac-6.8.0-163-fips@6.8.0-163.163+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-163-fips@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-163-fips@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-163-fips-dbgsym@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-163-fips-dbgsym@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-6.8.0-163-fips-dbgsym@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-hmac-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-hmac-6.8.0-163-fips@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-image-unsigned-hmac-6.8.0-163-fips@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-163-fips@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-163-fips@6.8.0-163.163+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-6.8.0-163-fips@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-163-fips@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-163-fips@6.8.0-163.163+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-extra-6.8.0-163-fips@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-ipu6-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-iwlwifi-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-modules-usbio-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-163-fips@6.8.0-163.163+fips1?arch=amd64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-163-fips@6.8.0-163.163+fips1?arch=arm64&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-163-fips@6.8.0-163.163+fips1?arch=ppc64el&distro=fips-updates/noble"
+        },
+        {
+          "@id": "pkg:deb/ubuntu/linux-tools-6.8.0-163-fips@6.8.0-163.163+fips1?arch=s390x&distro=fips-updates/noble"
+        }
+      ],
+      "status": "fixed",
+      "status_notes": "Several security issues were fixed in the Linux kernel."
+    }
+  ]
+}
