@@ -1,0 +1,2238 @@
+{
+  "schema_version": "1.9.2",
+  "id": "USN-9904-1",
+  "summary": "linux-realtime-6.8, linux-vmware vulnerabilities",
+  "details": "Several security issues were discovered in the Linux kernel.\nAn attacker could possibly use these to compromise the system.\nThis update corrects flaws in the following subsystems:\n  - Overlay file system;\n  - ARM64 architecture;\n  - MIPS architecture;\n  - PowerPC architecture;\n  - S390 architecture;\n  - x86 architecture;\n  - Block layer subsystem;\n  - Speakup Console Speech Driver;\n  - ACPI drivers;\n  - Serial ATA and Parallel ATA drivers;\n  - Drivers core;\n  - Virtio block driver;\n  - Xen block device drivers;\n  - Bluetooth drivers;\n  - Hardware random number generator core;\n  - GPU drivers;\n  - HID subsystem;\n  - Microsoft Hyper-V drivers;\n  - Hardware monitoring drivers;\n  - IOMMU subsystem;\n  - Multiple devices driver;\n  - Media drivers;\n  - Network drivers;\n  - Ethernet team driver;\n  - MediaTek network drivers;\n  - NVME drivers;\n  - PHY drivers;\n  - Power supply drivers;\n  - PTP clock framework;\n  - RapidIO drivers;\n  - Voltage and Current Regulator drivers;\n  - S/390 drivers;\n  - SCSI subsystem;\n  - Realtek RTL8723BS SDIO drivers;\n  - TCM subsystem;\n  - Thunderbolt and USB4 drivers;\n  - TTY drivers;\n  - USB Gadget drivers;\n  - USB Host Controller drivers;\n  - vDPA drivers;\n  - Virtio Host (VHOST) subsystem;\n  - Backlight driver;\n  - Framebuffer layer;\n  - 9P distributed file system;\n  - AFS file system;\n  - File systems infrastructure;\n  - BTRFS file system;\n  - Ceph distributed file system;\n  - Ext4 file system;\n  - F2FS file system;\n  - Network file system (NFS) client;\n  - Network file system (NFS) server daemon;\n  - OCFS2 file system;\n  - Proc file system;\n  - SMB network file system;\n  - UDF file system;\n  - XFS file system;\n  - Memory management;\n  - CAN network layer;\n  - Tracing infrastructure;\n  - XFRM subsystem;\n  - Networking core;\n  - IPv4 networking;\n  - Multipath TCP;\n  - SCTP protocol;\n  - ALSA framework;\n  - User-space API (UAPI);\n  - io_uring subsystem;\n  - IPC subsystem;\n  - Kernel fork() syscall;\n  - IRQ subsystem;\n  - Linked list library;\n  - 9P file system network protocol;\n  - B.A.T.M.A.N. meshing protocol;\n  - Bluetooth subsystem;\n  - Ceph Core library;\n  - IPv6 networking;\n  - MAC80211 subsystem;\n  - Netfilter;\n  - RxRPC session sockets;\n  - Network traffic control;\n  - SMC sockets;\n  - Sun RPC protocol;\n  - VMware vSockets driver;\n  - AppArmor security module;\n  - Landlock security;\n  - Generic sound devices;\n  - Cirrus Logic CS46xx ALSA driver;\n  - Sound sequencer drivers;\n  - USB sound devices;\n  - Intel HDMI LPE audio driver;\n  - KVM subsystem;\n(CVE-2023-52879, CVE-2024-35948, CVE-2024-46742, CVE-2025-40025,\nCVE-2025-40274, CVE-2025-40354, CVE-2026-100080, CVE-2026-100081,\nCVE-2026-100082, CVE-2026-139281, CVE-2026-89866, CVE-2026-92499,\nCVE-2026-93241, CVE-2026-98176, CVE-2026-98177, CVE-2026-98389,\nCVE-2026-98439, CVE-2026-98449, CVE-2026-98466, CVE-2026-98682,\nCVE-2026-98683, CVE-2026-98684, CVE-2026-98685, CVE-2026-98714,\nCVE-2026-98715, CVE-2026-98786, CVE-2026-98853, CVE-2026-98863,\nCVE-2026-98978, CVE-2026-98989, CVE-2026-98996, CVE-2026-99021,\nCVE-2026-99026, CVE-2026-99076, CVE-2026-99086, CVE-2026-99087,\nCVE-2026-99109, CVE-2026-99122, CVE-2026-99146, CVE-2026-99172,\nCVE-2026-99270, CVE-2026-99271, CVE-2026-99272, CVE-2026-99273,\nCVE-2026-99274, CVE-2026-99275, CVE-2026-99281, CVE-2026-99282,\nCVE-2026-99283, CVE-2026-99284, CVE-2026-99287, CVE-2026-99288,\nCVE-2026-99292, CVE-2026-99295, CVE-2026-99296, CVE-2026-99297,\nCVE-2026-99298, CVE-2026-99299, CVE-2026-99300, CVE-2026-99302,\nCVE-2026-99303, CVE-2026-99304, CVE-2026-99305, CVE-2026-99306,\nCVE-2026-99307, CVE-2026-99308, CVE-2026-99309, CVE-2026-99310,\nCVE-2026-99311, CVE-2026-99312, CVE-2026-99314, CVE-2026-99315,\nCVE-2026-99316, CVE-2026-99317, CVE-2026-99318, CVE-2026-99319,\nCVE-2026-99320, CVE-2026-99323, CVE-2026-99324, CVE-2026-99327,\nCVE-2026-99328, CVE-2026-99330, CVE-2026-99331, CVE-2026-99332,\nCVE-2026-99333, CVE-2026-99334, CVE-2026-99335, CVE-2026-99339,\nCVE-2026-99340, CVE-2026-99341, CVE-2026-99342, CVE-2026-99343,\nCVE-2026-99344, CVE-2026-99345, CVE-2026-99346, CVE-2026-99347,\nCVE-2026-99348, CVE-2026-99350, CVE-2026-99351, CVE-2026-99352,\nCVE-2026-99353, CVE-2026-99354, CVE-2026-99355, CVE-2026-99356,\nCVE-2026-99357, CVE-2026-99358, CVE-2026-99360, CVE-2026-99361,\nCVE-2026-99362, CVE-2026-99363, CVE-2026-99364, CVE-2026-99365,\nCVE-2026-99366, CVE-2026-99367, CVE-2026-99368, CVE-2026-99370,\nCVE-2026-99371, CVE-2026-99375, CVE-2026-99376, CVE-2026-99377,\nCVE-2026-99378, CVE-2026-99379, CVE-2026-99382, CVE-2026-99384,\nCVE-2026-99385, CVE-2026-99386, CVE-2026-99387, CVE-2026-99388,\nCVE-2026-99389, CVE-2026-99390, CVE-2026-99392, CVE-2026-99393,\nCVE-2026-99395, CVE-2026-99396, CVE-2026-99397, CVE-2026-99399,\nCVE-2026-99400, CVE-2026-99403, CVE-2026-99404, CVE-2026-99413,\nCVE-2026-99414, CVE-2026-99415, CVE-2026-99416, CVE-2026-99417,\nCVE-2026-99418, CVE-2026-99419, CVE-2026-99420, CVE-2026-99421,\nCVE-2026-99422, CVE-2026-99423, CVE-2026-99424, CVE-2026-99425,\nCVE-2026-99426, CVE-2026-99427, CVE-2026-99428, CVE-2026-99429,\nCVE-2026-99430, CVE-2026-99431, CVE-2026-99432, CVE-2026-99433,\nCVE-2026-99434, CVE-2026-99435, CVE-2026-99436, CVE-2026-99437,\nCVE-2026-99438, CVE-2026-99439, CVE-2026-99440, CVE-2026-99441,\nCVE-2026-99444, CVE-2026-99446, CVE-2026-99448, CVE-2026-99449,\nCVE-2026-99451, CVE-2026-99452, CVE-2026-99453, CVE-2026-99454,\nCVE-2026-99455, CVE-2026-99456, CVE-2026-99460, CVE-2026-99461,\nCVE-2026-99464, CVE-2026-99465, CVE-2026-99466, CVE-2026-99467,\nCVE-2026-99468, CVE-2026-99469, CVE-2026-99470, CVE-2026-99471,\nCVE-2026-99473, CVE-2026-99474, CVE-2026-99475, CVE-2026-99477,\nCVE-2026-99479, CVE-2026-99481, CVE-2026-99483, CVE-2026-99484,\nCVE-2026-99488, CVE-2026-99489, CVE-2026-99490, CVE-2026-99491,\nCVE-2026-99492, CVE-2026-99494, CVE-2026-99496, CVE-2026-99497,\nCVE-2026-99503, CVE-2026-99505, CVE-2026-99506, CVE-2026-99507,\nCVE-2026-99508, CVE-2026-99509, CVE-2026-99510, CVE-2026-99511,\nCVE-2026-99512, CVE-2026-99513, CVE-2026-99514, CVE-2026-99516,\nCVE-2026-99521, CVE-2026-99525, CVE-2026-99526, CVE-2026-99528,\nCVE-2026-99529, CVE-2026-99531, CVE-2026-99532, CVE-2026-99534,\nCVE-2026-99535, CVE-2026-99537, CVE-2026-99538, CVE-2026-99539,\nCVE-2026-99540, CVE-2026-99542, CVE-2026-99543, CVE-2026-99544,\nCVE-2026-99545, CVE-2026-99546, CVE-2026-99547, CVE-2026-99548,\nCVE-2026-99549, CVE-2026-99550, CVE-2026-99551, CVE-2026-99552,\nCVE-2026-99554, CVE-2026-99555, CVE-2026-99556, CVE-2026-99557,\nCVE-2026-99558, CVE-2026-99561, CVE-2026-99565, CVE-2026-99568,\nCVE-2026-99569, CVE-2026-99570, CVE-2026-99573, CVE-2026-99574,\nCVE-2026-99575, CVE-2026-99576, CVE-2026-99577, CVE-2026-99578,\nCVE-2026-99579, CVE-2026-99582, CVE-2026-99583, CVE-2026-99587,\nCVE-2026-99588, CVE-2026-99589, CVE-2026-99590, CVE-2026-99591,\nCVE-2026-99593, CVE-2026-99594, CVE-2026-99596, CVE-2026-99598,\nCVE-2026-99599, CVE-2026-99600, CVE-2026-99601, CVE-2026-99602,\nCVE-2026-99603, CVE-2026-99604, CVE-2026-99606, CVE-2026-99607,\nCVE-2026-99608, CVE-2026-99609, CVE-2026-99610, CVE-2026-99611,\nCVE-2026-99613, CVE-2026-99614, CVE-2026-99616, CVE-2026-99617,\nCVE-2026-99618, CVE-2026-99619, CVE-2026-99620, CVE-2026-99622,\nCVE-2026-99625, CVE-2026-99628, CVE-2026-99629, CVE-2026-99632,\nCVE-2026-99633, CVE-2026-99634, CVE-2026-99635, CVE-2026-99636,\nCVE-2026-99637, CVE-2026-99638, CVE-2026-99643, CVE-2026-99644,\nCVE-2026-99646, CVE-2026-99650, CVE-2026-99651, CVE-2026-99654,\nCVE-2026-99655, CVE-2026-99656, CVE-2026-99657, CVE-2026-99658,\nCVE-2026-99659, CVE-2026-99660, CVE-2026-99661, CVE-2026-99662,\nCVE-2026-99669, CVE-2026-99670, CVE-2026-99671, CVE-2026-99672,\nCVE-2026-99673, CVE-2026-99674, CVE-2026-99675, CVE-2026-99676,\nCVE-2026-99677, CVE-2026-99678, CVE-2026-99679, CVE-2026-99680,\nCVE-2026-99682, CVE-2026-99683, CVE-2026-99684, CVE-2026-99685,\nCVE-2026-99687, CVE-2026-99688, CVE-2026-99689, CVE-2026-99690,\nCVE-2026-99691, CVE-2026-99692, CVE-2026-99693, CVE-2026-99694,\nCVE-2026-99695, CVE-2026-99696, CVE-2026-99697, CVE-2026-99698,\nCVE-2026-99703, CVE-2026-99704, CVE-2026-99706, CVE-2026-99707,\nCVE-2026-99709, CVE-2026-99710, CVE-2026-99711, CVE-2026-99712,\nCVE-2026-99713, CVE-2026-99716, CVE-2026-99717, CVE-2026-99718,\nCVE-2026-99719, CVE-2026-99721, CVE-2026-99722, CVE-2026-99723,\nCVE-2026-99725, CVE-2026-99729, CVE-2026-99730, CVE-2026-99731,\nCVE-2026-99732, CVE-2026-99734, CVE-2026-99735, CVE-2026-99736,\nCVE-2026-99740, CVE-2026-99741, CVE-2026-99742, CVE-2026-99743,\nCVE-2026-99744, CVE-2026-99749, CVE-2026-99750, CVE-2026-99751,\nCVE-2026-99752, CVE-2026-99753, CVE-2026-99754, CVE-2026-99755,\nCVE-2026-99756, CVE-2026-99757, CVE-2026-99758, CVE-2026-99759,\nCVE-2026-99760, CVE-2026-99761, CVE-2026-99762, CVE-2026-99763,\nCVE-2026-99764, CVE-2026-99765, CVE-2026-99766, CVE-2026-99768,\nCVE-2026-99770, CVE-2026-99771, CVE-2026-99774, CVE-2026-99775,\nCVE-2026-99784, CVE-2026-99785, CVE-2026-99786, CVE-2026-99788,\nCVE-2026-99791, CVE-2026-99793, CVE-2026-99794, CVE-2026-99796,\nCVE-2026-99797, CVE-2026-99799, CVE-2026-99804)\n",
+  "aliases": [],
+  "upstream": [
+    "UBUNTU-CVE-2023-52879",
+    "UBUNTU-CVE-2024-35948",
+    "UBUNTU-CVE-2024-46742",
+    "UBUNTU-CVE-2025-40025",
+    "UBUNTU-CVE-2025-40274",
+    "UBUNTU-CVE-2025-40354",
+    "UBUNTU-CVE-2026-89866",
+    "UBUNTU-CVE-2026-92499",
+    "UBUNTU-CVE-2026-93241",
+    "UBUNTU-CVE-2026-98176",
+    "UBUNTU-CVE-2026-98177",
+    "UBUNTU-CVE-2026-98389",
+    "UBUNTU-CVE-2026-98439",
+    "UBUNTU-CVE-2026-98449",
+    "UBUNTU-CVE-2026-98466",
+    "UBUNTU-CVE-2026-98682",
+    "UBUNTU-CVE-2026-98683",
+    "UBUNTU-CVE-2026-98684",
+    "UBUNTU-CVE-2026-98685",
+    "UBUNTU-CVE-2026-98714",
+    "UBUNTU-CVE-2026-98715",
+    "UBUNTU-CVE-2026-98786",
+    "UBUNTU-CVE-2026-98853",
+    "UBUNTU-CVE-2026-98863",
+    "UBUNTU-CVE-2026-98978",
+    "UBUNTU-CVE-2026-98989",
+    "UBUNTU-CVE-2026-98996",
+    "UBUNTU-CVE-2026-99021",
+    "UBUNTU-CVE-2026-99026",
+    "UBUNTU-CVE-2026-99076",
+    "UBUNTU-CVE-2026-99086",
+    "UBUNTU-CVE-2026-99087",
+    "UBUNTU-CVE-2026-99109",
+    "UBUNTU-CVE-2026-99122",
+    "UBUNTU-CVE-2026-99146",
+    "UBUNTU-CVE-2026-99172",
+    "UBUNTU-CVE-2026-99270",
+    "UBUNTU-CVE-2026-99271",
+    "UBUNTU-CVE-2026-99272",
+    "UBUNTU-CVE-2026-99273",
+    "UBUNTU-CVE-2026-99274",
+    "UBUNTU-CVE-2026-99275",
+    "UBUNTU-CVE-2026-99281",
+    "UBUNTU-CVE-2026-99282",
+    "UBUNTU-CVE-2026-99283",
+    "UBUNTU-CVE-2026-99284",
+    "UBUNTU-CVE-2026-99287",
+    "UBUNTU-CVE-2026-99288",
+    "UBUNTU-CVE-2026-99292",
+    "UBUNTU-CVE-2026-99295",
+    "UBUNTU-CVE-2026-99296",
+    "UBUNTU-CVE-2026-99297",
+    "UBUNTU-CVE-2026-99298",
+    "UBUNTU-CVE-2026-99299",
+    "UBUNTU-CVE-2026-99300",
+    "UBUNTU-CVE-2026-99302",
+    "UBUNTU-CVE-2026-99303",
+    "UBUNTU-CVE-2026-99304",
+    "UBUNTU-CVE-2026-99305",
+    "UBUNTU-CVE-2026-99306",
+    "UBUNTU-CVE-2026-99307",
+    "UBUNTU-CVE-2026-99308",
+    "UBUNTU-CVE-2026-99309",
+    "UBUNTU-CVE-2026-99310",
+    "UBUNTU-CVE-2026-99311",
+    "UBUNTU-CVE-2026-99312",
+    "UBUNTU-CVE-2026-99314",
+    "UBUNTU-CVE-2026-99315",
+    "UBUNTU-CVE-2026-99316",
+    "UBUNTU-CVE-2026-99317",
+    "UBUNTU-CVE-2026-99318",
+    "UBUNTU-CVE-2026-99319",
+    "UBUNTU-CVE-2026-99320",
+    "UBUNTU-CVE-2026-99323",
+    "UBUNTU-CVE-2026-99324",
+    "UBUNTU-CVE-2026-99327",
+    "UBUNTU-CVE-2026-99328",
+    "UBUNTU-CVE-2026-99330",
+    "UBUNTU-CVE-2026-99331",
+    "UBUNTU-CVE-2026-99332",
+    "UBUNTU-CVE-2026-99333",
+    "UBUNTU-CVE-2026-99334",
+    "UBUNTU-CVE-2026-99335",
+    "UBUNTU-CVE-2026-99339",
+    "UBUNTU-CVE-2026-99340",
+    "UBUNTU-CVE-2026-99341",
+    "UBUNTU-CVE-2026-99342",
+    "UBUNTU-CVE-2026-99343",
+    "UBUNTU-CVE-2026-99344",
+    "UBUNTU-CVE-2026-99345",
+    "UBUNTU-CVE-2026-99346",
+    "UBUNTU-CVE-2026-99347",
+    "UBUNTU-CVE-2026-99348",
+    "UBUNTU-CVE-2026-99350",
+    "UBUNTU-CVE-2026-99351",
+    "UBUNTU-CVE-2026-99352",
+    "UBUNTU-CVE-2026-99353",
+    "UBUNTU-CVE-2026-99354",
+    "UBUNTU-CVE-2026-99355",
+    "UBUNTU-CVE-2026-99356",
+    "UBUNTU-CVE-2026-99357",
+    "UBUNTU-CVE-2026-99358",
+    "UBUNTU-CVE-2026-99360",
+    "UBUNTU-CVE-2026-99361",
+    "UBUNTU-CVE-2026-99362",
+    "UBUNTU-CVE-2026-99363",
+    "UBUNTU-CVE-2026-99364",
+    "UBUNTU-CVE-2026-99365",
+    "UBUNTU-CVE-2026-99366",
+    "UBUNTU-CVE-2026-99367",
+    "UBUNTU-CVE-2026-99368",
+    "UBUNTU-CVE-2026-99370",
+    "UBUNTU-CVE-2026-99371",
+    "UBUNTU-CVE-2026-99375",
+    "UBUNTU-CVE-2026-99376",
+    "UBUNTU-CVE-2026-99377",
+    "UBUNTU-CVE-2026-99378",
+    "UBUNTU-CVE-2026-99379",
+    "UBUNTU-CVE-2026-99382",
+    "UBUNTU-CVE-2026-99384",
+    "UBUNTU-CVE-2026-99385",
+    "UBUNTU-CVE-2026-99386",
+    "UBUNTU-CVE-2026-99387",
+    "UBUNTU-CVE-2026-99388",
+    "UBUNTU-CVE-2026-99389",
+    "UBUNTU-CVE-2026-99390",
+    "UBUNTU-CVE-2026-99392",
+    "UBUNTU-CVE-2026-99393",
+    "UBUNTU-CVE-2026-99395",
+    "UBUNTU-CVE-2026-99396",
+    "UBUNTU-CVE-2026-99397",
+    "UBUNTU-CVE-2026-99399",
+    "UBUNTU-CVE-2026-99400",
+    "UBUNTU-CVE-2026-99403",
+    "UBUNTU-CVE-2026-99404",
+    "UBUNTU-CVE-2026-99413",
+    "UBUNTU-CVE-2026-99414",
+    "UBUNTU-CVE-2026-99415",
+    "UBUNTU-CVE-2026-99416",
+    "UBUNTU-CVE-2026-99417",
+    "UBUNTU-CVE-2026-99418",
+    "UBUNTU-CVE-2026-99419",
+    "UBUNTU-CVE-2026-99420",
+    "UBUNTU-CVE-2026-99421",
+    "UBUNTU-CVE-2026-99422",
+    "UBUNTU-CVE-2026-99423",
+    "UBUNTU-CVE-2026-99424",
+    "UBUNTU-CVE-2026-99425",
+    "UBUNTU-CVE-2026-99426",
+    "UBUNTU-CVE-2026-99427",
+    "UBUNTU-CVE-2026-99428",
+    "UBUNTU-CVE-2026-99429",
+    "UBUNTU-CVE-2026-99430",
+    "UBUNTU-CVE-2026-99431",
+    "UBUNTU-CVE-2026-99432",
+    "UBUNTU-CVE-2026-99433",
+    "UBUNTU-CVE-2026-99434",
+    "UBUNTU-CVE-2026-99435",
+    "UBUNTU-CVE-2026-99436",
+    "UBUNTU-CVE-2026-99437",
+    "UBUNTU-CVE-2026-99438",
+    "UBUNTU-CVE-2026-99439",
+    "UBUNTU-CVE-2026-99440",
+    "UBUNTU-CVE-2026-99441",
+    "UBUNTU-CVE-2026-99444",
+    "UBUNTU-CVE-2026-99446",
+    "UBUNTU-CVE-2026-99448",
+    "UBUNTU-CVE-2026-99449",
+    "UBUNTU-CVE-2026-99451",
+    "UBUNTU-CVE-2026-99452",
+    "UBUNTU-CVE-2026-99453",
+    "UBUNTU-CVE-2026-99454",
+    "UBUNTU-CVE-2026-99455",
+    "UBUNTU-CVE-2026-99456",
+    "UBUNTU-CVE-2026-99460",
+    "UBUNTU-CVE-2026-99461",
+    "UBUNTU-CVE-2026-99464",
+    "UBUNTU-CVE-2026-99465",
+    "UBUNTU-CVE-2026-99466",
+    "UBUNTU-CVE-2026-99467",
+    "UBUNTU-CVE-2026-99468",
+    "UBUNTU-CVE-2026-99469",
+    "UBUNTU-CVE-2026-99470",
+    "UBUNTU-CVE-2026-99471",
+    "UBUNTU-CVE-2026-99473",
+    "UBUNTU-CVE-2026-99474",
+    "UBUNTU-CVE-2026-99475",
+    "UBUNTU-CVE-2026-99477",
+    "UBUNTU-CVE-2026-99479",
+    "UBUNTU-CVE-2026-99481",
+    "UBUNTU-CVE-2026-99483",
+    "UBUNTU-CVE-2026-99484",
+    "UBUNTU-CVE-2026-99488",
+    "UBUNTU-CVE-2026-99489",
+    "UBUNTU-CVE-2026-99490",
+    "UBUNTU-CVE-2026-99491",
+    "UBUNTU-CVE-2026-99492",
+    "UBUNTU-CVE-2026-99494",
+    "UBUNTU-CVE-2026-99496",
+    "UBUNTU-CVE-2026-99497",
+    "UBUNTU-CVE-2026-99503",
+    "UBUNTU-CVE-2026-99505",
+    "UBUNTU-CVE-2026-99506",
+    "UBUNTU-CVE-2026-99507",
+    "UBUNTU-CVE-2026-99508",
+    "UBUNTU-CVE-2026-99509",
+    "UBUNTU-CVE-2026-99510",
+    "UBUNTU-CVE-2026-99511",
+    "UBUNTU-CVE-2026-99512",
+    "UBUNTU-CVE-2026-99513",
+    "UBUNTU-CVE-2026-99514",
+    "UBUNTU-CVE-2026-99516",
+    "UBUNTU-CVE-2026-99521",
+    "UBUNTU-CVE-2026-99525",
+    "UBUNTU-CVE-2026-99526",
+    "UBUNTU-CVE-2026-99528",
+    "UBUNTU-CVE-2026-99529",
+    "UBUNTU-CVE-2026-99531",
+    "UBUNTU-CVE-2026-99532",
+    "UBUNTU-CVE-2026-99534",
+    "UBUNTU-CVE-2026-99535",
+    "UBUNTU-CVE-2026-99537",
+    "UBUNTU-CVE-2026-99538",
+    "UBUNTU-CVE-2026-99539",
+    "UBUNTU-CVE-2026-99540",
+    "UBUNTU-CVE-2026-99542",
+    "UBUNTU-CVE-2026-99543",
+    "UBUNTU-CVE-2026-99544",
+    "UBUNTU-CVE-2026-99545",
+    "UBUNTU-CVE-2026-99546",
+    "UBUNTU-CVE-2026-99547",
+    "UBUNTU-CVE-2026-99548",
+    "UBUNTU-CVE-2026-99549",
+    "UBUNTU-CVE-2026-99550",
+    "UBUNTU-CVE-2026-99551",
+    "UBUNTU-CVE-2026-99552",
+    "UBUNTU-CVE-2026-99554",
+    "UBUNTU-CVE-2026-99555",
+    "UBUNTU-CVE-2026-99556",
+    "UBUNTU-CVE-2026-99557",
+    "UBUNTU-CVE-2026-99558",
+    "UBUNTU-CVE-2026-99561",
+    "UBUNTU-CVE-2026-99565",
+    "UBUNTU-CVE-2026-99568",
+    "UBUNTU-CVE-2026-99569",
+    "UBUNTU-CVE-2026-99570",
+    "UBUNTU-CVE-2026-99573",
+    "UBUNTU-CVE-2026-99574",
+    "UBUNTU-CVE-2026-99575",
+    "UBUNTU-CVE-2026-99576",
+    "UBUNTU-CVE-2026-99577",
+    "UBUNTU-CVE-2026-99578",
+    "UBUNTU-CVE-2026-99579",
+    "UBUNTU-CVE-2026-99582",
+    "UBUNTU-CVE-2026-99583",
+    "UBUNTU-CVE-2026-99587",
+    "UBUNTU-CVE-2026-99588",
+    "UBUNTU-CVE-2026-99589",
+    "UBUNTU-CVE-2026-99590",
+    "UBUNTU-CVE-2026-99591",
+    "UBUNTU-CVE-2026-99593",
+    "UBUNTU-CVE-2026-99594",
+    "UBUNTU-CVE-2026-99596",
+    "UBUNTU-CVE-2026-99598",
+    "UBUNTU-CVE-2026-99599",
+    "UBUNTU-CVE-2026-99600",
+    "UBUNTU-CVE-2026-99601",
+    "UBUNTU-CVE-2026-99602",
+    "UBUNTU-CVE-2026-99603",
+    "UBUNTU-CVE-2026-99604",
+    "UBUNTU-CVE-2026-99606",
+    "UBUNTU-CVE-2026-99607",
+    "UBUNTU-CVE-2026-99608",
+    "UBUNTU-CVE-2026-99609",
+    "UBUNTU-CVE-2026-99610",
+    "UBUNTU-CVE-2026-99611",
+    "UBUNTU-CVE-2026-99613",
+    "UBUNTU-CVE-2026-99614",
+    "UBUNTU-CVE-2026-99616",
+    "UBUNTU-CVE-2026-99617",
+    "UBUNTU-CVE-2026-99618",
+    "UBUNTU-CVE-2026-99619",
+    "UBUNTU-CVE-2026-99620",
+    "UBUNTU-CVE-2026-99622",
+    "UBUNTU-CVE-2026-99625",
+    "UBUNTU-CVE-2026-99628",
+    "UBUNTU-CVE-2026-99629",
+    "UBUNTU-CVE-2026-99632",
+    "UBUNTU-CVE-2026-99633",
+    "UBUNTU-CVE-2026-99634",
+    "UBUNTU-CVE-2026-99635",
+    "UBUNTU-CVE-2026-99636",
+    "UBUNTU-CVE-2026-99637",
+    "UBUNTU-CVE-2026-99638",
+    "UBUNTU-CVE-2026-99643",
+    "UBUNTU-CVE-2026-99644",
+    "UBUNTU-CVE-2026-99646",
+    "UBUNTU-CVE-2026-99650",
+    "UBUNTU-CVE-2026-99651",
+    "UBUNTU-CVE-2026-99654",
+    "UBUNTU-CVE-2026-99655",
+    "UBUNTU-CVE-2026-99656",
+    "UBUNTU-CVE-2026-99657",
+    "UBUNTU-CVE-2026-99658",
+    "UBUNTU-CVE-2026-99659",
+    "UBUNTU-CVE-2026-99660",
+    "UBUNTU-CVE-2026-99661",
+    "UBUNTU-CVE-2026-99662",
+    "UBUNTU-CVE-2026-99669",
+    "UBUNTU-CVE-2026-99670",
+    "UBUNTU-CVE-2026-99671",
+    "UBUNTU-CVE-2026-99672",
+    "UBUNTU-CVE-2026-99673",
+    "UBUNTU-CVE-2026-99674",
+    "UBUNTU-CVE-2026-99675",
+    "UBUNTU-CVE-2026-99676",
+    "UBUNTU-CVE-2026-99677",
+    "UBUNTU-CVE-2026-99678",
+    "UBUNTU-CVE-2026-99679",
+    "UBUNTU-CVE-2026-99680",
+    "UBUNTU-CVE-2026-99682",
+    "UBUNTU-CVE-2026-99683",
+    "UBUNTU-CVE-2026-99684",
+    "UBUNTU-CVE-2026-99685",
+    "UBUNTU-CVE-2026-99687",
+    "UBUNTU-CVE-2026-99688",
+    "UBUNTU-CVE-2026-99689",
+    "UBUNTU-CVE-2026-99690",
+    "UBUNTU-CVE-2026-99691",
+    "UBUNTU-CVE-2026-99692",
+    "UBUNTU-CVE-2026-99693",
+    "UBUNTU-CVE-2026-99694",
+    "UBUNTU-CVE-2026-99695",
+    "UBUNTU-CVE-2026-99696",
+    "UBUNTU-CVE-2026-99697",
+    "UBUNTU-CVE-2026-99698",
+    "UBUNTU-CVE-2026-99703",
+    "UBUNTU-CVE-2026-99704",
+    "UBUNTU-CVE-2026-99706",
+    "UBUNTU-CVE-2026-99707",
+    "UBUNTU-CVE-2026-99709",
+    "UBUNTU-CVE-2026-99710",
+    "UBUNTU-CVE-2026-99711",
+    "UBUNTU-CVE-2026-99712",
+    "UBUNTU-CVE-2026-99713",
+    "UBUNTU-CVE-2026-99716",
+    "UBUNTU-CVE-2026-99717",
+    "UBUNTU-CVE-2026-99718",
+    "UBUNTU-CVE-2026-99719",
+    "UBUNTU-CVE-2026-99721",
+    "UBUNTU-CVE-2026-99722",
+    "UBUNTU-CVE-2026-99723",
+    "UBUNTU-CVE-2026-99725",
+    "UBUNTU-CVE-2026-99729",
+    "UBUNTU-CVE-2026-99730",
+    "UBUNTU-CVE-2026-99731",
+    "UBUNTU-CVE-2026-99732",
+    "UBUNTU-CVE-2026-99734",
+    "UBUNTU-CVE-2026-99735",
+    "UBUNTU-CVE-2026-99736",
+    "UBUNTU-CVE-2026-99740",
+    "UBUNTU-CVE-2026-99741",
+    "UBUNTU-CVE-2026-99742",
+    "UBUNTU-CVE-2026-99743",
+    "UBUNTU-CVE-2026-99744",
+    "UBUNTU-CVE-2026-99749",
+    "UBUNTU-CVE-2026-99750",
+    "UBUNTU-CVE-2026-99751",
+    "UBUNTU-CVE-2026-99752",
+    "UBUNTU-CVE-2026-99753",
+    "UBUNTU-CVE-2026-99754",
+    "UBUNTU-CVE-2026-99755",
+    "UBUNTU-CVE-2026-99756",
+    "UBUNTU-CVE-2026-99757",
+    "UBUNTU-CVE-2026-99758",
+    "UBUNTU-CVE-2026-99759",
+    "UBUNTU-CVE-2026-99760",
+    "UBUNTU-CVE-2026-99761",
+    "UBUNTU-CVE-2026-99762",
+    "UBUNTU-CVE-2026-99763",
+    "UBUNTU-CVE-2026-99764",
+    "UBUNTU-CVE-2026-99765",
+    "UBUNTU-CVE-2026-99766",
+    "UBUNTU-CVE-2026-99768",
+    "UBUNTU-CVE-2026-99770",
+    "UBUNTU-CVE-2026-99771",
+    "UBUNTU-CVE-2026-99774",
+    "UBUNTU-CVE-2026-99775",
+    "UBUNTU-CVE-2026-99784",
+    "UBUNTU-CVE-2026-99785",
+    "UBUNTU-CVE-2026-99786",
+    "UBUNTU-CVE-2026-99788",
+    "UBUNTU-CVE-2026-99791",
+    "UBUNTU-CVE-2026-99793",
+    "UBUNTU-CVE-2026-99794",
+    "UBUNTU-CVE-2026-99796",
+    "UBUNTU-CVE-2026-99797",
+    "UBUNTU-CVE-2026-99799",
+    "UBUNTU-CVE-2026-99804",
+    "UBUNTU-CVE-2026-100080",
+    "UBUNTU-CVE-2026-100081",
+    "UBUNTU-CVE-2026-100082",
+    "UBUNTU-CVE-2026-139281"
+  ],
+  "related": [],
+  "published": "2026-12-23T15:57:29Z",
+  "modified": "2026-12-23T15:57:29Z",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Ubuntu:Pro:Realtime:22.04:LTS",
+        "name": "linux-realtime-6.8",
+        "purl": "pkg:deb/ubuntu/linux-realtime-6.8@6.8.1-1069.70~22.04.1?arch=source&distro=realtime/jammy"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "6.8.1-1069.70~22.04.1"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "6.8.1-1004.4~22.04.1",
+        "6.8.1-1005.5~22.04.2",
+        "6.8.1-1006.6~22.04.1",
+        "6.8.1-1007.7~22.04.1",
+        "6.8.1-1008.8~22.04.1",
+        "6.8.1-1009.9~22.04.1",
+        "6.8.1-1010.10~22.04.1",
+        "6.8.1-1011.11~22.04.1",
+        "6.8.1-1012.12~22.04.1",
+        "6.8.1-1013.14~22.04.1",
+        "6.8.1-1014.15~22.04.1",
+        "6.8.1-1015.16~22.04.1",
+        "6.8.1-1016.17~22.04.1",
+        "6.8.1-1017.18~22.04.1",
+        "6.8.1-1018.19~22.04.1",
+        "6.8.1-1019.20~22.04.1",
+        "6.8.1-1020.21~22.04.1",
+        "6.8.1-1021.22~22.04.1",
+        "6.8.1-1022.23~22.04.1",
+        "6.8.1-1023.24~22.04.1",
+        "6.8.1-1024.25~22.04.1",
+        "6.8.1-1025.26~22.04.1",
+        "6.8.1-1026.27~22.04.1",
+        "6.8.1-1030.31~22.04.1",
+        "6.8.1-1031.32~22.04.1",
+        "6.8.1-1034.35~22.04.1",
+        "6.8.1-1035.36~22.04.1",
+        "6.8.1-1036.37~22.04.1",
+        "6.8.1-1037.38~22.04.1",
+        "6.8.1-1038.39~22.04.1",
+        "6.8.1-1039.40~22.04.1",
+        "6.8.1-1040.41~22.04.1",
+        "6.8.1-1041.42~22.04.1",
+        "6.8.1-1042.43~22.04.1",
+        "6.8.1-1045.46~22.04.1",
+        "6.8.1-1046.47~22.04.2",
+        "6.8.1-1047.48~22.04.1",
+        "6.8.1-1048.49~22.04.1",
+        "6.8.1-1051.52~22.04.1",
+        "6.8.1-1052.53~22.04.1",
+        "6.8.1-1055.56~22.04.1",
+        "6.8.1-1056.57~22.04.2",
+        "6.8.1-1057.58~22.04.1",
+        "6.8.1-1058.59~22.04.1",
+        "6.8.1-1059.60~22.04.1",
+        "6.8.1-1060.61~22.04.1",
+        "6.8.1-1061.62~22.04.1",
+        "6.8.1-1064.65~22.04.1",
+        "6.8.1-1065.66~22.04.1"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "linux-buildinfo-6.8.1-1069-realtime",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          },
+          {
+            "binary_name": "linux-cloud-tools-6.8.1-1069-realtime",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          },
+          {
+            "binary_name": "linux-headers-6.8.1-1069-realtime",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          },
+          {
+            "binary_name": "linux-image-unsigned-6.8.1-1069-realtime",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          },
+          {
+            "binary_name": "linux-modules-6.8.1-1069-realtime",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          },
+          {
+            "binary_name": "linux-modules-extra-6.8.1-1069-realtime",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          },
+          {
+            "binary_name": "linux-modules-iwlwifi-6.8.1-1069-realtime",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          },
+          {
+            "binary_name": "linux-realtime-6.8-cloud-tools-6.8.1-1069",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          },
+          {
+            "binary_name": "linux-realtime-6.8-headers-6.8.1-1069",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          },
+          {
+            "binary_name": "linux-realtime-6.8-tools-6.8.1-1069",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          },
+          {
+            "binary_name": "linux-tools-6.8.1-1069-realtime",
+            "binary_version": "6.8.1-1069.70~22.04.1"
+          }
+        ],
+        "availability": "Available with Ubuntu Pro: https://ubuntu.com/pro"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:Pro:Realtime:22.04:LTS",
+          "cves": []
+        }
+      }
+    },
+    {
+      "package": {
+        "ecosystem": "Ubuntu:24.04:LTS",
+        "name": "linux-vmware",
+        "purl": "pkg:deb/ubuntu/linux-vmware@6.8.0-1015.15?arch=source&distro=noble"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "6.8.0-1015.15"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "6.8.0-1005.5",
+        "6.8.0-1008.8",
+        "6.8.0-1010.10",
+        "6.8.0-1011.11"
+      ],
+      "ecosystem_specific": {
+        "binaries": [
+          {
+            "binary_name": "linux-buildinfo-6.8.0-1015-vmware",
+            "binary_version": "6.8.0-1015.15"
+          },
+          {
+            "binary_name": "linux-cloud-tools-6.8.0-1015-vmware",
+            "binary_version": "6.8.0-1015.15"
+          },
+          {
+            "binary_name": "linux-headers-6.8.0-1015-vmware",
+            "binary_version": "6.8.0-1015.15"
+          },
+          {
+            "binary_name": "linux-image-unsigned-6.8.0-1015-vmware",
+            "binary_version": "6.8.0-1015.15"
+          },
+          {
+            "binary_name": "linux-modules-6.8.0-1015-vmware",
+            "binary_version": "6.8.0-1015.15"
+          },
+          {
+            "binary_name": "linux-modules-extra-6.8.0-1015-vmware",
+            "binary_version": "6.8.0-1015.15"
+          },
+          {
+            "binary_name": "linux-tools-6.8.0-1015-vmware",
+            "binary_version": "6.8.0-1015.15"
+          },
+          {
+            "binary_name": "linux-vmware-cloud-tools-6.8.0-1015",
+            "binary_version": "6.8.0-1015.15"
+          },
+          {
+            "binary_name": "linux-vmware-headers-6.8.0-1015",
+            "binary_version": "6.8.0-1015.15"
+          },
+          {
+            "binary_name": "linux-vmware-tools-6.8.0-1015",
+            "binary_version": "6.8.0-1015.15"
+          }
+        ],
+        "availability": "No subscription required"
+      },
+      "database_specific": {
+        "cves_map": {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "cves": []
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://ubuntu.com/security/notices/USN-9904-1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2023-52879"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2024-35948"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2024-46742"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2025-40025"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2025-40274"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2025-40354"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-89866"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-92499"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-93241"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98176"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98177"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98389"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98439"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98449"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98466"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98682"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98683"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98684"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98685"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98714"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98715"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98786"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98853"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98863"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98978"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98989"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-98996"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99021"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99026"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99076"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99086"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99087"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99109"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99122"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99146"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99172"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99270"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99271"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99272"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99273"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99274"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99275"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99281"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99282"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99283"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99284"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99287"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99288"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99292"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99295"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99296"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99297"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99298"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99299"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99300"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99302"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99303"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99304"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99305"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99306"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99307"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99308"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99309"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99310"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99311"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99312"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99314"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99315"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99316"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99317"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99318"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99319"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99320"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99323"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99324"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99327"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99328"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99330"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99331"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99332"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99333"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99334"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99335"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99339"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99340"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99341"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99342"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99343"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99344"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99345"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99346"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99347"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99348"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99350"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99351"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99352"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99353"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99354"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99355"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99356"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99357"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99358"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99360"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99361"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99362"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99363"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99364"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99365"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99366"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99367"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99368"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99370"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99371"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99375"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99376"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99377"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99378"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99379"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99382"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99384"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99385"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99386"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99387"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99388"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99389"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99390"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99392"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99393"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99395"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99396"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99397"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99399"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99400"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99403"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99404"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99413"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99414"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99415"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99416"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99417"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99418"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99419"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99420"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99421"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99422"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99423"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99424"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99425"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99426"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99427"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99428"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99429"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99430"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99431"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99432"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99433"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99434"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99435"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99436"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99437"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99438"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99439"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99440"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99441"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99444"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99446"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99448"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99449"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99451"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99452"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99453"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99454"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99455"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99456"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99460"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99461"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99464"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99465"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99466"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99467"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99468"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99469"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99470"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99471"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99473"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99474"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99475"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99477"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99479"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99481"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99483"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99484"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99488"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99489"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99490"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99491"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99492"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99494"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99496"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99497"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99503"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99505"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99506"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99507"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99508"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99509"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99510"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99511"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99512"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99513"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99514"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99516"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99521"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99525"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99526"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99528"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99529"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99531"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99532"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99534"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99535"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99537"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99538"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99539"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99540"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99542"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99543"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99544"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99545"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99546"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99547"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99548"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99549"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99550"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99551"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99552"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99554"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99555"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99556"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99557"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99558"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99561"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99565"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99568"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99569"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99570"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99573"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99574"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99575"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99576"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99577"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99578"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99579"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99582"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99583"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99587"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99588"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99589"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99590"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99591"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99593"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99594"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99596"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99598"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99599"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99600"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99601"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99602"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99603"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99604"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99606"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99607"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99608"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99609"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99610"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99611"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99613"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99614"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99616"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99617"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99618"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99619"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99620"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99622"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99625"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99628"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99629"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99632"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99633"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99634"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99635"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99636"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99637"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99638"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99643"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99644"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99646"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99650"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99651"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99654"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99655"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99656"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99657"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99658"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99659"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99660"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99661"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99662"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99669"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99670"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99671"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99672"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99673"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99674"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99675"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99676"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99677"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99678"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99679"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99680"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99682"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99683"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99684"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99685"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99687"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99688"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99689"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99690"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99691"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99692"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99693"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99694"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99695"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99696"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99697"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99698"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99703"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99704"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99706"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99707"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99709"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99710"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99711"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99712"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99713"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99716"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99717"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99718"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99719"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99721"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99722"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99723"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99725"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99729"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99730"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99731"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99732"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99734"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99735"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99736"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99740"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99741"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99742"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99743"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99744"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99749"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99750"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99751"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99752"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99753"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99754"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99755"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99756"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99757"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99758"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99759"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99760"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99761"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99762"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99763"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99764"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99765"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99766"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99768"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99770"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99771"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99774"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99775"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99784"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99785"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99786"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99788"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99791"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99793"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99794"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99796"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99797"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99799"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-99804"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-100080"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-100081"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-100082"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://ubuntu.com/security/CVE-2026-139281"
+    }
+  ]
+}
