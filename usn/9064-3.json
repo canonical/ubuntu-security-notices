@@ -1,0 +1,143 @@
+{
+  "action": "In general, a standard system update will make all the necessary changes.",
+  "cves": [
+    "https://bugs.launchpad.net/ubuntu/+source/pillow/+bug/2194158"
+  ],
+  "description": "USN-9064-1 fixed vulnerabilities in Pillow. In Ubuntu 22.04 LTS, the fix\nfor CVE-2026-112901 was incomplete due to a missing patch hunk: the\nvulnerable XBM header parser remained, so opening a small crafted XBM image\ncould still stall Pillow for several minutes. This update fixes the\nproblem.\n\nOriginal advisory details:\n\n It was discovered that Pillow could enter an infinite loop while\ndetermining the frame count of a MIC image. An attacker could  possibly use\nthis issue to cause a denial of service. This issue  only affected Ubuntu\n26.10, Ubuntu 26.04 LTS, Ubuntu 24.04 LTS, and  Ubuntu 22.04 LTS.\n(CVE-2026-112390)\n\n It was discovered that Pillow's PdfParser.get_value() could recurse\nwithout a limit while reading nested PDF objects. An attacker could\npossibly use this issue to cause a denial of service. This issue  only\naffected Ubuntu 26.10, Ubuntu 26.04 LTS, Ubuntu 24.04 LTS,  Ubuntu 22.04\nLTS, Ubuntu 20.04 LTS, and Ubuntu 18.04 LTS.  (CVE-2026-112391)\n\n It was discovered that Pillow's rank-based filters could dereference\ninvalid image storage for a zero-size image. An attacker could  possibly\nuse this issue to cause a crash. (CVE-2026-112392)\n\n It was discovered that Pillow had a heap buffer overflow in\n_tiffWriteProc when saving compressed TIFF data. An attacker could\npossibly use this issue to crash the process or execute arbitrary  code.\n(CVE-2026-112393)\n\n It was discovered that Pillow's P;2L and P;4L raw decoders could  read\npast the end of an input buffer. An attacker could possibly  use this issue\nto disclose heap memory or crash the process.  (CVE-2026-112394)\n\n It was discovered that Pillow's tiled-TIFF decoder could read past  the\ntile buffer while copying four-byte pixels. An attacker could  possibly use\nthis issue to expose heap data or crash the process.  This issue only\naffected Ubuntu 26.10, Ubuntu 26.04 LTS, Ubuntu  24.04 LTS, and Ubuntu\n22.04 LTS. (CVE-2026-112395)\n\n It was discovered that Pillow had a heap use-after-free when libtiff\nrejects a tag while encoding TIFF data to an in-memory buffer. An  attacker\ncould possibly use this issue to crash the process or  execute arbitrary\ncode. This issue only affected Ubuntu 26.10 and  Ubuntu 26.04 LTS.\n(CVE-2026-112396)\n\n It was discovered that Pillow's ImageMorph.MorphOp.apply() could  access\nmemory before a row buffer for a zero-width image. An  attacker could\npossibly use this issue to cause a crash.  (CVE-2026-112397)\n\n It was discovered that Pillow's FlashPix JPEG-tile decoder could  write\ndecoded scanlines beyond the allocated tile buffer. An  attacker could\npossibly use this issue to corrupt heap memory and  execute arbitrary code.\n(CVE-2026-112398)\n\n It was discovered that Pillow could allocate an APNG disposal  background\nat the full canvas size before applying the  decompression-bomb check. An\nattacker could possibly use this  issue to exhaust memory and cause a\ndenial of service. This issue  only affected Ubuntu 26.10, Ubuntu 26.04\nLTS, Ubuntu 24.04 LTS,  and Ubuntu 22.04 LTS. (CVE-2026-112399)\n\n It was discovered that Pillow could retain a rejected GIF frame  size\nafter a decompression-bomb exception. An attacker could  possibly use this\nissue to exhaust memory and cause a denial of  service. This issue only\naffected Ubuntu 26.10, Ubuntu 26.04 LTS,  and Ubuntu 24.04 LTS.\n(CVE-2026-112400)\n\n It was discovered that Pillow performed quadratic copying while  parsing\nGIF comments. An attacker could possibly use this issue  to cause a denial\nof service. This issue only affected Ubuntu  26.10, Ubuntu 26.04 LTS,\nUbuntu 24.04 LTS, Ubuntu 22.04 LTS, and  Ubuntu 20.04 LTS.\n(CVE-2026-112401)\n\n It was discovered that Pillow could double free image memory when\nImagingScaleAffine encounters a selective allocation failure. An  attacker\ncould possibly use this issue to crash the process.  (CVE-2026-112402)\n\n It was discovered that Pillow's JPEG decoder could write a  full-width\nscanline into a buffer sized for a requested draft  scale. An attacker\ncould possibly use this issue to corrupt heap  memory or execute arbitrary\ncode. (CVE-2026-112403)\n\n It was discovered that Pillow's TIFF tile and RGBA decode paths  could\nread beyond row data produced by libtiff. An attacker could  possibly use\nthis issue to expose heap data or crash the process.  This issue only\naffected Ubuntu 26.10, Ubuntu 26.04 LTS, Ubuntu  24.04 LTS, and Ubuntu\n22.04 LTS. (CVE-2026-112404)\n\n It was discovered that Pillow's Image.merge() could dereference a  null\nimage8 plane. An attacker could possibly use this issue to  cause a crash.\nThis issue only affected Ubuntu 26.10 and Ubuntu  26.04 LTS.\n(CVE-2026-112405)\n\n It was discovered that Pillow could enter an infinite loop while\nrewriting PDF pages. An attacker could possibly use this issue  to cause a\ndenial of service. This issue only affected Ubuntu 26.10,  Ubuntu 26.04\nLTS, Ubuntu 24.04 LTS, Ubuntu 22.04 LTS, Ubuntu 20.04  LTS, and Ubuntu\n18.04 LTS. (CVE-2026-112406)\n\n It was discovered that Pillow performed quadratic copying when  saving a\nGIF with a long comment. An attacker could possibly use  this issue to\ncause a denial of service. This issue only affected  Ubuntu 26.10, Ubuntu\n26.04 LTS, and Ubuntu 24.04 LTS.  (CVE-2026-112891)\n\n It was discovered that Pillow's MSP RLE decoder could expand a  small file\ninto an unbounded in-memory buffer. An attacker could  possibly use this\nissue to exhaust memory and cause a denial of  service. This issue only\naffected Ubuntu 26.10, Ubuntu 26.04 LTS,  Ubuntu 24.04 LTS, Ubuntu 22.04\nLTS, Ubuntu 20.04 LTS, and Ubuntu  18.04 LTS. (CVE-2026-112892)\n\n It was discovered that Pillow could free an invalid glyph pointer  during\nFreeType rendering with an active stroker. An attacker could  possibly use\nthis issue to corrupt memory or crash the process.  This issue only\naffected Ubuntu 26.10, Ubuntu 26.04 LTS, and Ubuntu  24.04 LTS.\n(CVE-2026-112893)\n\n It was discovered that Pillow took quadratic time to reserve PDF  object\nidentifiers when saving many frames. An attacker could  possibly use this\nissue to cause a denial of service. This issue  only affected Ubuntu 26.10,\nUbuntu 26.04 LTS, Ubuntu 24.04 LTS,  Ubuntu 22.04 LTS, Ubuntu 20.04 LTS,\nand Ubuntu 18.04 LTS.  (CVE-2026-112894)\n\n It was discovered that Pillow could exhaust resources while parsing  an\nexisting PDF during an append operation. An attacker could  possibly use\nthis issue to cause a denial of service. This issue  only affected Ubuntu\n26.10, Ubuntu 26.04 LTS, Ubuntu 24.04 LTS,  Ubuntu 22.04 LTS, Ubuntu 20.04\nLTS, and Ubuntu 18.04 LTS.  (CVE-2026-112895)\n\n It was discovered that Pillow's TIFF encoder could read beyond a  ColorMap\nbuffer when retained TIFF metadata has a plane size  inconsistent with\nBitsPerSample. An attacker could possibly  use this issue to disclose heap\nmemory or crash the process.  (CVE-2026-112896)\n\n It was discovered that Pillow could return uninitialized memory as  pixels\nwhen libtiff performs a short decode of JPEG-compressed or  Group 4 fax\nTIFF data. An attacker could possibly use this issue  to disclose stale\nheap contents. This issue only affected Ubuntu  26.10, Ubuntu 26.04 LTS,\nUbuntu 24.04 LTS, and Ubuntu 22.04 LTS.  (CVE-2026-112897)\n\n It was discovered that Pillow could disclose uninitialized stack  memory\nwhen Image.quantize() uses an empty palette. An attacker  could possibly\nuse this issue to obtain stack contents. This issue  only affected Ubuntu\n26.10, Ubuntu 26.04 LTS, and Ubuntu 24.04  LTS. (CVE-2026-112898)\n\n It was discovered that Pillow was vulnerable to argument injection  when\ninvoking Ghostscript for EPS input. An attacker could possibly  use this\nissue to inject Ghostscript arguments and execute  arbitrary commands.\n(CVE-2026-112900)\n\n It was discovered that Pillow's XBM header parser was vulnerable  to\nregular-expression denial of service. An attacker could  possibly use this\nissue to cause a denial of service.  (CVE-2026-112901)\n\n It was discovered that Pillow could export non-contiguous image  data to\nArrow arrays. An attacker could possibly use this issue  to disclose\nuninitialized memory or stale heap contents. This issue  only affected\nUbuntu 26.10 and Ubuntu 26.04 LTS. (CVE-2026-114501)\n\n It was discovered that Pillow could overflow an integer when  tracking\nglyph positions for very long strings. An attacker could  possibly use this\nissue to cause logic errors or resource  consumption. This issue only\naffected Ubuntu 24.04 LTS, Ubuntu  22.04 LTS, Ubuntu 20.04 LTS, Ubuntu\n18.04 LTS, Ubuntu 16.04 LTS,  and Ubuntu 14.04 LTS. (CVE-2026-42308)\n\n It was discovered that Pillow could hang indefinitely when  processing a\nmalicious PDF with a trailer loop. An attacker could  possibly use this\nissue to cause a denial of service. This issue  only affected Ubuntu 24.04\nLTS, Ubuntu 22.04 LTS, Ubuntu 20.04  LTS, and Ubuntu 18.04 LTS.\n(CVE-2026-42310)\n\n It was discovered that Pillow did not properly apply decompression  bomb\nchecks after seeking to new frames in MPO, DCX, and MIC  images. An\nattacker could possibly use this issue to bypass the  check and cause\nmemory exhaustion. This issue only affected  Ubuntu 26.10, Ubuntu 26.04\nLTS, Ubuntu 24.04 LTS, Ubuntu 22.04  LTS, Ubuntu 20.04 LTS, Ubuntu 18.04\nLTS, and Ubuntu 16.04 LTS.  (CVE-2026-96636)\n\n It was discovered that Pillow did not properly apply decompression  bomb\nchecks after seeking to new frames in SPIDER images. An  attacker could\npossibly use this issue to cause memory exhaustion.  This issue only\naffected Ubuntu 26.10, Ubuntu 26.04 LTS, Ubuntu  24.04 LTS, Ubuntu 22.04\nLTS, Ubuntu 20.04 LTS, Ubuntu 18.04 LTS,  and Ubuntu 16.04 LTS.\n(CVE-2026-96637)\n\n It was discovered that Pillow's BMP RLE decoder could expand a  small file\ninto an unbounded in-memory buffer. An attacker could  possibly use this\nissue to exhaust memory and cause a denial of  service. This issue only\naffected Ubuntu 26.10, Ubuntu 26.04 LTS,  and Ubuntu 24.04 LTS.\n(CVE-2026-96638)\n\n It was discovered that Pillow's multi-frame loaders could retain  a stale\nImagingCore allocation. An attacker could possibly use  this issue to cause\nout-of-bounds writes and crashes. This issue  only affected Ubuntu 26.10\nand Ubuntu 26.04 LTS. (CVE-2026-96639)\n\n It was discovered that Pillow did not properly detect cyclic page  tree\nreferences in PDF parsing. An attacker could possibly use  this issue to\ncause a denial of service. This issue only affected  Ubuntu 26.10, Ubuntu\n26.04 LTS, Ubuntu 24.04 LTS, Ubuntu 22.04 LTS,  Ubuntu 20.04 LTS, and\nUbuntu 18.04 LTS. (CVE-2026-96640)\n\n It was discovered that Pillow's PILfont text-width accumulation  could\noverflow due to unchecked negative glyph advances. An  attacker could\npossibly use this issue to cause logic errors or  resource consumption.\n(CVE-2026-96641)\n\n It was discovered that Pillow's TarIO initializer accepted a  negative\noctal member size. An attacker could possibly use this  issue to cause an\ninfinite loop and denial of service.  (CVE-2026-96642)\n\n It was discovered that Pillow's Exif.load() could perform  quadratic CPU\nwork when processing repeated EXIF headers. An  attacker could possibly use\nthis issue to cause a denial of  service. This issue only affected Ubuntu\n26.10 and Ubuntu 26.04  LTS. (CVE-2026-96643)\n\n It was discovered that Pillow could call jpeg_write_marker() for a  JPEG\nCOM comment when an ICC profile has exactly filled the  65536-byte encoder\nbuffer. An attacker could possibly use this  issue to cause a heap buffer\noverflow and execute arbitrary code.  This issue only affected Ubuntu\n26.10, Ubuntu 26.04 LTS, and  Ubuntu 24.04 LTS. (CVE-2026-96778)",
+  "id": "USN-9064-3",
+  "isummary": "USN-9064-1 introduced a regression in Pillow",
+  "releases": {
+    "jammy": {
+      "allbinaries": {
+        "python-pil-doc": {
+          "pocket": "security",
+          "source": "pillow",
+          "version": "9.0.1-1ubuntu0.8"
+        },
+        "python3-pil": {
+          "pocket": "security",
+          "source": "pillow",
+          "version": "9.0.1-1ubuntu0.8"
+        },
+        "python3-pil.imagetk": {
+          "pocket": "security",
+          "source": "pillow",
+          "version": "9.0.1-1ubuntu0.8"
+        }
+      },
+      "archs": {
+        "all": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/pillow/python-pil-doc_9.0.1-1ubuntu0.8_all.deb": {
+              "md5": "0c9d6cb4e541e18ef1cd243e95d2d4fb",
+              "size": 633846
+            }
+          }
+        },
+        "amd64": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/pillow/python3-pil_9.0.1-1ubuntu0.8_amd64.deb": {
+              "md5": "d47833e2c17a3a43ee65d9665de63929",
+              "size": 422734
+            },
+            "http://security.ubuntu.com/ubuntu/pool/universe/p/pillow/python3-pil.imagetk_9.0.1-1ubuntu0.8_amd64.deb": {
+              "md5": "c1569d5e45539dc6fc199d9627bd9f38",
+              "size": 9624
+            }
+          }
+        },
+        "arm64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/pillow/python3-pil_9.0.1-1ubuntu0.8_arm64.deb": {
+              "md5": "a819ce63353a6121f2f297448aae5e09",
+              "size": 415694
+            },
+            "http://ports.ubuntu.com/pool/universe/p/pillow/python3-pil.imagetk_9.0.1-1ubuntu0.8_arm64.deb": {
+              "md5": "f2ad64b4ed4cf4a406e03fcf4276dae3",
+              "size": 9622
+            }
+          }
+        },
+        "armhf": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/pillow/python3-pil_9.0.1-1ubuntu0.8_armhf.deb": {
+              "md5": "5dfe2af4575b945a0cb0c5cdab938a87",
+              "size": 390288
+            },
+            "http://ports.ubuntu.com/pool/universe/p/pillow/python3-pil.imagetk_9.0.1-1ubuntu0.8_armhf.deb": {
+              "md5": "d52f910157a706065a3ccad8a7f8ba96",
+              "size": 9068
+            }
+          }
+        },
+        "ppc64el": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/pillow/python3-pil_9.0.1-1ubuntu0.8_ppc64el.deb": {
+              "md5": "d40795d529b467ad467361f810d9f6bd",
+              "size": 457588
+            },
+            "http://ports.ubuntu.com/pool/universe/p/pillow/python3-pil.imagetk_9.0.1-1ubuntu0.8_ppc64el.deb": {
+              "md5": "cb10591902e765be6d0a30241e8a986a",
+              "size": 9974
+            }
+          }
+        },
+        "riscv64": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/pillow/python3-pil_9.0.1-1ubuntu0.8_riscv64.deb": {
+              "md5": "66ae045a24d87222a04a998bfeee5a0a",
+              "size": 408144
+            },
+            "http://ports.ubuntu.com/pool/universe/p/pillow/python3-pil.imagetk_9.0.1-1ubuntu0.8_riscv64.deb": {
+              "md5": "5c01ad1885856748fc8d2b95bb2afdfa",
+              "size": 8918
+            }
+          }
+        },
+        "s390x": {
+          "urls": {
+            "http://ports.ubuntu.com/pool/main/p/pillow/python3-pil_9.0.1-1ubuntu0.8_s390x.deb": {
+              "md5": "ab10d552261f9c49c08fc16481cbee7c",
+              "size": 426970
+            },
+            "http://ports.ubuntu.com/pool/universe/p/pillow/python3-pil.imagetk_9.0.1-1ubuntu0.8_s390x.deb": {
+              "md5": "5644b02671061f494220d0f95cb9bce9",
+              "size": 9456
+            }
+          }
+        },
+        "source": {
+          "urls": {
+            "http://security.ubuntu.com/ubuntu/pool/main/p/pillow/pillow_9.0.1-1ubuntu0.8.debian.tar.xz": {
+              "md5": "0dae2ed0382aa41563828b587d3760f8",
+              "size": 47440
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/pillow/pillow_9.0.1-1ubuntu0.8.dsc": {
+              "md5": "6c9fedb4234e07c89eba57a125fb8763",
+              "size": 2375
+            },
+            "http://security.ubuntu.com/ubuntu/pool/main/p/pillow/pillow_9.0.1.orig.tar.xz": {
+              "md5": "081b2810c9498235dad4ea073eadc456",
+              "size": 42523172
+            }
+          }
+        }
+      },
+      "binaries": {
+        "python3-pil": {
+          "pocket": "security",
+          "version": "9.0.1-1ubuntu0.8"
+        }
+      },
+      "sources": {
+        "pillow": {
+          "description": "Python Imaging Library",
+          "version": "9.0.1-1ubuntu0.8"
+        }
+      }
+    }
+  },
+  "summary": "pillow regression",
+  "timestamp": 1798457516.522273,
+  "title": "Pillow regression"
+}
